@@ -323,4 +323,46 @@ teams.dbgdivis = async ({ page, T, w, log }) => {
   for (let i = 0; i < 60; i++) { const c = await T(p, "carry"); log(i, c, JSON.stringify(await T(p, "screen", "odivi-carrier")), (await T(p, "state")).loop.at); if (c === 1) break; await w(300); }
 };
 
+teams.r3beast = async ({ page, T, w, log, shot, drag }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/beast/?skip`); await w(4000);
+  await shot(p, "r3-beast-world");
+  log("state", await T(p, "state"));
+  // drop a div on the stage, then another on the same cell → occupied
+  await drag(p, await T(p, "screen", "d1"), await T(p, "cell", 0));
+  await drag(p, await T(p, "screen", "d2"), await T(p, "cell", 0));
+  log("stage", (await T(p, "state")).cells, (await T(p, "feelings")).slice(-1));
+  await p.click(".btn.beast"); await w(700);
+  await shot(p, "r3-beast-roar");
+  log("roar log", await T(p, "log"), "peek", await T(p, "lastPeek"), "feelings", (await T(p, "feelings")).slice(-6));
+  await w(2500);
+  // hold the World (a grab) and roar: editWorld is refused busy
+  const m = await T(p, "screen", "p0");
+  await p.mouse.move(m.x, m.y); await p.mouse.down(); await w(200);
+  await p.evaluate(() => window.__troy.roar());
+  await w(400);
+  log("roar while held →", (await T(p, "log")).slice(-3));
+  await p.mouse.up(); await w(1500);
+  await p.click(".btn.sleep"); await w(1200);
+  log("night reason", await p.evaluate(() => document.querySelector(".night")?.dataset.reason), "canvas", await p.evaluate(() => document.querySelectorAll("canvas").length));
+  await shot(p, "r3-beast-asleep");
+  await p.click(".night .wake"); await w(3500);
+  log("woke: canvas", await p.evaluate(() => document.querySelectorAll("canvas").length), "state", await T(p, "state"));
+  await shot(p, "r3-beast-awake");
+};
+
+teams.r3phone = async ({ page, T, w, log, shot }) => {
+  const ph = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
+  const h = await page(ph); await h.goto(`${base}/`); await w(900); await shot(h, "r3-phone-hub");
+  log("hub overflow", await h.evaluate(() => document.documentElement.scrollWidth > innerWidth));
+  for (const team of (process.env.TEAMS ?? "parade,caravan,nest,divis,mix,beast").split(",")) {
+    const p = await page(ph);
+    await p.goto(`${base}/${team}/`); await w(900);
+    await p.tap(".play", { force: true }); await w(3200);
+    await shot(p, `r3-phone-${team}`);
+    const tools = await p.evaluate(() => { const r = [...document.querySelectorAll(".hud .btn, .hud .chip")].map((b) => b.getBoundingClientRect()); return { n: r.length, off: r.filter((b) => b.right > innerWidth + 1 || b.bottom > innerHeight + 1 || b.top < 0).length, overlap: r.some((a, i) => r.some((b, j) => i < j && a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2)) }; });
+    log(team, "camera", (await T(p, "camera")).view, "hud", tools);
+  }
+};
+
 export default teams;

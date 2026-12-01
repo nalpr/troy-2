@@ -104,11 +104,16 @@ export function makeCamera(
       changed();
     },
     /** Intro: start far out and Approach the overview. */
-    arrive(team?: Rect) {
+    arrive(team?: Rect, exact = false) {
       const o = fit(all, 0.95, false);
       write({ ...o, s: clamp(o.s * 0.15) });
-      // Phones land on the team itself; ⤢ still shows the whole world.
-      if (team && mount.clientWidth < mount.clientHeight) {
+      // `exact`: every screen lands on the team's own rect (↩ goes to the whole world).
+      if (team && exact) {
+        back = { view: o, area: undefined };
+        current = undefined;
+        go(fit(team, 0.95), 1.8);
+      } else if (team && mount.clientWidth < mount.clientHeight) {
+        // Phones land on the team itself; ⤢ still shows the whole world.
         back = { view: o, area: undefined };
         current = api.areaAt({ x: team.x + team.w / 2, y: team.y + team.h / 2 });
         go(fit(current?.rect ?? team, 0.95), 1.8);

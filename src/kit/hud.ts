@@ -56,6 +56,8 @@ export function hud(camera: Camera, team: { focus: () => Rect }) {
 }
 
 /** Wordless intro card: three big pictures and a play button. */
+/** Set when a World restarts in place (no intro the second time). */
+export const session = { woke: false };
 export function intro(glyphs: string, color: string, onGo: () => void) {
   const el = document.createElement("div");
   el.className = "intro";
@@ -73,6 +75,6 @@ export function intro(glyphs: string, color: string, onGo: () => void) {
     onGo();
   };
   el.querySelector("button")!.addEventListener("click", go);
-  if (new URL(location.href).searchParams.has("skip")) go();
+  if (session.woke || new URL(location.href).searchParams.has("skip")) go();
   return go;
 }

@@ -63,3 +63,10 @@ footer a { color: #ffe14d; }
 .mix .stage b { position: absolute; bottom: 62px; font-size: 30px; animation: bob 0.6s ease-in-out infinite alternate; }
 .mix .stage b:nth-of-type(1) { left: 46%; } .mix .stage b:nth-of-type(2) { left: 22%; animation-delay: -0.3s; }
 @keyframes bob { to { transform: translateY(-8px); } }
+/* Beast: everyone in one world. */
+.beast { background: linear-gradient(135deg, #ffd166, #ff6fb5 55%, #8b5cf6); grid-column: 1 / -1; }
+.beast h2 { font-size: 40px; letter-spacing: 4px; }
+.beast .stage b { position: absolute; bottom: 18px; font-size: 40px; animation: bob 0.5s ease-in-out infinite alternate; }
+.beast .stage b:nth-of-type(1) { left: 6%; font-size: 64px; } .beast .stage b:nth-of-type(2) { left: 30%; animation-delay: -0.1s; }
+.beast .stage b:nth-of-type(3) { left: 48%; animation-delay: -0.2s; } .beast .stage b:nth-of-type(4) { left: 66%; animation-delay: -0.3s; }
+.beast .stage b:nth-of-type(5) { left: 84%; animation-delay: -0.4s; }

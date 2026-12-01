@@ -148,6 +148,14 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 41. **Carrying is a transform chase.** There is no path or "move to" in final-beast. ODiVi's walk is
     capped team transforms, and the attached print follows through the solver.
 
+42. **A stopped World doesn't say "inactive".** After `stopWorld`, the world actor has finished, so
+    `editWorld` fails with XState's `ActorStoppedError`, not `WorldUnavailable "inactive"` ("inactive"
+    only happens while the World is starting). Beast shows that error as 😴. Restarting means a new
+    `startWorld` + `pixiHost` on the same mount, and the team has to stop its own frame loops and
+    feelings first.
+43. **`editWorld` is refused at once while a hand holds the World** (`busy`). Beast's 🦁 while
+    something is grabbed shows ⏳ on the band, which is honest, but there's no "when free" variant.
+
 ## Divis (the Loop team)
 
 D1. **gridOccupancy has no admission rule.** It refuses `occupied` and `coordinate`, but cannot say

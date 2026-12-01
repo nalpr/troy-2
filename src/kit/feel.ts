@@ -37,6 +37,8 @@ export const feelings: Record<string, { face: string; pitch: number; meaning: st
   // WorldUnavailable
   busy: { face: "⏳", pitch: 1, meaning: "wait, I am busy" },
   inactive: { face: "😴", pitch: 0.6, meaning: "the world is asleep" },
+  // An EDIT sent to a World that has ended (stopWorld) fails as XState's ActorStoppedError.
+  ActorStoppedError: { face: "😴", pitch: 0.5, meaning: "this world has ended" },
 };
 
 
@@ -49,6 +51,10 @@ const log: { reason: string; at: number }[] = [];
 frames((_, dt) => {
   for (let i = shakes.length - 1; i >= 0; i--) {
     const s = shakes[i]!;
+    if (s.node.destroyed) {
+      shakes.splice(i, 1);
+      continue;
+    }
     s.t += dt;
     s.node.rotation = s.base + Math.sin(s.t * 40) * 0.18 * Math.max(0, 1 - s.t / 0.7);
     if (s.t > 0.7) {
@@ -58,6 +64,10 @@ frames((_, dt) => {
   }
   for (let i = bubbles.length - 1; i >= 0; i--) {
     const b = bubbles[i]!;
+    if (b.node.destroyed) {
+      bubbles.splice(i, 1);
+      continue;
+    }
     b.t += dt;
     b.node.y = b.y - b.t * 50;
     b.node.scale.set(Math.min(1, b.t * 6) * (1 + Math.sin(b.t * 12) * 0.05));
@@ -67,7 +77,12 @@ frames((_, dt) => {
       bubbles.splice(i, 1);
     }
   }
-});
+}, true);
+/** A World ended: forget its bubbles and shakes. */
+export const feelReset = () => {
+  shakes.length = 0;
+  for (const b of bubbles.splice(0)) if (!b.node.destroyed) b.node.destroy();
+};
 
 /** Show a refusal: a face above the thing, a head-shake, and a little "nuh-uh". */
 export function feel(layer: Container, at: PointData, reason: string, who?: Container) {

@@ -186,6 +186,46 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
 | Divis | "I try. I fail. I learn." The first print of a new idea tries to wear a picture that hasn't been drawn yet. The texture loader really fails and De shows 🖼️ | `makeTextureAssets().image` → `TextureUnavailable` | Refusal has a reason |
 | Nest | One blanket is at most 256 patches. Gather everyone into one family and the quilt is refused 🫠 | `rectangleCoverage` → `CoverageRejected "limit"` | Family · Refusal has a reason |
 
+### 🦁 BEAST: everyone in one World (`/beast/`, the big card on the hub)
+
+All the teams and four divs share **one** final-beast World, with every law on screen at once:
+- **Joint:** the train is an `attach` chain, and ODiVi rides the last wagon (attached). Double-tap any
+  car and the ghosts show the train plus ODiVi: the joint group.
+- **Line:** four musicians hold an equal `linkDistribution` and a `linkAlignment` chain. Drag an end
+  and they stretch.
+- **Family:** two puff families each own one quilt (`gridOccupancy` → `rectangleCoverage` →
+  `coverageSurface` + `sharedShadow`). They never share ground: an overlap is refused 🙅.
+- **Touching isn't belonging:** divs take a stage cell only when dropped there (`gridOccupancy`). The
+  cell under a carried div glows (`paintSurface` + `rectContour`), and a taken cell refuses 🙅.
+- **Refusal has a reason:** **🦁** asks the whole World at once through `editWorld`, awaited:
+  - the band is asked for a zig-zag and refuses 😤, and the refusing link is named
+    (`translationEquations`);
+  - every waiting div asks for the middle cell, and all but one hear 🙅;
+  - the train ghost-lifts with ODiVi (`begin` preview);
+  - both families sing.
+
+  🦁 while you are holding something is refused ⏳ (`busy`). **🌙** ends the World (`stopWorld`); the
+  ended World answers the next request with its own error, shown as 😴. **🌅** starts a fresh World in
+  place: no navigation, and no intro the second time.
+
+## final-beast coverage (round 3)
+
+**Used: 44 of 44 public features** (the six `run*Proof` demo runners and the internal `worldMachine`
+aren't counted).
+- **Added in round 3:**
+  - `paintSurface` and `rectContour`
+  - `editWorld` and `stopWorld`
+  - `SpatialWorld.begin`, `hit` and `anchor` called directly
+  - `gestureMachine` (all taps and the Nest lasso)
+  - `translationEquations`
+  - `CoverageRejected "limit"`, `RepetitionRejected "count"` and `TextureUnavailable`, each shown as a
+    feeling
+  - `GestureRejected "pointer"/"target"`
+  - `WorldUnavailable "busy"`
+- **Reachable but not by play:** `CoverageRejected "face"`, `RepetitionRejected
+  "placement"/"instance"` and `WorldUnavailable "inactive"` (FRICTION 39, 42). They are mapped to
+  faces but no player action produces them.
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.
@@ -193,6 +233,10 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
   press that lands mid-edit, and queues deliberate edits.
 - `camera.ts`: Approach, Fit, Focus and Return on final-beast's own camera container, plus a
   two-finger pinch.
+- `gesture.ts`: final-beast's `gestureMachine` as a pointer lifetime for team gestures. `tap.ts` is
+  built on it.
+- `peek.ts`: "who comes with me", using `SpatialWorld.begin` → `preview` → `restore` inside one EDIT.
+- `motor.ts` also has `ask()` (awaited `editWorld`) and `stopFrames()` (a World that ends).
 - `tap.ts`, `hud.ts` (wordless icon buttons and intro), `ghost.ts` (ghost-hand hints),
   `sound.ts` (Web Audio), `draw.ts` (faces, particles).
 

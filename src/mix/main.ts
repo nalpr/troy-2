@@ -83,7 +83,8 @@ const runMix = (world: WorldActor) =>
           const riders: Rider[] = [];
           const kinds: ("band" | "puff")[] = ["band", "puff", "band", "puff", "band", "puff"];
           for (const [k, kind] of kinds.entries()) {
-            const r = rider(kind, kind === "band" ? k : k + 3, { x: -600 + k * 240, y: -280 });
+            const narrow = innerWidth < innerHeight;
+            const r = rider(kind, kind === "band" ? k : k + 3, { x: narrow ? -270 + k * 108 : -600 + k * 240, y: -280 });
             yield* space.mount(() => r.node);
             space.bindGrab(foot(r), r.node);
             riders.push(r);
@@ -225,8 +226,8 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
     if (r) setTimeout(() => board(r), 60);
   });
 
-  const platform = { x: -900, y: -760, w: 1800, h: 640 };
-  intro("🚂🥁🐣", "#ffb3d9", () => camera.arrive(platform));
+  const platform = innerWidth < innerHeight ? { x: -450, y: -650, w: 900, h: 600 } : { x: -900, y: -760, w: 1800, h: 640 };
+  intro("🚂🥁🐣", "#ffb3d9", () => camera.arrive(platform, true));
 
   expose("__troy", {
     team: "mix",

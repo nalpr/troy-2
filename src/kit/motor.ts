@@ -8,8 +8,13 @@ export function value<A, E>(result: Result.Result<A, E>): A {
   return result.success;
 }
 
+const loops = new Set<() => void>();
+/** Stop every frame loop that was not started with `keep` (a World that ended). */
+export const stopFrames = () => {
+  for (const stop of [...loops]) stop();
+};
 /** final-beast has no frame hook, so every team owns one rAF loop. */
-export function frames(step: (t: number, dt: number) => void) {
+export function frames(step: (t: number, dt: number) => void, keep = false) {
   let last = performance.now();
   let id = 0;
   let stopped = false;
@@ -20,10 +25,13 @@ export function frames(step: (t: number, dt: number) => void) {
     if (!stopped) id = requestAnimationFrame(tick);
   };
   id = requestAnimationFrame(tick);
-  return () => {
+  const stop = () => {
     stopped = true;
     cancelAnimationFrame(id);
+    loops.delete(stop);
   };
+  if (!keep) loops.add(stop);
+  return stop;
 }
 
 let pressed = false;
