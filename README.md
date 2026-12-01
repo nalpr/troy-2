@@ -151,6 +151,11 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
   shadow (cards), `gridOccupancy` (seats and shelf) with its rejection reasons, `rectangleCoverage`,
   `coverageSurface`, `sharedShadow`, `repeat` with `linear`, `grid` and `radial`, `surface`,
   `mount` and `bindGrab` with the World grab, `transform` EDITs, and the kit camera.
+- **Open source conflicts (kept, not resolved):** the boards disagree on who organizes and who carries
+  (sheet: oDivi organizes, ODiVi carries; "Print my way up": ODiVi acquires, oDivi gives out). Round 3
+  follows the brief: ODiVi carries to oDivi, who gives out. They also disagree on where the loop
+  starts (WANT or LOOK). The canon origin story (A: seeds and an oath, or B: STL letters awaken) is
+  not picked either.
 - All sources are listed in `/workspace/divis-sources/drive/INDEX.md` on the box. Gaps are under
   **Divis** in FRICTION.md.
 
@@ -176,6 +181,9 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
 | Parade | The refused zig-zag now **names the link that said no**: only the two musicians on the refusing link frown, with a red zap between them | `translationEquations`: the band's equal-spacing rows first, then each zig-zag gap; the first gap it can't add is the culprit | Refusal has a reason (and a place) |
 | Nest | The lasso's lifetime is a gesture. A loop around nobody is refused 🤷, and a scribble too short to be a loop 👆 | `gestureMachine` + `GestureRejected "target"/"pointer"` | Refusal has a reason |
 | Nest | Tap the tulips and they double each way (48 → 192 → 768 → 3 072). Past 10 000 copies the field is refused 🔢 and starts over | `grid` → `repeat` → `RepetitionRejected "count"` | Refusal has a reason |
+| Divis | At GIVE OUT, **ODiVi walks to the loop's centre, picks up the print and carries it on its back** to oDivi. The print is attached to ODiVi, so grabbing ODiVi brings the print too. At oDivi it is handed over: removed, with a twin mounted at the exact same pose, then it goes to the shelf. The loop waits for the carry | `mount` + `attach` (Joint), `remove` + `mount` (detach keeps pose, dec-006) | Joint |
+| Divis | 🟰 lines the crew up in loop order across the world and keeps them holding hands: drag an end and the line stretches evenly. 🟰 again lets go, and every div keeps its pose | `distributeOnce` + `alignOnce`, then `linkDistribution` (equal, ends as references) + a `linkAlignment` chain; letting go is `remove` + `mount` twins | Line |
+| Divis | "I try. I fail. I learn." The first print of a new idea tries to wear a picture that hasn't been drawn yet. The texture loader really fails and De shows 🖼️ | `makeTextureAssets().image` → `TextureUnavailable` | Refusal has a reason |
 | Nest | One blanket is at most 256 patches. Gather everyone into one family and the quilt is refused 🫠 | `rectangleCoverage` → `CoverageRejected "limit"` | Family · Refusal has a reason |
 
 ## Shared glue (`src/kit/`), all of it calling final-beast

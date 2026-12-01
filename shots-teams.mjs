@@ -289,4 +289,38 @@ teams.r3nest = async ({ page, T, w, log, shot }) => {
   await shot(p, "r3-nest-too-big");
 };
 
+teams.r3divis = async ({ page, T, w, log, shot, drag }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/divis/?skip`); await w(3500);
+  await T(p, "seatAll"); await w(1500);
+  await T(p, "approach", "loop"); await w(1400);
+  let carryShot = false, failSeen = false;
+  for (let i = 0; i < 70; i++) {
+    const c = await T(p, "carry");
+    if (!carryShot && c === "walk") { await w(500); await shot(p, "r3-divis-odivi-carries"); carryShot = true; }
+    const f = await T(p, "state");
+    if (!failSeen && f.feelings.includes("TextureUnavailable")) { failSeen = true; await shot(p, "r3-divis-print-fails"); }
+    if (typeof c === "number" && c >= 2) break;
+    await w(500);
+  }
+  log("carries", await T(p, "carry"), "handover pose", await T(p, "handover"), "prints", (await T(p, "state")).prints, "feelings", (await T(p, "state")).feelings);
+  await T(p, "lineUp"); await w(800);
+  log("lined", await T(p, "lined"), await T(p, "xs"));
+  await T(p, "ret"); await w(1400);
+  // drag the last div: the line stretches (equal spacing between the two ends)
+  const a = await T(p, "screen", "tidivi");
+  await drag(p, a, { x: a.x + 120, y: a.y - 60 });
+  log("stretched", await T(p, "xs"));
+  await shot(p, "r3-divis-crew-line");
+  await T(p, "lineUp"); await w(800);
+  log("let go", await T(p, "lined"), await T(p, "xs"));
+};
+
+teams.dbgdivis = async ({ page, T, w, log }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/divis/?skip`); await w(3500);
+  await T(p, "seatAll"); await w(1500);
+  for (let i = 0; i < 60; i++) { const c = await T(p, "carry"); log(i, c, JSON.stringify(await T(p, "screen", "odivi-carrier")), (await T(p, "state")).loop.at); if (c === 1) break; await w(300); }
+};
+
 export default teams;

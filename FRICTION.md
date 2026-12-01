@@ -142,6 +142,12 @@ Each gap below gives what was missing, what the glue does, and where to find it.
     Every face and placement the teams build is finite and fresh, so only `limit` and `count` show
     up. The faces 🫥 🌀 👯 are mapped but are never seen.
 
+40. **TextureUnavailable needs a texture that fails.** Every real asset loads, so Divis's "first print
+    fails" asks the loader for a picture that isn't drawn yet (an empty PNG data URL). The failure and
+    its reason are real; the missing picture is part of the story.
+41. **Carrying is a transform chase.** There is no path or "move to" in final-beast. ODiVi's walk is
+    capped team transforms, and the attached print follows through the solver.
+
 ## Divis (the Loop team)
 
 D1. **gridOccupancy has no admission rule.** It refuses `occupied` and `coordinate`, but cannot say

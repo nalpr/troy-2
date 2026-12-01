@@ -7,6 +7,8 @@ import {
   image,
   linear,
   makeTextureAssets,
+  worldX,
+  worldY,
   mountPrepared,
   radial,
   rectangleCoverage,
@@ -21,7 +23,7 @@ import {
 import { boot, expose, zoomRange } from "../kit/boot";
 import { makeCamera, pinch, type Area } from "../kit/camera";
 import { burst, emoji, ink, stepBits, type Bit } from "../kit/draw";
-import { feel, feelings } from "../kit/feel";
+import { feel, feelings, reasonOf } from "../kit/feel";
 import { ghost } from "../kit/ghost";
 import { hud, intro } from "../kit/hud";
 import { frames, isPressed, motor, value, type Motion } from "../kit/motor";
@@ -182,7 +184,7 @@ const runDivis = (world: WorldActor) => {
             cards[s.k] = c;
           }
           const fx = yield* space.mount(() => new Container({ eventMode: "none" }));
-          yield* Effect.sync(() => play(world, space, cards, sets, fx, decor));
+          yield* Effect.sync(() => play(world, space, cards, sets, fx, decor, textures));
         }),
     },
   );
@@ -190,7 +192,7 @@ const runDivis = (world: WorldActor) => {
 
 type Print = { node: Container; art: Container; kind: Kind; cell: Cell; target?: PointData; from: PointData };
 
-function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Container, fx: Container, decor: ReturnType<typeof backdrop>) {
+function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Container, fx: Container, decor: ReturnType<typeof backdrop>, textures: Texture[]) {
   const mount = document.getElementById("world")!;
   const camera = makeCamera(space, mount, areas, all, zoomRange);
   pinch(space, () => mount.querySelector("canvas"), zoomRange);
@@ -247,47 +249,52 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
     for (let row = 0; row < shelf.rows; row++)
       for (let column = 0; column < shelf.cols; column++) if (!prints.some((p) => p.cell.column === column && p.cell.row === row)) return { column, row };
   };
-  const addPrint = (kind: Kind, color: number) => {
-    const cell = freeCell();
-    if (!cell) return;
-    const at = cellCentre(cell);
+  const printNode = (kind: Kind, color: number, at: PointData) => {
     const node = new Container({ position: at });
     node.hitArea = new Circle(0, 0, 70);
     const art = new Container({ eventMode: "none" });
     art.addChild(printShape(kind, color));
     node.addChild(art);
-    const p: Print = { node, art, kind, cell, from: at };
+    return { node, art };
+  };
+  /** A print joins the shelf. `held` is a print already in the World (the one ODiVi carried). */
+  const addPrint = (kind: Kind, color: number, held?: { node: Container; art: Container }) => {
+    const cell = freeCell();
+    if (!cell) return;
+    const at = cellCentre(cell);
+    const { node, art } = held ?? printNode(kind, color, at);
+    const p: Print = { node, art, kind, cell, from: at, target: held ? at : undefined };
     prints.push(p);
-    move.edit(
-      (sp) =>
-        sp.mount(() => node).pipe(
-          Effect.tap(() => Effect.sync(() => {
-            sp.bindGrab({ node, scope: node, point: { x: 0, y: 0 } }, node);
-            node.on("pointerdown", () => (heldPrint = p));
-            onTap(node, () => { tone(midi(72 + kinds.indexOf(kind) * 2), { dur: 0.2, type: "sine", gain: 0.3 }); art.scale.set(1.25); });
-          })),
-          Effect.asVoid,
-        ),
-      () => redrawSets(),
-    );
-    bits.push(...burst(fx, at, [color, 0xffffff, 0xffd166], 16));
+    const wire = () => {
+      space.bindGrab({ node, scope: node, point: { x: 0, y: 0 } }, node);
+      node.on("pointerdown", () => (heldPrint = p));
+      onTap(node, () => { tone(midi(72 + kinds.indexOf(kind) * 2), { dur: 0.2, type: "sine", gain: 0.3 }); art.scale.set(1.25); });
+    };
+    if (held) {
+      wire();
+      setTimeout(redrawSets, 900);
+    } else move.edit((sp) => Effect.asVoid(sp.mount(() => node)), (ok) => ok && (wire(), redrawSets()));
+    bits.push(...burst(fx, held ? node.position : at, [color, 0xffffff, 0xffd166], 16));
   };
 
   // ---- grabbing and dropping ----
   let held: Card | undefined;
   let heldPrint: Print | undefined;
-  for (const c of cards) {
+  const wireCard = (c: Card) => {
     c.node.on("pointerdown", () => {
       held = c;
       c.from = { x: c.node.x, y: c.node.y };
       c.target = undefined;
     });
     onTap(c.node, () => perform(c, true));
-  }
+  };
+  cards.forEach(wireCard);
   window.addEventListener("pointerup", () => {
     const c = held;
     held = undefined;
     if (c) {
+      // Holding hands in a line, or carrying a print: a drop is just a drop, not a seat.
+      if (lined || (carry && c === cards[2])) return;
       if (Math.hypot(c.node.x - c.from.x, c.node.y - c.from.y) < 16) return;
       const k = nearestSeat(c.node.position);
       if (k < 0) {
@@ -368,6 +375,16 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
         if (loop.idea && !loop.learned.has(loop.idea)) {
           // "I try. I fail. I learn." The first print of a new idea crumbles; back to PRINT.
           loop.learned.add(loop.idea);
+          // The print tries to wear its picture, but a new idea has none yet: final-beast's texture
+          // loader really fails (TextureUnavailable) and De shows it. Next time De has learned.
+          const de = c;
+          void Effect.runPromise(Effect.result(Effect.scoped(Effect.gen(function* () {
+            const assets = yield* makeTextureAssets();
+            // The idea's picture is still blank (four empty bytes): it cannot be decoded.
+            return yield* assets.image(`data:image/png;base64,AAAA#${loop.idea}`);
+          })))).then((r) => {
+            if (Result.isFailure(r)) feel(fx, { x: de.node.x, y: de.node.y - 160 }, reasonOf(r.failure), de.art);
+          });
           bits.push(...burst(fx, { x: 0, y: 0 }, [0xd8c3a5, 0x9a8a74, 0xffffff], 26, 320));
           ideaView.alpha = 0.3;
           tone(140, { dur: 0.4, type: "sawtooth", slide: 0.4, gain: 0.25 });
@@ -375,11 +392,11 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
         }
         break;
       case "give":
+        // ODiVi carries the print to oDivi (sheet: "ODiVi carries"; the boards disagree on who
+        // organizes and who carries: kept open, see the INDEX conflicts). The loop waits.
         if (loop.idea) {
-          addPrint(loop.idea, loop.color);
-          loop.made++;
-          setIdea(undefined);
-          ideaView.alpha = 0;
+          carry = { stage: "fetch", kind: loop.idea, color: loop.color, busy: false };
+          return "carry";
         }
         break;
       case "repeat": loop.lap++; break;
@@ -387,7 +404,146 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
     return undefined;
   }
 
+  // ---- ODiVi carries the print: a Joint (attach). Letting go keeps the pose (remove + twin). ----
+  type Carry = { stage: "fetch" | "walk" | "home"; kind: Kind; color: number; busy: boolean; print?: { node: Container; art: Container } };
+  let carry: Carry | undefined;
+  let carries = 0;
+  const top = { x: 0, y: -175 };
+  const centre = { x: 0, y: 60 };
+  const giveSpot = () => {
+    const s = seatAt(6);
+    return { x: s.x * 0.62, y: s.y * 0.62 + 40 };
+  };
+  const driveCarry = () => {
+    if (!carry || carry.busy) return;
+    const od = cards[2]!;
+    const dest = carry.stage === "fetch" ? centre : carry.stage === "walk" ? giveSpot() : seatAt(2);
+    if (Math.hypot(od.node.x - dest.x, od.node.y - dest.y) > 6) {
+      if (od !== held) od.target = dest;
+      return;
+    }
+    const k = carry;
+    if (k.stage === "fetch") {
+      // Pick up: the print is mounted on ODiVi's back and attached there.
+      k.busy = true;
+      const print = printNode(k.kind, k.color, { x: od.node.x + top.x, y: od.node.y + top.y });
+      move.edit(
+        (sw) =>
+          Effect.gen(function* () {
+            yield* sw.mount(() => print.node);
+            yield* sw.attach({ node: print.node, scope: print.node, point: { x: 0, y: 0 } }, { node: od.node, scope: od.node, point: top });
+          }),
+        (ok, reason) => {
+          k.busy = false;
+          if (!ok) return feel(fx, { x: od.node.x, y: od.node.y - 200 }, reason ?? "conflict", od.art);
+          k.print = print;
+          k.stage = "walk";
+          setIdea(undefined);
+          ideaView.alpha = 0;
+          perform(od, true);
+        },
+      );
+    } else if (k.stage === "walk") {
+      // Hand over: final-beast has no detach, so the print is removed and a twin is mounted at the
+      // very same pose (dec-006). oDivi gives it out to the shelf.
+      k.busy = true;
+      const old = k.print!;
+      const twin = printNode(k.kind, k.color, { x: old.node.x, y: old.node.y });
+      twin.node.rotation = old.node.rotation;
+      move.edit(
+        (sw) =>
+          Effect.gen(function* () {
+            yield* sw.remove(old.node);
+            yield* sw.mount(() => twin.node);
+          }),
+        (ok, reason) => {
+          k.busy = false;
+          if (!ok) return feel(fx, { x: od.node.x, y: od.node.y - 200 }, reason ?? "busy", od.art);
+          lastHandover = { x: Math.round(twin.node.x), y: Math.round(twin.node.y) };
+          perform(cards[6]!, true);
+          addPrint(k.kind, k.color, twin);
+          loop.made++;
+          k.stage = "home";
+        },
+      );
+    } else {
+      carry = undefined;
+      carries++;
+      loop.at = 7;
+      loop.t = 0;
+    }
+  };
+  let lastHandover: PointData | undefined;
+
+  // ---- 🟰 The crew lines up: a Line (linkDistribution equal + linkAlignment chain) ----
+  let lined = false;
+  const at0 = (n: Container) => ({ node: n, scope: n, point: { x: 0, y: 0 } });
+  const lineUp = () => {
+    if (carry) return feel(fx, cards[2]!.node.position, "busy", cards[2]!.art);
+    if (!lined) {
+      const crewNodes = cards.map((c) => c.node);
+      const start = { x: -1700, y: 400 };
+      move.edit(
+        (sw) =>
+          Effect.gen(function* () {
+            yield* sw.transform(crewNodes[0]!, { translate: { x: start.x - crewNodes[0]!.x, y: start.y - crewNodes[0]!.y } });
+            yield* sw.distributeOnce({ anchors: crewNodes.map(at0), axis: worldX, spacing: { kind: "fixed", gaps: 215 }, references: [0] });
+            for (const n of crewNodes.slice(1)) yield* sw.alignOnce(at0(n), at0(crewNodes[0]!), worldY);
+            yield* sw.linkDistribution({ anchors: crewNodes.map(at0), axis: worldX, spacing: { kind: "equal" }, references: [0, 7] });
+            for (let i = 1; i < 8; i++) yield* sw.linkAlignment(at0(crewNodes[i]!), at0(crewNodes[i - 1]!), worldY);
+          }),
+        (ok, reason) => {
+          if (!ok) return cards.forEach((c) => feel(fx, { x: c.node.x, y: c.node.y - 150 }, reason ?? "conflict", c.art));
+          lined = true;
+          for (const c of cards) {
+            c.seat = -1;
+            c.target = undefined;
+            voice(c, 7);
+          }
+          cheer();
+        },
+      );
+      return;
+    }
+    // Let go of hands: every div is removed and a twin mounted at its pose (no detach).
+    const twins = cards.map((c) => {
+      const t = card(c.i, textures[c.i]!, { x: c.node.x, y: c.node.y });
+      return t;
+    });
+    move.edit(
+      (sw) =>
+        Effect.gen(function* () {
+          for (const [i, c] of cards.entries()) {
+            yield* sw.remove(c.node);
+            yield* sw.mount(() => twins[i]!.node);
+            sw.bindGrab(at0(twins[i]!.node), twins[i]!.node);
+          }
+          sw.root.setChildIndex(fx, sw.root.children.length - 1);
+        }),
+      (ok, reason) => {
+        if (!ok) return feel(fx, cards[0]!.node.position, reason ?? "busy");
+        twins.forEach((t, i) => {
+          cards[i] = t;
+          wireCard(t);
+        });
+        lined = false;
+        pop();
+      },
+    );
+  };
+  const lineBtn = document.createElement("button");
+  lineBtn.className = "btn clap";
+  lineBtn.textContent = "🟰";
+  lineBtn.setAttribute("aria-label", "line up the crew");
+  lineBtn.onclick = lineUp;
+  document.querySelector(".tools")?.prepend(lineBtn);
+
   expose("__troy", {
+    lineUp,
+    lined: () => lined,
+    carry: () => (carry ? carry.stage : carries),
+    handover: () => lastHandover,
+    xs: () => cards.map((c) => Math.round(c.node.x)),
     team: "divis",
     camera: () => camera.snapshot(),
     screen: (name: string) => {
@@ -441,16 +597,17 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
   const step = 1.1;
   frames((t, dt) => {
     stepBits(bits, dt);
+    driveCarry();
     // Loop: the spark walks seat to seat and waits where the right div is missing.
     const here = cards[loop.at]!;
-    const ready = here.seat === loop.at;
+    const ready = here.seat === loop.at && !carry;
     loop.waiting = !ready;
     if (ready) {
       loop.t += dt;
       if (loop.t >= step) {
         loop.t = 0;
         const r = perform(here);
-        loop.at = r === "retry" ? 4 : (loop.at + 1) % 8;
+        loop.at = r === "retry" ? 4 : r === "carry" ? loop.at : (loop.at + 1) % 8;
       }
     } else loop.t = 0;
     const a = seatAt(loop.at);
@@ -488,8 +645,14 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
       if (c !== held && c.target) {
         const dx = c.target.x - c.node.x;
         const dy = c.target.y - c.node.y;
-        if (Math.hypot(dx, dy) < 1) c.target = undefined;
-        else moves.push({ scope: c.node, edit: { translate: { x: dx * Math.min(1, dt * 9), y: dy * Math.min(1, dt * 9) } } });
+        const d = Math.hypot(dx, dy);
+        if (d < 1) c.target = undefined;
+        else if (carry && c === cards[2]) {
+          // ODiVi walks (carrying), it does not snap.
+          const k = Math.min(1, (300 * dt) / d);
+          moves.push({ scope: c.node, edit: { translate: { x: dx * k, y: dy * k } } });
+          c.art.rotation = Math.sin(t * 10) * 0.06;
+        } else moves.push({ scope: c.node, edit: { translate: { x: dx * Math.min(1, dt * 9), y: dy * Math.min(1, dt * 9) } } });
       }
     }
     for (const p of prints) {
