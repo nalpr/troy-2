@@ -135,4 +135,28 @@ teams.r2caravan = async ({ page, T, drag, tap, w, log, shot }) => {
   void a;
 };
 
+teams.r2parade = async ({ page, T, drag, tap, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/parade/?skip`); await w(3500);
+  await T(p, "focus"); await w(1500);
+  // Grab by the instrument: lift (world feedback swapped).
+  const g = await T(p, "grip", 2);
+  await p.mouse.move(g.x, g.y); await p.mouse.down(); await w(120); await p.mouse.move(g.x + 60, g.y - 30, { steps: 8 }); await w(400);
+  await shot(p, "r2-parade-instrument-grab");
+  await p.mouse.up(); await w(500);
+  const s0 = await T(p, "state");
+  await T(p, "lineUp"); await w(1200);
+  const s1 = await T(p, "state");
+  await T(p, "focus"); await w(1300);
+  await shot(p, "r2-parade-lined-up");
+  log("line up: friends joined", s1.joined, "feelings", await T(p, "feelings"));
+  await T(p, "lineUp"); await w(500);
+  await shot(p, "r2-parade-refuses-zigzag");
+  log("zigzag refused →", await T(p, "feelings"), "spacing still equal", (await T(p, "state")).xs);
+  // double-tap on empty sky
+  await p.mouse.click(700, 120); await w(120); await p.mouse.click(700, 120); await w(800);
+  log("double tap → feelings", await T(p, "feelings"));
+  void s0; void drag; void tap;
+};
+
 export default teams;

@@ -93,6 +93,16 @@ belonging**, or **Refusal has a reason**. Every refusal is a real tagged final-b
 | Striped roofs, a gravel yard and a star badge | `makeTextureAssets` → `pattern` / `image` | (richer art, prepared outside the edit lease) |
 | A failed coupling or a failed engine move shows its reason | `AttachmentRejected.reason` | Refusal has a reason |
 
+### 🥁 Parade
+| Feature | final-beast API | Law |
+| --- | --- | --- |
+| 👏 or double-tap empty ground: loose friends line up behind the band **once**, then keep no rule (they don't follow) | `distributeOnce` (fixed gaps) + `alignOnce` | Line (a one-shot command is not a law) · Touching isn't belonging |
+| The next clap asks the band for a zig-zag; every musician frowns 😤 and spacing stays equal | `distributeOnce` → `AttachmentRejected{reason:"conflict"}` | Refusal has a reason (the line already has a rule) |
+| Grab a musician by the instrument: a second handle whose anchor is on the instrument | `bindGrab({node: kit, scope: musician, point: grip})` | Joint (the handle is part of the body) |
+| While held: the World's own grab feedback is swapped; the musician lifts, and squashes when dropped | world `REPLACE_FEEDBACK` → `grabFeedback` | (feel) |
+| A failed join or march step shows its reason on that character | `AttachmentRejected.reason`, transform rejections | Refusal has a reason |
+| Cobblestone street | `makeTextureAssets` → `pattern` | (richer art) |
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.

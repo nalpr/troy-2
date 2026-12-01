@@ -1,7 +1,9 @@
 import { Effect } from "effect";
-import { Container, Graphics, GraphicsPath, Rectangle } from "pixi.js";
+import { Container, Graphics, GraphicsPath, Rectangle, type Texture } from "pixi.js";
 import {
   coverageSurface,
+  makeTextureAssets,
+  pattern,
   linear,
   grid,
   mountPrepared,
@@ -23,6 +25,7 @@ import { hud, intro } from "../kit/hud";
 import { frames, motor, value, isPressed, type Motion } from "../kit/motor";
 import { boop, cheer, clunk, midi, noise, pentatonic, tone } from "../kit/sound";
 import { onTap } from "../kit/tap";
+import { feel } from "../kit/feel";
 
 /**
  * PARADE — the Line team. Six musicians share one final-beast linkDistribution (equal spacing
@@ -42,12 +45,15 @@ const rules: Record<string, { tempo: number; root: number; wave: OscillatorType;
   town: { tempo: 0.85, root: 64, wave: "square", gain: 0.16 },
   night: { tempo: 1.3, root: 72, wave: "sine", gain: 0.5 },
 };
+const cobblesUrl = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40"><rect width="60" height="40" fill="#8a6a50"/><rect x="2" y="2" width="26" height="16" rx="6" fill="#a7866a"/><rect x="32" y="2" width="26" height="16" rx="6" fill="#9b7a5e"/><rect x="-13" y="22" width="26" height="16" rx="6" fill="#9b7a5e"/><rect x="17" y="22" width="26" height="16" rx="6" fill="#a7866a"/><rect x="47" y="22" width="26" height="16" rx="6" fill="#a7866a"/></svg>',
+)}`;
 const coats = [0xe84a5f, 0x2f9bff, 0xffc93c, 0x8b5cf6, 0x10b981, 0xff6fb5];
 
 function musician(i: number) {
   const node = new Container({ position: { x: -1750 + i * 120, y: 0 } });
   node.hitArea = new Rectangle(-50, -220, 100, 230);
-  const puppet = new Container({ eventMode: "none" });
+  const puppet = new Container({ eventMode: "passive" });
   node.addChild(puppet);
   const legs = new Graphics();
   const coat = coats[i]!;
@@ -76,7 +82,9 @@ function musician(i: number) {
   const lantern = new Graphics().circle(0, -120, 130).fill({ color: 0xfff1a8, alpha: 0.18 }).circle(0, -120, 70).fill({ color: 0xfff1a8, alpha: 0.18 });
   lantern.alpha = 0;
   puppet.addChild(lantern, legs, body, belt, kit, head, f.node, hat, brim, plume);
-  return { node, puppet, legs, kit, face: f, lantern, plume, i, blush: 0, hop: 0 };
+  for (const c of puppet.children) if (c !== kit) c.eventMode = "none";
+  const grip = kit.getLocalBounds();
+  return { node, puppet, legs, kit, face: f, lantern, plume, i, blush: 0, hop: 0, held: 0, squash: 0, grip: { x: grip.x + grip.width / 2, y: grip.y + grip.height / 2 } };
 }
 type Musician = ReturnType<typeof musician>;
 
@@ -98,7 +106,7 @@ function friend(kind: number) {
 }
 type Friend = ReturnType<typeof friend>;
 
-function backdrop() {
+function backdrop(cobbles?: Texture) {
   const root = new Container({ eventMode: "none" });
   const sky = new Graphics();
   sky.rect(-2100, -760, 1400, 1260).fill(0x9be7ff).rect(-700, -760, 1400, 1260).fill(0xffd59a).rect(700, -760, 1400, 1260).fill(0x1c2260);
@@ -136,7 +144,9 @@ function backdrop() {
   root.addChild(stars.root);
   root.addChild(new Graphics().circle(1820, -520, 90).fill(0xfff6c2).circle(1860, -545, 80).fill(0x1c2260));
   // The street.
-  root.addChild(new Graphics().rect(-2100, 0, 4200, 500).fill(0x6b4f3a).rect(-2100, 0, 4200, 22).fill(0x8a6a50));
+  root.addChild(new Graphics().rect(-2100, 0, 4200, 500).fill(0x6b4f3a));
+  if (cobbles) root.addChild(surface(new GraphicsPath().rect(-2100, 0, 4200, 120), { fill: pattern(cobbles) }));
+  root.addChild(new Graphics().rect(-2100, 0, 4200, 14).fill(0x8a6a50));
   root.addChild(new Graphics().rect(-2100, 120, 4200, 380).fill(0x4f8f3d).rect(-700, 120, 1400, 380).fill(0xb0a090).rect(700, 120, 1400, 380).fill(0x23305e));
   // Seams: the borders are visible so the change of rules is visible.
   for (const x of [-700, 700]) root.addChild(new Graphics().rect(x - 4, -760, 8, 1260).fill({ color: 0xffffff, alpha: 0.35 }));
@@ -148,9 +158,13 @@ const runParade = (world: WorldActor) =>
     let decor!: ReturnType<typeof backdrop>;
     yield* mountPrepared(
       world,
-      Effect.succeed(() => {
-        decor = backdrop();
-        return decor.root;
+      Effect.gen(function* () {
+        const assets = yield* makeTextureAssets();
+        const cobbles = yield* assets.pattern(cobblesUrl);
+        return () => {
+          decor = backdrop(cobbles);
+          return decor.root;
+        };
       }),
       {
         bind: (space) =>
@@ -165,7 +179,11 @@ const runParade = (world: WorldActor) =>
             // The Line: one equal-spacing distribution + a chain of Y alignments.
             yield* space.linkDistribution({ anchors: band.map((m) => at(m.node)), axis: worldX, spacing: { kind: "equal" }, references: [0, 5] });
             for (let i = 1; i < band.length; i++) yield* space.linkAlignment(at(band[i]!.node), at(band[i - 1]!.node), worldY);
-            for (const m of band) space.bindGrab(at(m.node), m.node);
+            for (const m of band) {
+              space.bindGrab(at(m.node), m.node);
+              // A second handle: grab a musician by its instrument (the anchor lives on the instrument).
+              space.bindGrab({ node: m.kit, scope: m.node, point: m.grip }, m.kit);
+            }
             const friends: Friend[] = [];
             for (let k = 0; k < 3; k++) {
               const fr = friend(k);
@@ -208,6 +226,7 @@ function play(
   let stepped = 0;
   let owed = 0;
   let checking: Friend | undefined;
+  let lastRefusal = 0;
   const stepLen = 70;
   const xs = () => members.map((n) => n.x);
   const spacing = () => Math.abs(band[5]!.node.x - band[0]!.node.x) / 5;
@@ -257,8 +276,11 @@ function play(
           yield* s.linkDistribution({ anchors: [at(end), at(fr.node)], axis: worldX, spacing: { kind: "fixed", gaps: gap }, references: [0] });
           yield* s.linkAlignment(at(fr.node), at(end), worldY);
         }),
-      (done) => {
-        if (!done) return;
+      (done, reason) => {
+        if (!done) {
+          feel(fx, { x: fr.node.x, y: fr.node.y - 170 }, reason ?? "conflict", fr.puppet);
+          return;
+        }
         fr.joined = true;
         members.push(fr.node);
         if (dir > 0) ends.right = fr.node;
@@ -271,8 +293,88 @@ function play(
     return ok;
   };
 
+  /**
+   * Line up! A one-shot command (distributeOnce + alignOnce): the loose friends queue behind the
+   * band once and keep no rule afterwards. If nobody is loose, the band is asked for a zig-zag
+   * (uneven one-shot gaps) and refuses: its persistent equal-spacing link says no (conflict).
+   */
+  let lineUps = 0;
+  const lineUp = () => {
+    lineUps++;
+    const loose = friends.filter((f) => !f.joined);
+    const tail = dir > 0 ? ends.left : ends.right;
+    const at = (n: Container): Anchor => ({ node: n, scope: n, point: origin });
+    tone(midi(76), { dur: 0.08, type: "square", gain: 0.15 });
+    tone(midi(81), { dur: 0.12, type: "square", gain: 0.15, delay: 0.1 });
+    if (loose.length && lineUps % 2 === 1) {
+      move.edit(
+        (s) =>
+          Effect.gen(function* () {
+            yield* s.distributeOnce({ anchors: [at(tail), ...loose.map((f) => at(f.node))], axis: worldX, spacing: { kind: "fixed", gaps: dir > 0 ? -150 : 150 }, references: [0] });
+            for (const f of loose) yield* s.alignOnce(at(f.node), at(tail), worldY);
+          }),
+        (ok, reason) => {
+          if (!ok) {
+            for (const f of loose) feel(fx, { x: f.node.x, y: f.node.y - 170 }, reason ?? "conflict", f.puppet);
+            return;
+          }
+          for (const f of loose) {
+            f.wiggle = 1;
+            bits.push(...burst(fx, { x: f.node.x, y: f.node.y - 60 }, [0xffffff, 0xffe14d], 8, 160));
+          }
+          cheer();
+        },
+      );
+    } else {
+      const gaps = [60, 220, 60, 220, 60].map((g) => g * dir);
+      move.edit(
+        (s) => s.distributeOnce({ anchors: band.map((m) => at(m.node)), axis: worldX, spacing: { kind: "fixed", gaps }, references: [0] }),
+        (ok, reason) => {
+          if (ok) return;
+          for (const m of band) feel(fx, { x: m.node.x, y: m.node.y - 270 }, reason ?? "conflict", m.puppet);
+        },
+      );
+    }
+  };
+  // Double-tap on empty ground (never a navigation), or the clap button.
+  let lastTap = { t: 0, x: 0, y: 0 };
+  mount.addEventListener("pointerup", (e) => {
+    const p = space.root.toLocal({ x: e.clientX, y: e.clientY });
+    if ([...band.map((m) => m.node), ...friends.map((f) => f.node)].some((n) => Math.hypot(n.x - p.x, n.y - 90 - p.y) < 130)) return;
+    const now = performance.now();
+    if (now - lastTap.t < 380 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+      lineUp();
+      lastTap.t = 0;
+    } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+  });
+  const clap = document.createElement("button");
+  clap.className = "btn clap";
+  clap.textContent = "👏";
+  clap.setAttribute("aria-label", "line up");
+  clap.onclick = lineUp;
+  document.querySelector(".tools")?.prepend(clap);
+  // Held by the instrument: swap the World's own grab feedback (REPLACE_FEEDBACK → grabFeedback)
+  // and lift; on release, squash.
+  for (const m of band) {
+    m.kit.on("pointerdown", () => {
+      m.held = 1;
+      setTimeout(() => world.send({ type: "REPLACE_FEEDBACK" }), 40);
+      tone(midi(67 + m.i), { dur: 0.1, type: "sine", gain: 0.2 });
+    });
+    m.node.on("pointerdown", () => (m.held = 1));
+  }
+  window.addEventListener("pointerup", () => {
+    for (const m of band) if (m.held) {
+      m.held = 0;
+      m.squash = 1;
+    }
+  });
+
   expose("__troy", {
     team: "parade",
+    lineUp,
+    grip: (i: number) => band[i]!.kit.toGlobal(band[i]!.grip),
+    feelings: () => ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
     camera: () => camera.snapshot(),
     screen: (name: string) => {
       const n = name.startsWith("m") ? band[Number(name.slice(1))]!.node : friends[Number(name.slice(1))]!.node;
@@ -372,7 +474,12 @@ function play(
     // Spring back to the street when a grab left the line floating.
     const y0 = band[0]!.node.y;
     if (!dy && Math.abs(y0) > 0.5 && !band.some((m) => m.hop > 0)) moves.push({ scope: band[0]!.node, edit: { translate: { x: 0, y: -y0 * Math.min(1, dt * 8) } } });
-    if (moves.length && move.send(moves)) owed = 0;
+    if (moves.length && move.send(moves, (n, refused) => {
+      if (!n || performance.now() - lastRefusal < 1500) return;
+      lastRefusal = performance.now();
+      const who = band.find((m) => m.node === refused[0]!.scope);
+      if (who) feel(fx, { x: who.node.x, y: who.node.y - 270 }, refused[0]!.reason, who.puppet);
+    })) owed = 0;
 
     // Puppetry: plain Pixi decoration inside each scope (not constrained).
     for (const m of band) {
@@ -380,7 +487,10 @@ function play(
       m.legs.clear().moveTo(-14, -42).lineTo(-14 + Math.sin(s) * 12, 0).moveTo(14, -42).lineTo(14 - Math.sin(s) * 12, 0).stroke({ color: ink, width: 9, cap: "round" });
       m.puppet.scale.x += ((dir > 0 ? 1 : -1) * Math.abs(m.puppet.scale.y) - m.puppet.scale.x) * Math.min(1, dt * 10);
       m.puppet.scale.y += (1 - m.puppet.scale.y) * Math.min(1, dt * 8);
-      m.puppet.y = -Math.abs(Math.sin(s)) * 6;
+      m.squash = Math.max(0, m.squash - dt * 3);
+      m.puppet.y = -Math.abs(Math.sin(s)) * 6 - m.held * 34;
+      if (m.held) m.puppet.scale.y = 1.12;
+      else if (m.squash > 0) m.puppet.scale.y = 1 - Math.sin(m.squash * Math.PI) * 0.25;
       m.plume.rotation = Math.sin(s * 0.5) * 0.2;
       m.lantern.alpha += ((areaOf(m.node) === "night" ? 1 : 0) - m.lantern.alpha) * Math.min(1, dt * 3);
       m.face.set({ x: dir, y: 0 }, 0.4 + m.blush, m.hop > 0);

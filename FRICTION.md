@@ -109,6 +109,15 @@ Each gap below gives what was missing, what the glue does, and where to find it.
     *why* but not *who* or *where* (except the occupancy `cell`). The team decides which character
     shows the face.
 
+27. **One-shot commands are all-or-nothing, with no "who blocked it".** A zig-zag `distributeOnce`
+    over a linked band fails with one `conflict`. The team cannot tell which link refused, so every
+    musician frowns.
+28. **Grab feedback is not a public API.** `grabFeedback` is internal to the pixi world. The only
+    lever is the `REPLACE_FEEDBACK` event, which works only while a grab is held, and it toggles
+    rather than sets. Lift and squash are team puppetry on art inside the scope.
+29. **Two handles on one scope have no identity.** `bindGrab` doesn't report which handle took the
+    grab. To know "held by the instrument", the team listens to pixi `pointerdown` on the handle.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)
