@@ -59,7 +59,7 @@ type Wave = OscillatorType;
 
 const ringR = 370;
 const seatAt = (k: number) => ({ x: Math.cos(-Math.PI / 2 + (k / 8) * Math.PI * 2) * ringR, y: Math.sin(-Math.PI / 2 + (k / 8) * Math.PI * 2) * ringR });
-const street = [3, 6, 1, 7, 0, 5, 2, 4].map((k, i) => ({ k, x: -1590 + (i % 4) * 250, y: i < 4 ? -190 : 210 }));
+const street = [3, 6, 1, 7, 0, 5, 2, 4].map((k, i) => ({ k, x: -1200 + ((i % 3) - 1) * 250 + (i >= 6 ? 125 : 0), y: -300 + Math.floor(i / 3) * 290 }));
 const shelf = { x: 760, y: -440, cell: 160, cols: 6, rows: 5 };
 const kinds = ["cube", "star", "heart", "gear", "ring"] as const;
 type Kind = (typeof kinds)[number];
@@ -74,15 +74,20 @@ function card(i: number, tex: Texture, at: PointData) {
   node.hitArea = new Rectangle(-95, -120, 190, 240);
   const art = new Container({ eventMode: "none" });
   // seamedSurface: each layer draws its own silhouette shadow right before its face.
+  // Tarot-like card (mood from Nima's Pinterest saves): cream card, gold inner frame, colour plate.
+  // seamedSurface: each piece draws its own silhouette shadow right before its face.
   const body = seamedSurface(
     [
       { contour: cardPath(184, 236), treatment: { fill: { color: 0xfff3dc }, outline: { color: ink, width: 5 } } },
-      { contour: cardPath(160, 160).clone(), treatment: { fill: { color: c.color } } },
+      { contour: new GraphicsPath().roundRect(-80, -106, 160, 212, 18), treatment: { outline: { color: 0xd4a017, width: 3 } } },
+      { contour: new GraphicsPath().roundRect(-74, -100, 148, 148, 20), treatment: { fill: { color: c.color }, outline: { color: 0xd4a017, width: 3 } } },
     ],
     { offset: { x: 8, y: 10 }, fill: { color: 0x000000, alpha: 0.28 } },
   );
-  (body.children[2] as Container).y = (body.children[3] as Container).y = -26;
-  const pic = image(tex, { anchor: 0.5, width: 150, height: 150 });
+  const corners = value(repeat(value(grid({ x: -70, y: 94 }, { x: 140, y: 0 }, { x: 0, y: 0 }, 2, 1)), () =>
+    new Graphics().poly(starPts(4, 9, 3), true).fill(0xd4a017)));
+  body.addChild(corners.root);
+  const pic = image(tex, { anchor: 0.5, width: 142, height: 142 });
   pic.y = -26;
   const face = new Container();
   face.addChild(pic);
