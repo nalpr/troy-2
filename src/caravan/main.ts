@@ -1,6 +1,8 @@
-import { Effect } from "effect";
-import { Container, Graphics, GraphicsPath, Rectangle, type PointData } from "pixi.js";
-import { grid, mountPrepared, repeat, surface, type Anchor, type SpatialWorld, type WorldActor } from "../fb";
+import { Effect, Result } from "effect";
+import { Container, Graphics, Rectangle } from "pixi.js";
+import { all, areas, backdrop, badgeUrl, car, cellAt, cellCentre, front, gravelUrl, HOOK, nearest, rear, skins, speeds, stripesUrl, track, turnBy, yard, yardPad, type Car } from "./parts";
+import { feel, reasonOf } from "../kit/feel";
+import { gridOccupancy, makeTextureAssets, mountPrepared, type Anchor, type SpatialWorld, type WorldActor } from "../fb";
 import { boot, expose, zoomRange } from "../kit/boot";
 import { makeCamera, pinch, type Area } from "../kit/camera";
 import { burst, emoji, face, ink, stepBits, type Bit } from "../kit/draw";
@@ -16,159 +18,25 @@ import { onTap } from "../kit/tap";
  * whole chain comes with it; turn one and its neighbours swing around the pin. Loose wagons
  * only join when you tap the glowing hitch: touching is not belonging.
  */
-const areas: Area[] = [
-  { id: "desert", rect: { x: -2200, y: -1000, w: 1450, h: 2000 }, color: "#f4b860", icon: "🌵" },
-  { id: "snow", rect: { x: -750, y: -1000, w: 1500, h: 2000 }, color: "#bfe6ff", icon: "❄️" },
-  { id: "jungle", rect: { x: 750, y: -1000, w: 1450, h: 2000 }, color: "#3fa34d", icon: "🌴" },
-];
-const all = { x: -2200, y: -1000, w: 4400, h: 2000 };
-const speeds: Record<string, number> = { desert: 300, snow: 120, jungle: 200 };
-const HOOK = 70;
-
-// The track: a closed wavy loop, sampled once and walked by arc length.
-const samples: { x: number; y: number; s: number }[] = [];
-{
-  let s = 0;
-  let prev: PointData | undefined;
-  for (let i = 0; i <= 1200; i++) {
-    const u = (i / 1200) * Math.PI * 2;
-    const p = { x: Math.cos(u) * 1750, y: Math.sin(u) * 620 + Math.sin(u * 3) * 110 + 40 };
-    if (prev) s += Math.hypot(p.x - prev.x, p.y - prev.y);
-    samples.push({ ...p, s });
-    prev = p;
-  }
-}
-const loop = samples[samples.length - 1]!.s;
-function track(s: number) {
-  s = ((s % loop) + loop) % loop;
-  let lo = 0;
-  let hi = samples.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if (samples[mid]!.s < s) lo = mid;
-    else hi = mid;
-  }
-  const a = samples[lo]!;
-  const b = samples[hi]!;
-  const k = (s - a.s) / (b.s - a.s || 1);
-  return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, angle: Math.atan2(b.y - a.y, b.x - a.x) };
-}
-const nearest = (p: PointData) => {
-  let best = samples[0]!;
-  let d = Infinity;
-  for (const q of samples) {
-    const e = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
-    if (e < d) {
-      d = e;
-      best = q;
-    }
-  }
-  return best.s;
-};
-const turnBy = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-
-const animals = ["🐻", "🐰", "🦁", "🐼", "🐪", "🐧", "🐘"];
-const paint = [0xe84a5f, 0x2f9bff, 0xffc93c, 0x8b5cf6, 0xff8a3d, 0x10b981, 0xff6fb5];
-
-function car(kind: "engine" | number) {
-  const node = new Container();
-  node.hitArea = new Rectangle(-80, -70, 160, 120);
-  const art = new Container({ eventMode: "none" });
-  const wheels: Graphics[] = [];
-  for (const x of [-42, 42]) {
-    const w = new Graphics().circle(0, 0, 20).fill(ink).circle(0, 0, 9).fill(0xdddddd).rect(-2, -18, 4, 36).fill(0xdddddd);
-    w.position.set(x, 30);
-    wheels.push(w);
-  }
-  const cap = new Graphics().roundRect(-64, -62, 128, 22, 11).fill(0xffffff).stroke({ color: 0xcfe8ff, width: 3 });
-  cap.alpha = 0;
-  let rider: Container;
-  let f: ReturnType<typeof face> | undefined;
-  const light = new Graphics().poly([80, -10, 520, -170, 520, 150]).fill({ color: 0xfff6b0, alpha: 0.22 });
-  light.alpha = 0;
-  if (kind === "engine") {
-    art.addChild(light);
-    art.addChild(surface(new GraphicsPath().roundRect(-70, -40, 150, 70, 18), { fill: { color: 0xe84a5f }, outline: { color: ink, width: 5 } }));
-    art.addChild(surface(new GraphicsPath().roundRect(-70, -90, 70, 60, 10), { fill: { color: 0x2f9bff }, outline: { color: ink, width: 5 } }));
-    art.addChild(surface(new GraphicsPath().rect(30, -84, 26, 46), { fill: { color: ink } }));
-    art.addChild(surface(new GraphicsPath().poly([80, -10, 104, 26, 80, 26]), { fill: { color: 0xffc93c }, outline: { color: ink, width: 4 } }));
-    f = face(30);
-    f.node.position.set(34, -4);
-    art.addChild(f.node);
-    rider = emoji("🐵", 40);
-    rider.position.set(-36, -64);
-  } else {
-    const c = paint[kind % paint.length]!;
-    art.addChild(surface(new GraphicsPath().roundRect(-66, -40, 132, 70, 14), { fill: { color: c }, outline: { color: ink, width: 5 } }));
-    art.addChild(surface(new GraphicsPath().rect(-66, -40, 132, 14), { fill: { color: 0xffffff, alpha: 0.35 } }));
-    rider = emoji(animals[kind % animals.length]!, 54);
-    rider.position.set(0, -44);
-  }
-  art.addChildAt(rider, kind === "engine" ? art.children.length : 0);
-  art.addChild(...wheels, cap);
-  // Hooks: small brass rings at both ends, a visible joint.
-  art.addChild(new Graphics().circle(-HOOK, 10, 9).fill(0xffc93c).stroke({ color: ink, width: 3 }));
-  if (kind !== "engine") art.addChild(new Graphics().circle(HOOK, 10, 9).fill(0xffc93c).stroke({ color: ink, width: 3 }));
-  node.addChild(art);
-  return { node, art, wheels, rider, cap, light, face: f, kind, hop: 0, snow: 0 };
-}
-type Car = ReturnType<typeof car>;
-const front = (c: Car): Anchor => ({ node: c.node, scope: c.node, point: { x: HOOK, y: 10 } });
-const rear = (c: Car): Anchor => ({ node: c.node, scope: c.node, point: { x: -HOOK, y: 10 } });
-
-function backdrop() {
-  const root = new Container({ eventMode: "none" });
-  root.addChild(new Graphics().rect(-2200, -1000, 1450, 2000).fill(0xf6d58e).rect(-750, -1000, 1500, 2000).fill(0xeaf6ff).rect(750, -1000, 1450, 2000).fill(0x5cbf60));
-  for (const x of [-750, 750]) root.addChild(new Graphics().rect(x - 5, -1000, 10, 2000).fill({ color: 0xffffff, alpha: 0.5 }));
-  // Desert dunes and cacti, snowy peaks and pines, jungle palms: final-beast repeat() everywhere.
-  const cacti = value(repeat(value(grid({ x: -2050, y: -850 }, { x: 330, y: 40 }, { x: 160, y: 420 }, 4, 5)), ({ index }) => {
-    const g = new Graphics();
-    g.roundRect(-14, -90, 28, 90, 14).fill(0x4caf50).stroke({ color: ink, width: 3 });
-    g.roundRect(-44, -66, 18, 40, 9).fill(0x4caf50).roundRect(26, -76 + (index % 3) * 8, 18, 44, 9).fill(0x4caf50);
-    return g;
-  }));
-  root.addChild(cacti.root);
-  root.addChild(new Graphics().poly([-700, -380, -420, -900, -140, -380]).fill(0xb8c7d9).poly([-500, -760, -420, -900, -340, -760]).fill(0xffffff));
-  root.addChild(new Graphics().poly([-200, -380, 180, -980, 560, -380]).fill(0x9fb3c8).poly([70, -800, 180, -980, 290, -800]).fill(0xffffff));
-  const pines = value(repeat(value(grid({ x: -680, y: -250 }, { x: 260, y: 0 }, { x: 130, y: 360 }, 6, 4)), () =>
-    new Graphics().poly([0, -110, -44, 0, 44, 0]).fill(0x2e7d5b).poly([0, -130, -20, -90, 20, -90]).fill(0xffffff).rect(-7, 0, 14, 18).fill(0x6b4f3a)));
-  root.addChild(pines.root);
-  const palms = value(repeat(value(grid({ x: 850, y: -820 }, { x: 300, y: 50 }, { x: 150, y: 430 }, 4, 5)), ({ index }) => {
-    const g = new Graphics().moveTo(0, 0).quadraticCurveTo(14, -60, 4, -130).stroke({ color: 0x8b5a2b, width: 12, cap: "round" });
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k - 2) * 0.6 + (index % 2) * 0.1;
-      g.moveTo(4, -130).quadraticCurveTo(4 + Math.cos(a) * 40, -130 + Math.sin(a) * 60 - 20, 4 + Math.cos(a) * 80, -130 + Math.sin(a) * 50 + 30).stroke({ color: 0x1b7a33, width: 10, cap: "round" });
-    }
-    return g;
-  }));
-  root.addChild(palms.root);
-  // Rails and sleepers. The sleepers are repeat() over explicit placements along the loop.
-  const placements = [];
-  for (let s = 0, i = 0; s < loop; s += 46, i++) {
-    const p = track(s);
-    placements.push({ index: i, x: p.x, y: p.y, rotation: p.angle });
-  }
-  const sleepers = value(repeat(placements, () => new Graphics().roundRect(-8, -34, 16, 68, 4).fill(0x7a5236)));
-  root.addChild(sleepers.root);
-  const rails = new Graphics();
-  for (const side of [-22, 22]) {
-    samples.forEach((q, i) => {
-      const n = track(q.s);
-      const x = q.x - Math.sin(n.angle) * side;
-      const y = q.y + Math.cos(n.angle) * side;
-      if (i === 0) rails.moveTo(x, y);
-      else rails.lineTo(x, y);
-    });
-    rails.stroke({ color: 0x6d6d7a, width: 7 });
-  }
-  root.addChild(rails);
-  return root;
-}
-
 const runCaravan = (world: WorldActor) =>
-  mountPrepared(world, Effect.succeed(backdrop), {
+  mountPrepared(
+    world,
+    // Textures load outside the World edit (makeTextureAssets), as final-beast requires.
+    Effect.gen(function* () {
+      const assets = yield* makeTextureAssets();
+      const [stripes, badge, gravel] = yield* Effect.all([assets.pattern(stripesUrl), assets.image(badgeUrl), assets.pattern(gravelUrl)], { concurrency: 3 });
+      skins.stripes = stripes;
+      skins.badge = badge;
+      return () => {
+        const root = backdrop();
+        root.addChild(yardPad(gravel));
+        return root;
+      };
+    }),
+    {
     bind: (space) =>
       Effect.gen(function* () {
+        const belly = yield* space.mount(() => new Graphics({ eventMode: "none" }));
         const train: Car[] = [];
         const s0 = -500;
         const engine = car("engine");
@@ -190,25 +58,62 @@ const runCaravan = (world: WorldActor) =>
         for (const c of train) space.bindGrab({ node: c.node, scope: c.node, point: { x: 0, y: 0 } }, c.node);
         const loose: Car[] = [];
         const parks = [
-          { x: -1100, y: 40, k: 4 },
-          { x: 0, y: 40, k: 5 },
-          { x: 1100, y: 40, k: 6 },
+          { cell: { column: -4, row: 0 }, k: 4 },
+          { cell: { column: 0, row: 0 }, k: 5 },
+          { cell: { column: 4, row: 0 }, k: 6 },
         ];
+        // The yard starts as a valid occupancy map (one wagon per cell).
+        value(gridOccupancy(parks.map((p) => ({ owner: p.k, cells: [p.cell] }))));
         for (const park of parks) {
           const w = car(park.k);
-          w.node.position.set(park.x, park.y);
-          w.node.rotation = -0.2;
+          w.node.position.copyFrom(cellCentre(park.cell));
+          w.cell = park.cell;
           yield* space.mount(() => w.node);
           space.bindGrab({ node: w.node, scope: w.node, point: { x: 0, y: 0 } }, w.node);
           loose.push(w);
         }
         const fx = yield* space.mount(() => new Container({ eventMode: "none" }));
         const knobs = yield* space.mount(() => new Container());
-        yield* Effect.sync(() => play(world, space, train, loose, fx, knobs, s0));
+        yield* Effect.sync(() => play(world, space, train, loose, fx, knobs, s0, belly));
       }),
-  });
+    },
+  );
 
-function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[], fx: Container, knobs: Container, s0: number) {
+function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[], fx: Container, knobs: Container, s0: number, belly: Graphics) {
+  const goals = new Map<Car, { x: number; y: number }>();
+  let dropped: Car | undefined;
+  let lastFeel = 0;
+  /** Law: touching isn't belonging, and refusal has a reason. A dropped wagon asks the yard's
+   * gridOccupancy for a cell; a taken cell is refused (OccupancyRejected "occupied"). */
+  const park = (w: Car) => {
+    const target = cellAt(w.node.position);
+    if (!target) {
+      w.cell = undefined;
+      return;
+    }
+    const map = gridOccupancy([
+      ...loose.filter((o) => o !== w && o.cell).map((o) => ({ owner: o, cells: [o.cell!] })),
+      { owner: w, cells: [target] },
+    ]);
+    if (Result.isFailure(map)) {
+      feel(fx, { x: w.node.x, y: w.node.y - 120 }, map.failure.reason, w.art);
+      goals.set(w, w.cell ? cellCentre(w.cell) : { x: w.node.x, y: w.node.y - yard.h * 2.2 });
+      if (!w.cell) w.cell = undefined;
+      return;
+    }
+    w.cell = target;
+    goals.set(w, cellCentre(target));
+    clunk();
+  };
+  const freeCell = (w: Car) => {
+    for (let r = yard.rows[0]; r <= yard.rows[1]; r++)
+      for (let c = yard.cols[0]; c <= yard.cols[1]; c++) {
+        const cell = { column: c, row: r };
+        const map = gridOccupancy([...loose.filter((o) => o !== w && o.cell).map((o) => ({ owner: o, cells: [o.cell!] })), { owner: w, cells: [cell] }]);
+        if (Result.isSuccess(map)) return cell;
+      }
+    return undefined;
+  };
   const mount = document.getElementById("world")!;
   const camera = makeCamera(space, mount, areas, all, zoomRange);
   pinch(space, () => mount.querySelector("canvas"), zoomRange);
@@ -223,6 +128,11 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   let wasPressed = false;
   let couplings = 0;
   const engine = train[0]!;
+  const refuse = (c: Car, e: unknown) => {
+    if (performance.now() - lastFeel < 1200) return;
+    lastFeel = performance.now();
+    feel(fx, { x: c.node.x, y: c.node.y - 130 }, reasonOf(e), c.art);
+  };
   const areaOf = (c: Car) => camera.areaAt(c.node.position)?.id ?? "desert";
   const trainRect = () => {
     const xs = train.map((c) => c.node.x);
@@ -244,6 +154,8 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   knobs.addChild(unhitch);
 
   const wire = (c: Car) => {
+    c.node.on("pointerup", () => loose.includes(c) && (dropped = c));
+    c.node.on("pointerupoutside", () => loose.includes(c) && (dropped = c));
     onTap(c.node, () => {
       if (c.kind === "engine") {
         tone(midi(79), { dur: 0.35, type: "square", gain: 0.12 });
@@ -263,8 +175,13 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
     const tail = train[train.length - 1]!;
     move.edit(
       (sp) => sp.attach(front(w), rear(tail)),
-      (ok) => {
-        if (!ok) return;
+      (ok, reason) => {
+        if (!ok) {
+          feel(fx, { x: w.node.x, y: w.node.y - 120 }, reason ?? "conflict", w.art);
+          return;
+        }
+        w.cell = undefined;
+        goals.delete(w);
         loose.splice(loose.indexOf(w), 1);
         train.push(w);
         couplings++;
@@ -295,6 +212,11 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
           wire(twin);
           train.pop();
           loose.push(twin);
+          const cell = freeCell(twin);
+          if (cell) {
+            twin.cell = cell;
+            goals.set(twin, cellCentre(cell));
+          }
           // A little hop off the rails.
           yield* Effect.catch(sw.transform(twin.node, { translate: { x: Math.sin(pose.r) * 150, y: -Math.cos(pose.r) * 150 }, turn: 0.3 }), () => Effect.void);
         }),
@@ -310,6 +232,7 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       const c = kind === "t" ? train[i] : loose[i];
       return c ? space.root.toGlobal(c.node.position) : undefined;
     },
+    cellScreen: (c: number, r: number) => space.root.toGlobal(cellCentre({ column: c, row: r })),
     tailRear: () => space.root.toGlobal(sp(rear(train[train.length - 1]!))),
     hitch: () => (hitch.visible ? space.root.toGlobal(hitch.position) : undefined),
     unhitch: () => space.root.toGlobal(unhitch.position),
@@ -319,6 +242,8 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       couplings,
       waiting: waiting > 0,
       area: areaOf(engine),
+      yard: loose.map((w) => (w.cell ? `${w.cell.column},${w.cell.row}` : "-")),
+      feelings: ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
       engine: { x: Math.round(engine.node.x), y: Math.round(engine.node.y) },
       gaps: train.slice(1).map((c, i) => {
         const a = sp(front(c));
@@ -385,6 +310,17 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
           const want = Math.atan2(a.y - b.y, a.x - b.x);
           yield* Effect.catch(sw.transform(c.node, { turn: turnBy(want - c.node.rotation) * Math.min(1, dt * 8) }), () => Effect.void);
         }
+        for (const [w, g] of goals) {
+          if (!loose.includes(w)) {
+            goals.delete(w);
+            continue;
+          }
+          const ex = g.x - w.node.x;
+          const ey = g.y - w.node.y;
+          const k = Math.min(1, dt * 7);
+          yield* Effect.catch(sw.transform(w.node, { translate: { x: ex * k, y: ey * k }, turn: -w.node.rotation * k }), (e) => Effect.sync(() => refuse(w, e)));
+          if (Math.hypot(ex, ey) < 0.5 && Math.abs(w.node.rotation) < 0.01) goals.delete(w);
+        }
         const dx = head.x - engine.node.x;
         const dy = head.y - engine.node.y;
         const pull = Math.hypot(dx, dy) > 30 ? Math.min(1, dt * 5) : 1;
@@ -392,6 +328,21 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       }),
     );
 
+    if (dropped && !pressed && !move.busy) {
+      park(dropped);
+      dropped = undefined;
+    }
+    // One long creature: a soft spine runs under every hook of the chain.
+    belly.clear();
+    if (train.length > 1) {
+      const pts = [sp({ node: engine.node, scope: engine.node, point: { x: 40, y: 0 } }), ...train.slice(1).map((c) => sp({ node: c.node, scope: c.node, point: { x: 0, y: 0 } }))];
+      belly.moveTo(pts[0]!.x + 12, pts[0]!.y + 14);
+      for (const q of pts.slice(1)) belly.lineTo(q.x + 12, q.y + 14);
+      belly.stroke({ color: 0x2a1b47, width: 70, alpha: 0.18, cap: "round", join: "round" });
+      belly.moveTo(pts[0]!.x, pts[0]!.y);
+      for (const q of pts.slice(1)) belly.lineTo(q.x, q.y);
+      belly.stroke({ color: 0xffe14d, width: 26, alpha: 0.9, cap: "round", join: "round" });
+    }
     // Puppetry and the rules of each place.
     for (const c of [...train, ...loose]) {
       const moving = train.includes(c) && speed > 0 && !pressed;
@@ -406,6 +357,10 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       }
       c.rider.y = (c.kind === "engine" ? -64 : -44) - Math.sin(Math.PI * c.hop) * 60 - (moving ? Math.abs(Math.sin(t * 8 + Number(c.kind === "engine" ? 0 : c.kind))) * 5 : 0);
       c.art.y = moving ? Math.sin(t * 14 + train.indexOf(c)) * 1.5 : 0;
+      // Heading left, the car's art flips so its roof stays up (decoration only, not the scope).
+      const up = Math.cos(c.node.rotation) < -0.05 ? -1 : Math.cos(c.node.rotation) > 0.05 ? 1 : Math.sign(c.art.scale.y) || 1;
+      c.art.scale.y += (up - c.art.scale.y) * Math.min(1, dt * 10);
+      c.rider.scale.y = Math.sign(c.art.scale.y) || 1;
     }
     engine.face?.set({ x: 1, y: 0 }, waiting ? 1 : 0.5, boost > 0);
     // Smoke and the weather of each area live in an unconstrained fx layer.

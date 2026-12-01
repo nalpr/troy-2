@@ -76,6 +76,23 @@ Twelve fluffy puffs wander, bump into each other and blush. Bumping is only cont
   `repeat` with `radial` (fluff, lily pads) and `grid` (tulips, clouds).
 - A family is membership, not geometry (ZDi). It uses no constraint, on purpose.
 
+## Round 2: the other half of the beast, and the law behind each feature
+
+Each feature expresses one final-beast law: **Joint**, **Line**, **Family**, **Touching isn't
+belonging**, or **Refusal has a reason**. Every refusal is a real tagged final-beast rejection
+(`AttachmentRejected`, `OccupancyRejected`, `CompositionRejected`, ...), shown as a face by
+`src/kit/feel.ts`: 😤 conflict · 🙅 occupied · 😳 mounted · 🥺 parent · 😵‍💫 distribution · 🤯 number · 🤔 scope · 🧭 coordinate.
+
+### 🚂 Caravan
+| Feature | final-beast API | Law |
+| --- | --- | --- |
+| The yard: parking cells inside the loop. A dropped wagon asks for a cell | `gridOccupancy` | Touching isn't belonging (a cell is claimed, not touched) |
+| A taken cell is refused, and the wagon shakes its head 🙅 and rolls back | `OccupancyRejected{reason:"occupied"}` | Refusal has a reason |
+| The engine is one seamless body: boiler, cab and chimney share one outline and one shadow | `rectangleCoverage` + `coverageSurface` + `sharedShadow` | Joint (one creature) |
+| Each wagon is a seamed set of plates with a sharp shadow | `seamedSurface` + `SharpShadow` | Joint (segments of one creature) |
+| Striped roofs, a gravel yard and a star badge | `makeTextureAssets` → `pattern` / `image` | (richer art, prepared outside the edit lease) |
+| A failed coupling or a failed engine move shows its reason | `AttachmentRejected.reason` | Refusal has a reason |
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.

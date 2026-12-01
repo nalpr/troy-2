@@ -93,6 +93,22 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 22. **Beta stack.** `xstate@6.0.0-beta.6` and `@xstate/effect@1.0.0-beta.3` are pinned exactly as
     final-beast pins them.
 
+## Round 2 gaps
+
+23. **Connected surfaces cannot span a joint.** `coverageSurface`/`seamedSurface` are static
+    geometry inside one scope. A creature made of attached cars cannot share one surface across
+    hooks that rotate. *Glue:* the engine is one connected surface and each wagon one seamed
+    surface, and the "one long creature" spine under the hooks is redrawn every frame from
+    `space.point`.
+24. **Occupancy does not place anything.** `gridOccupancy` only validates claims. Snapping a wagon
+    to its cell is team code (eased `transform` edits), and the map is rebuilt from scratch on
+    every drop, because it is immutable and has no claim or release operations.
+25. **No upright constraint.** A car heading left is upside down (its rotation is π). The art
+    inside the scope flips, which is decoration and not the constrained scope.
+26. **Rejections are values with no location.** `AttachmentRejected` and `OccupancyRejected` say
+    *why* but not *who* or *where* (except the occupancy `cell`). The team decides which character
+    shows the face.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)

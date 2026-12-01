@@ -114,4 +114,25 @@ teams.phone = async ({ page, T, w, log, shot }) => {
     await shot(p, `4${team[0]}-phone-${team}-pinched`);
   }
 };
+teams.r2caravan = async ({ page, T, drag, tap, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/caravan/?skip`); await w(3500);
+  await T(p, "approach", "snow"); await w(1500);
+  await shot(p, "r2-caravan-yard");
+  // Taken cell: drop the middle wagon onto the left wagon's cell → OccupancyRejected.
+  const a = await T(p, "screen", "l1");
+  await p.evaluate(() => window.__troy.ret());
+  await w(1200);
+  const a2 = await T(p, "screen", "l1"); const target = await T(p, "cellScreen", -4, 0);
+  await drag(p, a2, target, 20); await w(250);
+  await shot(p, "r2-caravan-refused");
+  await w(1200);
+  log("refused:", (await T(p, "state")).yard, (await T(p, "state")).feelings);
+  const a3 = await T(p, "screen", "l1"); const free = await T(p, "cellScreen", 1, 1);
+  await drag(p, a3, { x: free.x + 15, y: free.y - 10 }, 20); await w(1500);
+  log("parked:", (await T(p, "state")).yard);
+  await T(p, "focus"); await w(1500); await shot(p, "r2-caravan-creature");
+  void a;
+};
+
 export default teams;

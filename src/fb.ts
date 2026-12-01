@@ -11,7 +11,11 @@ export { surface, paintSurface } from "../vendor/final-beast/src/surface";
 export { linear, grid, radial, repeat } from "../vendor/final-beast/src/repetition";
 export { rectangleCoverage, type Face } from "../vendor/final-beast/src/rect-coverage";
 export { coverageSurface, sharedShadow, seamedSurface, rectContour } from "../vendor/final-beast/src/connected-surface";
-export { gridOccupancy } from "../vendor/final-beast/src/grid-occupancy";
+export { gridOccupancy, OccupancyRejected, type Cell } from "../vendor/final-beast/src/grid-occupancy";
+export { makeTextureAssets, image, pattern } from "../vendor/final-beast/src/texture-assets";
+export { grabFeedback } from "../vendor/final-beast/src/grab-feedback";
+export { AttachmentRejected } from "../vendor/final-beast/src/attachment";
+export { CompositionRejected } from "../vendor/final-beast/src/spatial-world";
 
 export const worldX = { kind: "world", coordinate: "x" } as const;
 export const worldY = { kind: "world", coordinate: "y" } as const;

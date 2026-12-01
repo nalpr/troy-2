@@ -1,6 +1,7 @@
 import { Effect, Result } from "effect";
 import type { Container } from "pixi.js";
 import { requestEdit, type DriverEdit, type WorldActor } from "../fb";
+import { reasonOf } from "./reason";
 
 export function value<A, E>(result: Result.Result<A, E>): A {
   if (Result.isFailure(result)) throw result.failure;
@@ -74,19 +75,21 @@ export function motor(world: WorldActor) {
     if (deferred && !pending && snapshot.matches({ session: { ready: "free" } })) settle();
   });
   const free = () => world.getSnapshot().matches({ session: { ready: "free" } });
-  type Job = { run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, unknown>; onDone?: (ok: boolean) => void };
+  type Job = { run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, unknown>; onDone?: (ok: boolean, reason?: string) => void };
   const queue: Job[] = [];
   const pump = () => {
     if (pending || !free() || !queue.length) return queue.length > 0;
     const job = queue.shift()!;
     pending = true;
     let ok = false;
+    let why: string | undefined;
     requestEdit(
       world,
       (space) =>
         job.run(space).pipe(
           Effect.tap(() => Effect.sync(() => (ok = true))),
-          Effect.ensuring(Effect.sync(() => { pending = false; job.onDone?.(ok); })),
+          Effect.tapError((e) => Effect.sync(() => (why = reasonOf(e)))),
+          Effect.ensuring(Effect.sync(() => { pending = false; job.onDone?.(ok, why); })),
         ),
       () => {
         if (pending) { pending = false; queue.unshift(job); }
@@ -101,11 +104,12 @@ export function motor(world: WorldActor) {
     },
     stats: () => ({ sent, failed }),
     /** One batched EDIT. Returns false (frame dropped) while a gesture holds the World. */
-    send(moves: readonly Motion[], done?: (failures: number) => void) {
+    send(moves: readonly Motion[], done?: (failures: number, refused: { scope: Container; reason: string }[]) => void) {
       if (pump() || pending || pressed || moves.length === 0 || !free()) return false;
       pending = true;
       sent++;
       let failures = 0;
+      const refused: { scope: Container; reason: string }[] = [];
       requestEdit(
         world,
         (space) =>
@@ -114,8 +118,11 @@ export function motor(world: WorldActor) {
             (move) =>
               move.scope.destroyed
                 ? Effect.void
-                : Effect.catch(space.transform(move.scope, move.edit), () =>
-                    Effect.sync(() => void failures++),
+                : Effect.catch(space.transform(move.scope, move.edit), (e) =>
+                    Effect.sync(() => {
+                      failures++;
+                      refused.push({ scope: move.scope, reason: reasonOf(e) });
+                    }),
                   ),
             { discard: true },
           ).pipe(
@@ -123,7 +130,7 @@ export function motor(world: WorldActor) {
               Effect.sync(() => {
                 pending = false;
                 failed += failures;
-                done?.(failures);
+                done?.(failures, refused);
               }),
             ),
           ),
@@ -151,7 +158,7 @@ export function motor(world: WorldActor) {
      * Any other World edit (attach, link, remove, mount). Queued ahead of motion so a frame of
      * animation never starves a deliberate act.
      */
-    edit<E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, E>, onDone?: (ok: boolean) => void) {
+    edit<E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, E>, onDone?: (ok: boolean, reason?: string) => void) {
       queue.push({ run, onDone } as Job);
       pump();
       return true;
