@@ -1,12 +1,13 @@
 import type { Camera, Rect } from "./camera";
 import { isMuted, setMuted, unlock } from "./sound";
+import { hex, neon } from "../style/tokens";
+import { here } from "./page";
 
 const icon = {
-  home: `<svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>`,
-  all: `<svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" fill="none" stroke-width="3"/></svg>`,
-  focus: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke-width="3"/><circle cx="12" cy="12" r="3"/></svg>`,
-  back: `<svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 0 14" fill="none" stroke-width="3" stroke-linecap="round"/></svg>`,
-  sound: `<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="w" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14" fill="none" stroke-width="2.5"/></svg>`,
+  home: `<svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10h-5v-6H9v6z"/></svg>`,
+  all: `<svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>`,
+  back: `<svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h12a6 6 0 0 1 0 12h-3"/></svg>`,
+  sound: `<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="w" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>`,
 };
 
 /** Wordless chrome: icons only (aria-labels for screen readers). */
@@ -18,7 +19,6 @@ export function hud(camera: Camera, team: { focus: () => Rect }) {
     <div class="chips"></div>
     <div class="tools">
       <button class="btn all" aria-label="see everything">${icon.all}</button>
-      <button class="btn focus" aria-label="find the team">${icon.focus}</button>
       <button class="btn back" aria-label="go back">${icon.back}</button>
       <button class="btn sound" aria-label="sound">${icon.sound}</button>
     </div>`;
@@ -36,7 +36,7 @@ export function hud(camera: Camera, team: { focus: () => Rect }) {
   }
   const $ = (s: string) => bar.querySelector<HTMLButtonElement>(s)!;
   $(".all").onclick = () => camera.overview();
-  $(".focus").onclick = () => camera.focus(team.focus());
+  void team; // Focus stays a camera verb (ghost hints, tests); its button went: less chrome.
   $(".back").onclick = () => camera.ret();
   const sound = $(".sound");
   const paintSound = () => sound.classList.toggle("off", isMuted());
@@ -53,16 +53,28 @@ export function hud(camera: Camera, team: { focus: () => Rect }) {
   };
   camera.onChange(sync);
   sync();
+  // Less clutter: the chrome fades after a quiet spell and wakes on any touch.
+  let quiet = 0;
+  const wake = () => {
+    document.body.classList.remove("calm");
+    clearTimeout(quiet);
+    quiet = window.setTimeout(() => document.body.classList.add("calm"), 3200);
+  };
+  for (const ev of ["pointerdown", "pointermove", "wheel", "keydown"]) window.addEventListener(ev, wake, { passive: true });
+  wake();
 }
 
 /** Wordless intro card: three big pictures and a play button. */
 /** Set when a World restarts in place (no intro the second time). */
 export const session = { woke: false };
-export function intro(glyphs: string, color: string, onGo: () => void) {
+export function intro(onGo: () => void) {
+  const def = here();
+  const glyphs = def.glyphs;
+  const color = hex(neon[def.accent]);
   const el = document.createElement("div");
   el.className = "intro";
   el.style.setProperty("--c", color);
-  el.innerHTML = `<div class="sheet"><div class="glyphs">${[...glyphs]
+  el.innerHTML = `<div class="sheet"><div class="glyphs">${[...new Intl.Segmenter().segment(glyphs)].map((g) => g.segment)
     .filter((g) => g.trim())
     .map((g, i) => `<span style="--i:${i}">${g}</span>`)
     .join("")}</div><button class="play" aria-label="play">▶</button></div>`;

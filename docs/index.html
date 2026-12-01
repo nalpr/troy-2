@@ -3,57 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Troy 2</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐴</text></svg>" />
+    <meta name="theme-color" content="#05040a" />
+    <title>TROY·2</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 fill=%27%2305040a%27/><text x=%2750%27 y=%2772%27 font-size=%2766%27 text-anchor=%27middle%27>%F0%9F%A6%81</text></svg>" />
+    <style>:root { --void: #05040a; --deep: #0c0a16; --grid: #1b1630; --dim: #3a3358; --bone: #e8e6ff; --acid: #b6ff2e; --magenta: #ff2bd6; --red: #ff2448; --cyan: #1ee8ff; --amber: #ffb020; --violet: #9a6bff; --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+</style>
     <link rel="stylesheet" href="./hub.css" />
   </head>
   <body>
     <header>
-      <h1><span>TROY</span><b>2</b></h1>
-      <p class="sub" aria-label="four teams, one engine">🥁 · 🚂 · 🐣 · 🔁</p>
+      <h1 data-text="TROY·2">TROY<i>·</i>2</h1>
+      <p class="sub">final-beast // 7 worlds</p>
     </header>
-    <main class="teams">
-      <a class="team beast" href="./beast/" aria-label="Beast: everyone in one world">
-        <div class="stage"><b>🦁</b><b>🚂</b><b>🥁</b><b>🐣</b><b>👀</b></div>
-        <h2>BEAST</h2>
-        <div class="glyph" aria-hidden="true">🚂 · 🥁 · 🐣 · 👀</div>
-        <p class="kind">All</p>
+    <main class="grid">
+      <a class="card world" href="./beast/" style="--c: #ff2448; --i: 0" aria-label="Beast: all laws · one world">
+        <span class="no">00</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">🦁</b><b style="--k:1">🚂</b><b style="--k:2">🥁</b><b style="--k:3">🐣</b><b style="--k:4">👀</b></span>
+        <span class="name">BEAST</span>
+        <span class="law">all laws · one world</span>
       </a>
-      <a class="team line" href="./parade/" aria-label="Parade: the Line team">
-        <div class="stage">
-          <i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <h2>Parade</h2>
-        <div class="glyph" aria-hidden="true">● ─ ● ─ ● ─ ●</div>
-        <p class="kind">Line</p>
+      <a class="card team" href="./parade/" style="--c: #b6ff2e; --i: 1" aria-label="Parade: line">
+        <span class="no">01</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">🥁</b><b style="--k:1">🎺</b><b style="--k:2">🎷</b></span>
+        <span class="name">PARADE</span>
+        <span class="law">line</span>
       </a>
-      <a class="team joint" href="./caravan/" aria-label="Caravan: the Joint team">
-        <div class="stage"><i></i><i></i><i></i><i></i></div>
-        <h2>Caravan</h2>
-        <div class="glyph" aria-hidden="true">■◦■◦■◦■</div>
-        <p class="kind">Joint</p>
+      <a class="card team" href="./caravan/" style="--c: #ffb020; --i: 2" aria-label="Caravan: joint">
+        <span class="no">02</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">🚂</b><b style="--k:1">🐘</b><b style="--k:2">🐧</b></span>
+        <span class="name">CARAVAN</span>
+        <span class="law">joint</span>
       </a>
-      <a class="team family" href="./nest/" aria-label="Nest: the Family team">
-        <div class="stage"><i></i><i></i><i></i><i></i><i></i></div>
-        <h2>Nest</h2>
-        <div class="glyph" aria-hidden="true">( ● ● ● )</div>
-        <p class="kind">Family</p>
+      <a class="card team" href="./nest/" style="--c: #1ee8ff; --i: 3" aria-label="Nest: family">
+        <span class="no">03</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">🐣</b><b style="--k:1">🐥</b><b style="--k:2">🐤</b></span>
+        <span class="name">NEST</span>
+        <span class="law">family</span>
       </a>
-      <a class="team divis" href="./divis/" aria-label="Divis: the Loop team">
-        <div class="stage"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h2>Divis</h2>
-        <div class="glyph" aria-hidden="true">👀→❤️→🖨️→💥→🎁</div>
-        <p class="kind">Loop</p>
+      <a class="card team" href="./divis/" style="--c: #ff2bd6; --i: 4" aria-label="Divis: loop">
+        <span class="no">04</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">👁</b><b style="--k:1">♥</b><b style="--k:2">⌘</b><b style="--k:3">✂</b><b style="--k:4">⎙</b><b style="--k:5">✕</b><b style="--k:6">◫</b><b style="--k:7">⟳</b></span>
+        <span class="name">DIVIS</span>
+        <span class="law">loop</span>
       </a>
-      <a class="team mix" href="./mix/" aria-label="Mix: the teams meet">
-        <div class="stage"><i></i><i></i><i></i><b>🥁</b><b>🐣</b></div>
-        <h2>Mix</h2>
-        <div class="glyph" aria-hidden="true">🚂 + 🥁 + 🐣</div>
-        <p class="kind">Mix</p>
+      <a class="card world" href="./mix/" style="--c: #9a6bff; --i: 5" aria-label="Mix: touch ≠ belong">
+        <span class="no">05</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">🚂</b><b style="--k:1">🥁</b><b style="--k:2">🐣</b></span>
+        <span class="name">MIX</span>
+        <span class="law">touch ≠ belong</span>
+      </a>
+      <a class="card map" href="./map/" style="--c: #1ee8ff; --i: 6" aria-label="Map: the beast, mapped">
+        <span class="no">06</span>
+        <span class="glyphs" aria-hidden="true"><b style="--k:0">▦</b></span>
+        <span class="name">MAP</span>
+        <span class="law">the beast, mapped</span>
       </a>
     </main>
-    <footer>
-      <span>made only with <a href="https://github.com/nalpr/final-beast">final-beast</a> · PixiJS 8 · Effect · XState</span>
-    </footer>
+    <footer><a href="https://github.com/nalpr/final-beast">final-beast</a> · pixi 8 · effect · xstate</footer>
   </body>
 </html>

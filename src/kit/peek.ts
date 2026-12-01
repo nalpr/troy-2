@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { Circle, Container, Graphics, Rectangle } from "pixi.js";
-import { AttachmentRejected, type DriverEdit } from "../fb";
+import { AttachmentRejected, type DriverEdit } from "../engine";
 import type { Motor } from "./motor";
 import { frames } from "./motor";
 
@@ -33,7 +33,7 @@ export function peek(move: Motor, scope: Container, nodes: readonly Container[],
             const box = area instanceof Rectangle ? area : n.getLocalBounds();
             g.roundRect(box.x, box.y, box.width, box.height, 24);
           }
-          g.fill({ color: 0xffffff, alpha: 0.4 }).stroke({ color: 0xffffff, width: 6, alpha: 0.95 });
+          g.fill({ color: 0xe8e6ff, alpha: 0.4 }).stroke({ color: 0xe8e6ff, width: 6, alpha: 0.95 });
           g.position.set(b.x, b.y);
           g.rotation = b.r;
           g.scale.copyFrom(n.scale);

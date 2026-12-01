@@ -1,6 +1,6 @@
 import { Effect, Result } from "effect";
 import type { Container } from "pixi.js";
-import { editWorld, requestEdit, type DriverEdit, type WorldActor } from "../fb";
+import { editWorld, requestEdit, type DriverEdit, type WorldActor } from "../engine";
 import { reasonOf } from "./reason";
 
 export function value<A, E>(result: Result.Result<A, E>): A {
@@ -83,7 +83,7 @@ export function motor(world: WorldActor) {
     if (deferred && !pending && snapshot.matches({ session: { ready: "free" } })) settle();
   });
   const free = () => world.getSnapshot().matches({ session: { ready: "free" } });
-  type Job = { run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, unknown>; onDone?: (ok: boolean, reason?: string) => void };
+  type Job = { run: (space: import("../engine").SpatialWorld) => Effect.Effect<void, unknown>; onDone?: (ok: boolean, reason?: string) => void };
   const queue: Job[] = [];
   const pump = () => {
     if (pending || !free() || !queue.length) return queue.length > 0;
@@ -149,7 +149,7 @@ export function motor(world: WorldActor) {
       return true;
     },
     /** Live motion: the edit reads poses as it runs (after earlier solves), still only via the World. */
-    run(fn: (space: import("../fb").SpatialWorld) => Effect.Effect<void, unknown>) {
+    run(fn: (space: import("../engine").SpatialWorld) => Effect.Effect<void, unknown>) {
       if (pump() || pending || pressed || !free()) return false;
       pending = true;
       sent++;
@@ -171,12 +171,12 @@ export function motor(world: WorldActor) {
      * queued: if a hand is holding the World it is refused at once (WorldUnavailable "busy"), and
      * a stopped World answers "inactive". The reason comes back so a character can show it.
      */
-    ask<A, E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<A, E>): Promise<{ ok: true; value: A } | { ok: false; reason: string }> {
+    ask<A, E>(run: (space: import("../engine").SpatialWorld) => Effect.Effect<A, E>): Promise<{ ok: true; value: A } | { ok: false; reason: string }> {
       return Effect.runPromise(Effect.result(editWorld(world, run))).then((r) =>
         Result.isSuccess(r) ? { ok: true as const, value: r.success } : { ok: false as const, reason: reasonOf(r.failure) },
       );
     },
-    edit<E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, E>, onDone?: (ok: boolean, reason?: string) => void) {
+    edit<E>(run: (space: import("../engine").SpatialWorld) => Effect.Effect<void, E>, onDone?: (ok: boolean, reason?: string) => void) {
       queue.push({ run, onDone } as Job);
       pump();
       return true;

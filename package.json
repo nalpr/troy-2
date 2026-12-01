@@ -3,11 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun ./build.ts && bun ./build-divis.ts",
-    "dev": "bun ./build.ts && python3 -m http.server -d docs 3600",
+    "build": "bun ./tools/build.ts",
+    "catalog": "bun ./tools/catalog.ts",
+    "dev": "bun ./tools/build.ts && python3 -m http.server -d docs 3600",
+    "shots": "node tools/shots.mjs",
     "typecheck": "tsc --noEmit",
-    "verify:final-beast": "bun ./verify-final-beast.ts",
-    "verify": "bun run typecheck && bun run build && bun run verify:final-beast"
+    "verify:final-beast": "bun ./tools/verify-final-beast.ts",
+    "verify:catalog": "bun ./tools/catalog.ts --check",
+    "verify": "bun run typecheck && bun run verify:catalog && bun run build && bun run verify:final-beast"
   },
   "dependencies": {
     "@xstate/effect": "1.0.0-beta.3",

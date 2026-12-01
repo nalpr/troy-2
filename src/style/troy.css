@@ -1,0 +1,67 @@
+/* Troy 2 — cyber / computer / devilish. Tokens (--void, --acid, --accent, --mono …) are generated
+   from style/tokens.ts into each page's <head>. One accent per page: --accent. */
+html, body, #world { inline-size: 100%; block-size: 100%; margin: 0; overflow: hidden; }
+body { background: var(--void); color: var(--bone); font-family: var(--mono); touch-action: none;
+  -webkit-user-select: none; user-select: none; }
+canvas { display: block; touch-action: none; }
+/* a whisper of CRT over the world (the world's own grid + scanlines are final-beast patterns) */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 4;
+  background: radial-gradient(ellipse at center, transparent 55%, #000a 100%); }
+
+/* ---- angular chrome ---- */
+.hud { position: fixed; inset: auto 0 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  padding: 10px max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  pointer-events: none; z-index: 5; transition: opacity .5s; }
+.hud > * { pointer-events: auto; }
+body.calm .hud, body.calm .home { opacity: .18; }
+.btn { --cut: 10px; inline-size: 46px; block-size: 46px; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 14%, var(--void)); color: var(--accent);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  box-shadow: inset 0 0 0 1.5px var(--accent); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent));
+  transition: transform .12s, background .2s; font-family: var(--mono); }
+.btn:active { transform: scale(.92); background: color-mix(in srgb, var(--accent) 40%, var(--void)); }
+.btn svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
+.btn:disabled { opacity: .25; filter: none; }
+.btn.sound.off .w { display: none; }
+.btn.sound.off { color: var(--dim); box-shadow: inset 0 0 0 1.5px var(--dim); }
+.home { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; z-index: 5; transition: opacity .5s; }
+.tools { display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; gap: 6px; margin-inline: auto; }
+.chip { --cut: 8px; inline-size: 44px; block-size: 34px; border: 0; padding: 0; cursor: pointer; font-size: 18px; line-height: 1;
+  background: #05040acc; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  box-shadow: inset 0 -2px 0 var(--dim); filter: grayscale(.7) brightness(.8); transition: all .2s; }
+.chip.on { box-shadow: inset 0 -3px 0 var(--accent), inset 0 0 0 1px var(--accent); filter: none; transform: translateY(-3px); }
+.btn.clap { font-size: 22px; line-height: 1; inline-size: 58px; block-size: 58px; --cut: 14px; }
+.btn.beast { font-size: 26px; }
+
+/* ---- intro: a boot screen ---- */
+.intro { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; transition: opacity .45s, transform .45s, filter .45s;
+  background: repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 4px), radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 22%, var(--void)), var(--void) 70%); }
+.intro.gone { opacity: 0; transform: scale(1.25); filter: blur(6px) hue-rotate(90deg); pointer-events: none; }
+.sheet { display: grid; gap: 34px; place-items: center; }
+.glyphs { display: flex; gap: 10px; font-size: min(14vw, 84px); }
+.glyphs span { display: grid; place-items: center; inline-size: 1.35em; block-size: 1.35em; position: relative;
+  box-shadow: inset 0 0 0 1.5px var(--c); clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+  animation: blink 2.4s steps(1) infinite, rise .5s backwards cubic-bezier(.2,.9,.3,1.4); animation-delay: calc(var(--i) * .27s), calc(var(--i) * .08s); }
+@keyframes rise { from { transform: translateY(30px) scale(.6); opacity: 0; } }
+@keyframes blink { 0%, 92% { filter: none; } 94% { filter: drop-shadow(3px 0 var(--magenta)) drop-shadow(-3px 0 var(--cyan)); transform: translateX(2px); } }
+.play { --cut: 22px; inline-size: 112px; block-size: 112px; border: 0; cursor: pointer; font-size: 46px; color: var(--void); padding-left: 8px;
+  background: var(--c); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  animation: pulse 1.3s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.07); filter: drop-shadow(0 0 18px var(--c)); } }
+
+/* ---- ghost hand: a neon outline ---- */
+.ghost { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.ghost.on { opacity: .95; }
+.ghost svg { filter: drop-shadow(0 0 6px var(--accent)); }
+.ghost .ring { position: absolute; left: 4px; top: -8px; inline-size: 30px; block-size: 30px; transform: rotate(45deg) scale(.4);
+  box-shadow: inset 0 0 0 2px var(--accent); opacity: 0; transition: all .25s; }
+.ghost.down .ring { opacity: .9; transform: rotate(45deg) scale(1.2); }
+
+/* ---- sleep (Beast stopWorld) ---- */
+.night { position: fixed; inset: 0; display: grid; place-items: center; align-content: center; gap: 24px; z-index: 50;
+  background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 3px), var(--void); }
+.night .zz { font-size: 110px; animation: zz 2.4s ease-in-out infinite; filter: grayscale(1) drop-shadow(0 0 14px var(--accent)); }
+.night .wake { inline-size: 96px; block-size: 96px; font-size: 44px; --cut: 20px; }
+@keyframes zz { 50% { transform: translateY(-14px); opacity: .6; } }
+@media (max-width: 600px) { .btn { inline-size: 42px; block-size: 42px; } .chip { inline-size: 40px; block-size: 32px; font-size: 16px; } }

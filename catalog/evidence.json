@@ -1,0 +1,25 @@
+{
+ "beast": [
+  "busy",
+  "conflict",
+  "occupied"
+ ],
+ "caravan": [
+  "occupied"
+ ],
+ "divis": [
+  "TextureUnavailable",
+  "busy",
+  "occupied"
+ ],
+ "nest": [
+  "apart",
+  "count",
+  "limit",
+  "mounted",
+  "target"
+ ],
+ "parade": [
+  "conflict"
+ ]
+}

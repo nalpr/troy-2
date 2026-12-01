@@ -1,21 +1,25 @@
 import { Container, Graphics, GraphicsPath, Text } from "pixi.js";
-import { surface } from "../fb";
+import { surface } from "../engine";
 
-export const ink = 0x2a1b47;
-export const cream = 0xfff8ec;
+import { accent } from "./page";
+import { base } from "../style/tokens";
+
+/** Outlines glow in the page's one accent; "cream" is now the void (dark plates). */
+export const ink = accent();
+export const cream = base.deep;
 
 /** Two eyes and a mouth. `look` shifts pupils; `mood` 0 calm .. 1 delighted. */
 export function face(r: number) {
   const node = new Container({ eventMode: "none" });
   const eyes = [-1, 1].map((side) => {
-    const white = new Graphics().ellipse(side * r * 0.36, -r * 0.1, r * 0.22, r * 0.26).fill(0xffffff).stroke({ color: ink, width: 3 });
-    const pupil = new Graphics().circle(0, 0, r * 0.11).fill(ink).circle(-r * 0.04, -r * 0.04, r * 0.035).fill(0xffffff);
+    const white = new Graphics().ellipse(side * r * 0.36, -r * 0.1, r * 0.22, r * 0.26).fill(base.void).stroke({ color: ink, width: 2.5 });
+    const pupil = new Graphics().circle(0, 0, r * 0.11).fill(ink).circle(-r * 0.04, -r * 0.04, r * 0.035).fill(base.bone);
     pupil.position.set(side * r * 0.36, -r * 0.08);
     node.addChild(white, pupil);
     return { pupil, x: side * r * 0.36 };
   });
-  const cheeks = new Graphics().ellipse(-r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(0xff7aa8).ellipse(r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(0xff7aa8);
-  cheeks.alpha = 0.5;
+  const cheeks = new Graphics().ellipse(-r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(ink).ellipse(r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(ink);
+  cheeks.alpha = 0;
   const mouth = new Graphics();
   node.addChild(cheeks, mouth);
   let lastMood = -1;

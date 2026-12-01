@@ -8,7 +8,7 @@ import type { PointData } from "pixi.js";
 export type Step = Readonly<{ at: PointData; down?: boolean; ms?: number; pinch?: number }>;
 export type Hint = () => readonly Step[] | undefined;
 
-const hand = `<svg viewBox="0 0 64 64" width="64" height="64"><path d="M24 6c3 0 5 2 5 5v17l2-1V20c0-3 2-5 5-5s5 2 5 5v9l2-1c0-3 2-5 5-5s5 2 5 5v14c0 10-7 18-17 18h-4c-6 0-11-3-14-8L9 38c-2-3-1-6 2-7s5 0 7 2l1 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#2a1b47" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const hand = `<svg viewBox="0 0 64 64" width="64" height="64"><path d="M24 6c3 0 5 2 5 5v17l2-1V20c0-3 2-5 5-5s5 2 5 5v9l2-1c0-3 2-5 5-5s5 2 5 5v14c0 10-7 18-17 18h-4c-6 0-11-3-14-8L9 38c-2-3-1-6 2-7s5 0 7 2l1 2V11c0-3 2-5 5-5z" fill="#05040a" style="stroke: var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 
 export function ghost(hints: readonly Hint[], idleMs = 9000) {
   const el = document.createElement("div");

@@ -1,6 +1,6 @@
 import { createEffectActor, waitFor } from "@xstate/effect";
 import { Cause, Effect } from "effect";
-import { constructionMachine, pixiHost, startWorld, type WorldActor } from "../fb";
+import { constructionMachine, pixiHost, startWorld, type WorldActor } from "../engine";
 
 export const zoomRange = { min: 0.08, max: 3 };
 
@@ -35,7 +35,7 @@ export function boot(team: (world: WorldActor) => Effect.Effect<unknown, unknown
   void Effect.runPromise(
     Effect.catchCause(run, (cause) => (Cause.hasInterruptsOnly(cause) ? Effect.void : Effect.failCause(cause))),
     { signal: lifetime.signal },
-  ).catch(console.error);
+  ).catch((e) => lifetime.signal.aborted || console.error(e)); // closing the page interrupts on purpose
   return mount;
 }
 

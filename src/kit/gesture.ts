@@ -1,7 +1,7 @@
 import { createEffectActor } from "@xstate/effect";
 import { Deferred, Effect, Scope } from "effect";
 import type { PointData } from "pixi.js";
-import { gestureMachine, GestureRejected, type Ending, type Press } from "../fb";
+import { gestureMachine, GestureRejected, type Ending, type Press } from "../engine";
 
 /** All kit pointer lifetimes live as long as the page. */
 const scope = Scope.makeUnsafe();

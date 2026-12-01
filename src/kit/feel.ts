@@ -1,6 +1,7 @@
 import { Container, Text, type PointData } from "pixi.js";
 import { frames } from "./motor";
 import { tone } from "./sound";
+import { glitch } from "./fx";
 export { reasonOf } from "./reason";
 
 /**
@@ -88,6 +89,8 @@ export const feelReset = () => {
 export function feel(layer: Container, at: PointData, reason: string, who?: Container) {
   const f = feelings[reason] ?? feelings.conflict!;
   log.push({ reason, at: performance.now() });
+  // headless evidence for tools/catalog.ts: which engine refusals really happened in play
+  (window as unknown as { __evidence?: (r: string) => void }).__evidence?.(reason);
   const bubble = new Text({ text: f.face, style: { fontSize: 64 } });
   bubble.anchor.set(0.5);
   bubble.eventMode = "none";
@@ -95,6 +98,8 @@ export function feel(layer: Container, at: PointData, reason: string, who?: Cont
   layer.addChild(bubble);
   bubbles.push({ node: bubble, t: 0, y: at.y });
   if (who && !shakes.some((s) => s.node === who)) shakes.push({ node: who, t: 0, base: who.rotation });
+  // and its art glitches (the art, never the solver-owned node itself)
+  if (who) glitch(who.children.find((c) => c.eventMode === "none") as Container | undefined);
   tone(520 * f.pitch, { dur: 0.12, type: "triangle", gain: 0.25 });
   tone(390 * f.pitch, { dur: 0.18, type: "triangle", gain: 0.25, delay: 0.13 });
 }

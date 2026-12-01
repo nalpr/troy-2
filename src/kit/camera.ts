@@ -1,5 +1,5 @@
 import type { Container, PointData } from "pixi.js";
-import type { SpatialWorld } from "../fb";
+import type { SpatialWorld } from "../engine";
 import { frames } from "./motor";
 
 export type Rect = { x: number; y: number; w: number; h: number };

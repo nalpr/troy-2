@@ -1,0 +1,3231 @@
+{
+ "engine": "vendor/final-beast (nalpr/final-beast@72337d7)",
+ "pages": [
+  {
+   "id": "beast",
+   "kind": "world",
+   "accent": "red",
+   "title": "Beast",
+   "law": "all laws · one world"
+  },
+  {
+   "id": "parade",
+   "kind": "team",
+   "accent": "acid",
+   "title": "Parade",
+   "law": "line"
+  },
+  {
+   "id": "caravan",
+   "kind": "team",
+   "accent": "amber",
+   "title": "Caravan",
+   "law": "joint"
+  },
+  {
+   "id": "nest",
+   "kind": "team",
+   "accent": "cyan",
+   "title": "Nest",
+   "law": "family"
+  },
+  {
+   "id": "divis",
+   "kind": "team",
+   "accent": "magenta",
+   "title": "Divis",
+   "law": "loop"
+  },
+  {
+   "id": "mix",
+   "kind": "world",
+   "accent": "violet",
+   "title": "Mix",
+   "law": "touch ≠ belong"
+  },
+  {
+   "id": "map",
+   "kind": "map",
+   "accent": "cyan",
+   "title": "Map",
+   "law": "the beast, mapped"
+  }
+ ],
+ "totals": {
+  "exports": 59,
+  "used": 33,
+  "partly": 8,
+  "unused": 18,
+  "members": 52,
+  "membersUsed": 25,
+  "parallels": 46
+ },
+ "exports": [
+  {
+   "name": "Anchor",
+   "module": "attachment",
+   "line": 9,
+   "kind": "interface",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 225
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 136
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 137
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 18
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 133
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 232
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 280
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 18
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 52
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 164
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 30
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 31
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 113
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "DriverEdit",
+   "module": "attachment",
+   "line": 15,
+   "kind": "interface",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "translate",
+     "kind": "key",
+     "used": true,
+     "where": [
+      "src/kit/peek.ts:12",
+      "src/teams/caravan/main.ts:179",
+      "src/teams/caravan/main.ts:251"
+     ]
+    },
+    {
+     "name": "turn",
+     "kind": "key",
+     "used": true,
+     "where": [
+      "src/teams/caravan/main.ts:251",
+      "src/teams/caravan/main.ts:339",
+      "src/teams/caravan/main.ts:346"
+     ]
+    },
+    {
+     "name": "scale",
+     "kind": "key",
+     "used": true,
+     "where": [
+      "src/teams/nest/parts.ts:16"
+     ]
+    }
+   ],
+   "uses": [
+    {
+     "file": "src/kit/motor.ts",
+     "line": 71
+    },
+    {
+     "file": "src/kit/peek.ts",
+     "line": 12
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "AlignmentAxis",
+   "module": "attachment",
+   "line": 22,
+   "kind": "type",
+   "doc": "The named coordinate is equal; the other coordinate is free.",
+   "exposed": true,
+   "members": [
+    {
+     "name": "world",
+     "kind": "variant",
+     "used": true,
+     "where": [
+      "src/site.ts:24",
+      "src/site.ts:29"
+     ]
+    },
+    {
+     "name": "local",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "partly"
+  },
+  {
+   "name": "DistributionSpacing",
+   "module": "attachment",
+   "line": 25,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "equal",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "fixed",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Distribution",
+   "module": "attachment",
+   "line": 28,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AttachmentRejected",
+   "module": "attachment",
+   "line": 50,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "scope",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "number",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "conflict",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast",
+      "play:parade"
+     ]
+    },
+    {
+     "name": "distribution",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [
+    {
+     "file": "src/kit/peek.ts",
+     "line": 17
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "mix"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "within",
+   "module": "attachment",
+   "line": 67,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Attachments",
+   "module": "attachment",
+   "line": 197,
+   "kind": "class",
+   "doc": "World-scoped positional relationships. Pixi remains the only live pose store.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "point",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "attach",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignOnce",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "linkAlignment",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "distributeOnce",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "linkDistribution",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "begin",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "forget",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SharpShadow",
+   "module": "connected-surface",
+   "line": 5,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "rectContour",
+   "module": "connected-surface",
+   "line": 9,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 64
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 65
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 76
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 81
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 123
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 172
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 125
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 127
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 138
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 96
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 105
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 437
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 309
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "coverageSurface",
+   "module": "connected-surface",
+   "line": 15,
+   "kind": "function",
+   "doc": "Paint only the exposed boundary; shared edges are absent from the native path.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 101
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 194
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 242
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 241
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 93
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 214
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "sharedShadow",
+   "module": "connected-surface",
+   "line": 43,
+   "kind": "const",
+   "doc": "A single offset silhouette under the rest of the composition.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 100
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 193
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 241
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 240
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 213
+    }
+   ],
+   "pages": [
+    "beast",
+    "caravan",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "seamedSurface",
+   "module": "connected-surface",
+   "line": 47,
+   "kind": "function",
+   "doc": "Each piece draws its own silhouette immediately before its face.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 116
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 86
+    }
+   ],
+   "pages": [
+    "beast",
+    "caravan",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Mode",
+   "module": "gesture",
+   "line": 6,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Press",
+   "module": "gesture",
+   "line": 7,
+   "kind": "type",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 17
+    },
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 23
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Ending",
+   "module": "gesture",
+   "line": 13,
+   "kind": "type",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 10
+    },
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 35
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "GestureRejected",
+   "module": "gesture",
+   "line": 17,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "pointer",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "target",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:nest"
+     ]
+    },
+    {
+     "name": "conflict",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast",
+      "play:parade"
+     ]
+    }
+   ],
+   "uses": [
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 10
+    },
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 17
+    },
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 18
+    },
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 43
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "gestureMachine",
+   "module": "gesture",
+   "line": 63,
+   "kind": "const",
+   "doc": "Independent navigation and grab actors use this same pointer lifetime.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/gesture.ts",
+     "line": 21
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "grabFeedback",
+   "module": "grab-feedback",
+   "line": 7,
+   "kind": "function",
+   "doc": "This visual can be replaced without restarting the behaviour it observes.",
+   "exposed": true,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Cell",
+   "module": "grid-occupancy",
+   "line": 3,
+   "kind": "type",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 133
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 177
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 178
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 20
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 191
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 227
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 228
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 229
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 247
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 175
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 200
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 19
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 187
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 189
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 129
+    }
+   ],
+   "pages": [
+    "beast",
+    "caravan",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "OccupancyRejected",
+   "module": "grid-occupancy",
+   "line": 6,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "coordinate",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "occupied",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast",
+      "play:caravan",
+      "play:divis"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "beast",
+    "caravan",
+    "divis"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "gridOccupancy",
+   "module": "grid-occupancy",
+   "line": 14,
+   "kind": "function",
+   "doc": "A discrete four-neighbour map. It deliberately knows nothing about contours or pixels.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 70
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 98
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 116
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 169
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 209
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 226
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 325
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 205
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 216
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 199
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 239
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 293
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 168
+    }
+   ],
+   "pages": [
+    "beast",
+    "caravan",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "pixiHost",
+   "module": "pixi-world",
+   "line": 313,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/boot.ts",
+     "line": 34
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "mountPrepared",
+   "module": "prepared-composition",
+   "line": 15,
+   "kind": "function",
+   "doc": "Dependencies load outside the edit lease. The admitted edit stages a hidden subtree; a successful bind is the commit point. Bindings should only register or edit the staged subtree and its relationships, not unrelated World state.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/map/main.ts",
+     "line": 112
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 25
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 161
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 83
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 113
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 72
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 51
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "constructionMachine",
+   "module": "prepared-composition",
+   "line": 123,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/boot.ts",
+     "line": 19
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Face",
+   "module": "rect-coverage",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 63
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 94
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 185
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 225
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 19
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 86
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 20
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 209
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Region",
+   "module": "rect-coverage",
+   "line": 7,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CoverageRejected",
+   "module": "rect-coverage",
+   "line": 10,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "face",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "limit",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:nest"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "nest"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "rectangleCoverage",
+   "module": "rect-coverage",
+   "line": 64,
+   "kind": "function",
+   "doc": "Exact at authored rectangle edges: no snapping and no dependence on grid occupancy.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 99
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 191
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 240
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 226
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 92
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 209
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Placement",
+   "module": "repetition",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "RepetitionRejected",
+   "module": "repetition",
+   "line": 8,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "count",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:nest"
+     ]
+    },
+    {
+     "name": "placement",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "instance",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "nest"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "linear",
+   "module": "repetition",
+   "line": 25,
+   "kind": "function",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 75
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 80
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 85
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 146
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 123
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "grid",
+   "module": "repetition",
+   "line": 35,
+   "kind": "function",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/map/main.ts",
+     "line": 139
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 149
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 126
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 152
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 45
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 66
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 81
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 95
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 101
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "radial",
+   "module": "repetition",
+   "line": 56,
+   "kind": "function",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 137
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 140
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 59
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 19
+    }
+   ],
+   "pages": [
+    "beast",
+    "nest",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "repeat",
+   "module": "repetition",
+   "line": 83,
+   "kind": "function",
+   "doc": "A slot transform wraps each fresh instance; it never overwrites authored transforms.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 75
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 80
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 85
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 149
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 158
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 196
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 64
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 123
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 126
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 137
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 140
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 152
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 401
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 636
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 46
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 59
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 66
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 19
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 81
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 95
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 101
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "CompositionRejected",
+   "module": "spatial-world",
+   "line": 13,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "parent",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "mounted",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:nest"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "nest"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "SpatialWorld",
+   "module": "spatial-world",
+   "line": 18,
+   "kind": "class",
+   "doc": "Only the World session owns these nodes; the public geometry is still native Pixi.",
+   "exposed": true,
+   "members": [
+    {
+     "name": "mount",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/map/main.ts:135",
+      "src/map/main.ts:142",
+      "src/map/main.ts:150",
+      "src/teams/caravan/main.ts:43",
+      "src/teams/caravan/main.ts:50",
+      "src/teams/caravan/main.ts:57",
+      "src/teams/caravan/main.ts:75",
+      "src/teams/caravan/main.ts:79",
+      "src/teams/caravan/main.ts:80",
+      "src/teams/caravan/main.ts:239",
+      "src/teams/divis/main.ts:176",
+      "src/teams/divis/main.ts:180",
+      "src/teams/divis/main.ts:184",
+      "src/teams/divis/main.ts:275",
+      "src/teams/divis/main.ts:432",
+      "src/teams/divis/main.ts:456",
+      "src/teams/divis/main.ts:517",
+      "src/teams/nest/main.ts:106",
+      "src/teams/nest/main.ts:110",
+      "src/teams/nest/main.ts:112",
+      "src/teams/nest/main.ts:154",
+      "src/teams/nest/main.ts:428",
+      "src/teams/parade/main.ts:130",
+      "src/teams/parade/main.ts:145",
+      "src/teams/parade/main.ts:149",
+      "src/worlds/beast/main.ts:94",
+      "src/worlds/beast/main.ts:102",
+      "src/worlds/beast/main.ts:110",
+      "src/worlds/beast/main.ts:121",
+      "src/worlds/beast/main.ts:129",
+      "src/worlds/beast/main.ts:135",
+      "src/worlds/beast/main.ts:139",
+      "src/worlds/mix/main.ts:75",
+      "src/worlds/mix/main.ts:83",
+      "src/worlds/mix/main.ts:93",
+      "src/worlds/mix/main.ts:97",
+      "src/worlds/mix/main.ts:196"
+     ]
+    },
+    {
+     "name": "remove",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/caravan/main.ts:235",
+      "src/teams/divis/main.ts:455",
+      "src/teams/divis/main.ts:516",
+      "src/teams/nest/main.ts:166",
+      "src/worlds/mix/main.ts:195"
+     ]
+    },
+    {
+     "name": "attach",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/caravan/main.ts:59",
+      "src/teams/caravan/main.ts:207",
+      "src/teams/divis/main.ts:433",
+      "src/worlds/beast/main.ts:111",
+      "src/worlds/beast/main.ts:138",
+      "src/worlds/mix/main.ts:84",
+      "src/worlds/mix/main.ts:175"
+     ]
+    },
+    {
+     "name": "alignOnce",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/divis/main.ts:490",
+      "src/teams/parade/main.ts:288"
+     ]
+    },
+    {
+     "name": "linkAlignment",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/divis/main.ts:492",
+      "src/teams/parade/main.ts:136",
+      "src/teams/parade/main.ts:234",
+      "src/worlds/beast/main.ts:123"
+     ]
+    },
+    {
+     "name": "distributeOnce",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/divis/main.ts:489",
+      "src/teams/parade/main.ts:287",
+      "src/teams/parade/main.ts:305",
+      "src/worlds/beast/main.ts:282"
+     ]
+    },
+    {
+     "name": "linkDistribution",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/divis/main.ts:491",
+      "src/teams/parade/main.ts:135",
+      "src/teams/parade/main.ts:233",
+      "src/worlds/beast/main.ts:122"
+     ]
+    },
+    {
+     "name": "transform",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/kit/motor.ts:129",
+      "src/teams/caravan/main.ts:251",
+      "src/teams/caravan/main.ts:339",
+      "src/teams/caravan/main.ts:346",
+      "src/teams/caravan/main.ts:356",
+      "src/teams/caravan/main.ts:362",
+      "src/teams/divis/main.ts:488",
+      "src/worlds/beast/main.ts:404",
+      "src/worlds/beast/main.ts:410",
+      "src/worlds/beast/main.ts:415",
+      "src/worlds/beast/main.ts:416",
+      "src/worlds/mix/main.ts:268",
+      "src/worlds/mix/main.ts:274",
+      "src/worlds/mix/main.ts:279"
+     ]
+    },
+    {
+     "name": "point",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/kit/fx.ts:80",
+      "src/teams/caravan/main.ts:225",
+      "src/teams/caravan/main.ts:407",
+      "src/worlds/beast/main.ts:164",
+      "src/worlds/mix/main.ts:113"
+     ]
+    },
+    {
+     "name": "begin",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/kit/peek.ts:16"
+     ]
+    },
+    {
+     "name": "bindGrab",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/teams/caravan/main.ts:62",
+      "src/teams/caravan/main.ts:76",
+      "src/teams/caravan/main.ts:241",
+      "src/teams/divis/main.ts:181",
+      "src/teams/divis/main.ts:268",
+      "src/teams/divis/main.ts:518",
+      "src/teams/nest/main.ts:107",
+      "src/teams/parade/main.ts:138",
+      "src/teams/parade/main.ts:140",
+      "src/teams/parade/main.ts:146",
+      "src/worlds/beast/main.ts:114",
+      "src/worlds/beast/main.ts:124",
+      "src/worlds/beast/main.ts:130",
+      "src/worlds/beast/main.ts:136",
+      "src/worlds/mix/main.ts:87",
+      "src/worlds/mix/main.ts:94",
+      "src/worlds/mix/main.ts:198"
+     ]
+    },
+    {
+     "name": "hit",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/kit/fx.ts:72",
+      "src/worlds/mix/main.ts:157"
+     ]
+    },
+    {
+     "name": "anchor",
+     "kind": "method",
+     "used": true,
+     "where": [
+      "src/kit/fx.ts:78",
+      "src/worlds/mix/main.ts:158"
+     ]
+    }
+   ],
+   "uses": [
+    {
+     "file": "src/kit/camera.ts",
+     "line": 23
+    },
+    {
+     "file": "src/kit/camera.ts",
+     "line": 170
+    },
+    {
+     "file": "src/kit/fx.ts",
+     "line": 60
+    },
+    {
+     "file": "src/kit/fx.ts",
+     "line": 72
+    },
+    {
+     "file": "src/kit/fx.ts",
+     "line": 78
+    },
+    {
+     "file": "src/kit/fx.ts",
+     "line": 80
+    },
+    {
+     "file": "src/kit/motor.ts",
+     "line": 129
+    },
+    {
+     "file": "src/kit/peek.ts",
+     "line": 16
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 135
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 142
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 150
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 159
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 43
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 50
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 57
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 59
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 62
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 75
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 76
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 79
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 80
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 86
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 207
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 225
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 235
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 239
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 241
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 251
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 339
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 346
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 356
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 362
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 407
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 21
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 176
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 180
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 181
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 184
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 193
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 268
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 275
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 432
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 433
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 455
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 456
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 488
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 489
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 490
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 491
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 492
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 516
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 517
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 518
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 106
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 107
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 110
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 112
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 129
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 154
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 166
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 428
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 130
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 135
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 136
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 138
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 140
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 145
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 146
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 149
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 233
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 234
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 287
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 288
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 305
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 21
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 94
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 102
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 110
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 111
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 114
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 121
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 122
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 123
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 124
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 129
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 130
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 135
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 136
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 138
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 139
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 147
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 164
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 282
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 404
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 410
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 415
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 416
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 75
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 83
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 84
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 87
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 93
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 94
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 97
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 103
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 113
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 157
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 158
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 175
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 195
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 196
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 198
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 268
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 274
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 279
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "Treatment",
+   "module": "surface",
+   "line": 3,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "fill",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "outline",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "paintSurface",
+   "module": "surface",
+   "line": 6,
+   "kind": "function",
+   "doc": "Repaint the same native node so its local geometry references remain usable.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/fx.ts",
+     "line": 92
+    },
+    {
+     "file": "src/kit/fx.ts",
+     "line": 93
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 56
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 57
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 214
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 215
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 172
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 437
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 309
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "surface",
+   "module": "surface",
+   "line": 17,
+   "kind": "function",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/draw.ts",
+     "line": 46
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 48
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 49
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 64
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 65
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 76
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 81
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 88
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 123
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 102
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 103
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 149
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 158
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 197
+    },
+    {
+     "file": "src/teams/divis/glyphs.ts",
+     "line": 42
+    },
+    {
+     "file": "src/teams/divis/glyphs.ts",
+     "line": 43
+    },
+    {
+     "file": "src/teams/divis/glyphs.ts",
+     "line": 45
+    },
+    {
+     "file": "src/teams/divis/glyphs.ts",
+     "line": 48
+    },
+    {
+     "file": "src/teams/divis/glyphs.ts",
+     "line": 49
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 116
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 125
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 127
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 133
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 138
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 153
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 60
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 67
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 20
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 22
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 23
+    },
+    {
+     "file": "src/teams/nest/parts.ts",
+     "line": 26
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 65
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 82
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 96
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 102
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 105
+    },
+    {
+     "file": "src/teams/parade/parts.ts",
+     "line": 17
+    },
+    {
+     "file": "src/teams/parade/parts.ts",
+     "line": 18
+    },
+    {
+     "file": "src/teams/parade/parts.ts",
+     "line": 19
+    },
+    {
+     "file": "src/teams/parade/parts.ts",
+     "line": 20
+    },
+    {
+     "file": "src/teams/parade/parts.ts",
+     "line": 21
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "TextureUnavailable",
+   "module": "texture-assets",
+   "line": 4,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "play:divis",
+     "line": 0
+    }
+   ],
+   "pages": [
+    "divis"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "makeTextureAssets",
+   "module": "texture-assets",
+   "line": 56,
+   "kind": "const",
+   "doc": "Image and pattern consumers never share a sampler or a destruction policy.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 30
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 29
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 165
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 381
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 86
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 116
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 75
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 54
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "TextureAssets",
+   "module": "texture-assets",
+   "line": 66,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "image",
+   "module": "texture-assets",
+   "line": 68,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 104
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 383
+    }
+   ],
+   "pages": [
+    "beast",
+    "caravan",
+    "divis",
+    "mix"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "pattern",
+   "module": "texture-assets",
+   "line": 72,
+   "kind": "const",
+   "doc": "The resulting style borrows a repeat texture; its lease owns destruction.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/neon.ts",
+     "line": 64
+    },
+    {
+     "file": "src/kit/neon.ts",
+     "line": 65
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 114
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 194
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 241
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 105
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "TranslationRow",
+   "module": "translation-equations",
+   "line": 1,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "TranslationBasisCache",
+   "module": "translation-equations",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "basis",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "translationEquations",
+   "module": "translation-equations",
+   "line": 26,
+   "kind": "function",
+   "doc": "An orthonormal row basis for exact translation constraints, not a best-fit pose.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 263
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 263
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "ViewInput",
+   "module": "world",
+   "line": 22,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldUnavailable",
+   "module": "world",
+   "line": 23,
+   "kind": "error",
+   "doc": "",
+   "exposed": true,
+   "members": [
+    {
+     "name": "start",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "inactive",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "busy",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast",
+      "play:divis"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "beast",
+    "divis"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "LiveWorld",
+   "module": "world",
+   "line": 33,
+   "kind": "interface",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldPort",
+   "module": "world",
+   "line": 61,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "live",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldHost",
+   "module": "world",
+   "line": 68,
+   "kind": "class",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "worldMachine",
+   "module": "world",
+   "line": 143,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldActor",
+   "module": "world",
+   "line": 262,
+   "kind": "type",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/boot.ts",
+     "line": 8
+    },
+    {
+     "file": "src/kit/motor.ts",
+     "line": 77
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 110
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 24
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 86
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 22
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 158
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 193
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 81
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 129
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 20
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 110
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 159
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 22
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 71
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 146
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 50
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 103
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "startWorld",
+   "module": "world",
+   "line": 263,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/boot.ts",
+     "line": 14
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "editWorld",
+   "module": "world",
+   "line": 276,
+   "kind": "const",
+   "doc": "Dispatch and wait for the invoked operation, not just the EDIT transition.",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/motor.ts",
+     "line": 175
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "requestEdit",
+   "module": "world",
+   "line": 299,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/kit/motor.ts",
+     "line": 94
+    },
+    {
+     "file": "src/kit/motor.ts",
+     "line": 121
+    },
+    {
+     "file": "src/kit/motor.ts",
+     "line": 156
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
+  },
+  {
+   "name": "stopWorld",
+   "module": "world",
+   "line": 312,
+   "kind": "const",
+   "doc": "",
+   "exposed": true,
+   "members": [],
+   "uses": [
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 318
+    }
+   ],
+   "pages": [
+    "beast"
+   ],
+   "status": "used"
+  }
+ ],
+ "duplicates": [
+  {
+   "kind": "parallel",
+   "file": "src/kit/draw.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 3,
+   "lines": [
+    15,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/kit/fx.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 1,
+   "lines": [
+    68
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/kit/motor.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 1,
+   "lines": [
+    57
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/kit/sound.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 1,
+   "lines": [
+    16
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/kit/tap.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 2,
+   "lines": [
+    32,
+    33
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/caravan/main.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 2,
+   "lines": [
+    408,
+    427
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/caravan/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 2,
+   "lines": [
+    186,
+    187
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/caravan/parts.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 5,
+   "lines": [
+    80,
+    84,
+    88,
+    130,
+    131
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/divis/main.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 1,
+   "lines": [
+    342
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/divis/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 3,
+   "lines": [
+    269,
+    283,
+    291
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/nest/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 6,
+   "lines": [
+    283,
+    290,
+    325,
+    385,
+    386,
+    448
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/parade/main.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 2,
+   "lines": [
+    70,
+    71
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/parade/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 5,
+   "lines": [
+    222,
+    330,
+    348,
+    353,
+    355
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/teams/parade/parts.ts",
+   "what": "hand-drawn Graphics shape",
+   "engine": "surface / paintSurface",
+   "count": 8,
+   "lines": [
+    22,
+    27,
+    28,
+    29,
+    30,
+    32,
+    36,
+    39
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/worlds/beast/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 2,
+   "lines": [
+    225,
+    370
+   ]
+  },
+  {
+   "kind": "parallel",
+   "file": "src/worlds/mix/main.ts",
+   "what": "raw pointer handler",
+   "engine": "gestureMachine",
+   "count": 2,
+   "lines": [
+    210,
+    228
+   ]
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/boot.ts",
+   "what": "wraps pixiHost, constructionMachine, WorldActor, startWorld",
+   "engine": "pixiHost, constructionMachine, WorldActor, startWorld",
+   "count": 4,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/camera.ts",
+   "what": "wraps SpatialWorld",
+   "engine": "SpatialWorld",
+   "count": 1,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/draw.ts",
+   "what": "wraps surface",
+   "engine": "surface",
+   "count": 1,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/fx.ts",
+   "what": "wraps SpatialWorld, paintSurface",
+   "engine": "SpatialWorld, paintSurface",
+   "count": 2,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/gesture.ts",
+   "what": "wraps Press, Ending, GestureRejected, gestureMachine",
+   "engine": "Press, Ending, GestureRejected, gestureMachine",
+   "count": 4,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/motor.ts",
+   "what": "wraps DriverEdit, SpatialWorld, WorldActor, editWorld, requestEdit",
+   "engine": "DriverEdit, SpatialWorld, WorldActor, editWorld, requestEdit",
+   "count": 5,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/neon.ts",
+   "what": "wraps rectContour, Face, linear, repeat, paintSurface, surface, makeTextureAssets, pattern",
+   "engine": "rectContour, Face, linear, repeat, paintSurface, surface, makeTextureAssets, pattern",
+   "count": 8,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/peek.ts",
+   "what": "wraps DriverEdit, AttachmentRejected, SpatialWorld",
+   "engine": "DriverEdit, AttachmentRejected, SpatialWorld",
+   "count": 3,
+   "lines": []
+  },
+  {
+   "kind": "same-name",
+   "file": "src/kit/camera.ts + src/teams/nest/main.ts",
+   "what": "inside() defined in 2 files",
+   "engine": "—",
+   "count": 2,
+   "lines": []
+  },
+  {
+   "kind": "same-name",
+   "file": "src/kit/page.ts + src/map/main.ts",
+   "what": "accent() defined in 2 files",
+   "engine": "—",
+   "count": 2,
+   "lines": []
+  },
+  {
+   "kind": "same-name",
+   "file": "src/map/main.ts + src/teams/caravan/parts.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts",
+   "what": "all() defined in 5 files",
+   "engine": "—",
+   "count": 5,
+   "lines": []
+  },
+  {
+   "kind": "same-name",
+   "file": "src/map/main.ts + src/teams/caravan/main.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts + src/worlds/beast/main.ts + src/worlds/mix/main.ts",
+   "what": "play() defined in 7 files",
+   "engine": "—",
+   "count": 7,
+   "lines": []
+  },
+  {
+   "kind": "same-name",
+   "file": "src/teams/caravan/parts.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts",
+   "what": "backdrop() defined in 4 files",
+   "engine": "—",
+   "count": 4,
+   "lines": []
+  }
+ ]
+}

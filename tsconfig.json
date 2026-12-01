@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "build.ts", "verify-final-beast.ts"]
+  "include": ["src", "tools/*.ts"]
 }
