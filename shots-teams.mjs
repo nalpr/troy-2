@@ -198,4 +198,33 @@ teams.r2nest = async ({ page, T, drag, w, log, shot }) => {
   void drag;
 };
 
+teams.r2mix = async ({ page, T, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/mix/?skip`); await w(3500);
+  await shot(p, "r2-mix-platform");
+  // Wait until the train crawls along the platform, then carry riders onto seats.
+  for (let i = 0; i < 40; i++) { const st = await T(p, "state"); const e = await T(p, "seatScreen", 0); if (e.x > 350 && e.x < 1100 && e.y < 500) break; await w(300); }
+  const carry = async (ri, k) => {
+    const a = await T(p, "screen", "r" + ri);
+    await p.mouse.move(a.x, a.y); await p.mouse.down(); await w(120);
+    const b = await T(p, "seatScreen", k);
+    await p.mouse.move(b.x, b.y, { steps: 12 }); await w(150);
+    const b2 = await T(p, "seatScreen", k);
+    await p.mouse.move(b2.x, b2.y, { steps: 3 }); await w(150);
+    await p.mouse.up(); await w(700);
+  };
+  await carry(0, 0);
+  await carry(1, 1);
+  log("after boarding", (await T(p, "state")).seats);
+  await carry(2, 1); // taken seat
+  log("taken seat →", (await T(p, "feelings")).slice(-3), (await T(p, "state")).seats);
+  await shot(p, "r2-mix-taken-seat");
+  await w(4000);
+  await T(p, "focus"); await w(1500);
+  await shot(p, "r2-mix-riding");
+  log("riding", (await T(p, "state")));
+  const r = await T(p, "screen", "r0"); await p.mouse.click(r.x, r.y - 10); await w(800);
+  log("tap rider → hop off", (await T(p, "state")).seats);
+};
+
 export default teams;

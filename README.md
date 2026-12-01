@@ -154,6 +154,15 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
 - All sources are listed in `/workspace/divis-sources/drive/INDEX.md` on the box. Gaps are under
   **Divis** in FRICTION.md.
 
+### 🎪 Mix (the teams meet): `/mix/`
+| Feature | final-beast API | Law |
+| --- | --- | --- |
+| The Caravan train goes round the loop and crawls past a platform where Parade musicians and Nest puffs wait | `attach` chain + live `transform` | Joint |
+| Carry a rider onto a glowing seat: the seat map must agree first, then the rider is attached to the wagon and goes wherever the train goes | `gridOccupancy` (one cell per wagon) → `attach(rider foot, wagon seat)` | Touching isn't belonging (it takes an explicit drop) · Joint |
+| A taken seat says no: the rider shakes its head 🙅 | `OccupancyRejected{reason:"occupied"}` | Refusal has a reason |
+| Musicians aboard play on the beat and puffs sing. Grab a rider and the whole train comes along | the solver (the joint holds) | Joint |
+| Tap a rider to hop off: it is removed (its joint goes with it) and a fresh twin is mounted beside the wagon | `remove` + `mount` + `bindGrab` | (there is no detach, so this is the honest way) |
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.

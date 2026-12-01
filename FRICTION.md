@@ -136,14 +136,20 @@ D3. **The map is rebuilt on every seat or shelf drop** (immutable, no claim/rele
 D4. **Texture assets need a scope at prepare time.** `makeTextureAssets` lives in `mountPrepared`'s
     prepare scope, so the art lives exactly as long as the composition (good), but nothing can load
     a new picture later without a new composition.
-D5. **`seamedSurface` returns anonymous children.** To offset the picture plate inside a card, the team
-    reaches into `children[2]`/`[3]`; there is no per-piece transform in the piece spec.
+D5. **`seamedSurface` returns anonymous children.** Pieces have no names or transforms, so every
+    contour is authored in card coordinates, and decoration (corner stars) is added to the group after.
 D6. **Pixi `GraphicsPath.star` draws nothing** inside `surface()` (it is a Graphics-only shortcut);
     stars and gears are explicit polygons.
 D7. **Snapping is eased team transforms.** Seats and shelf cells are not constraints, so a seated card
     is held by "no one moves it" rather than by a link; dragging it away simply leaves the seat.
 D8. **No timeline.** The loop (spark walks 8 seats, waits at an empty or wrong one, FAIL sends the work
     back to PRINT once per new idea) is a frame-loop state machine in team code.
+
+33. **`remove` destroys the node.** Hopping off a wagon (no detach) means building a fresh twin of
+    the rider and re-wiring every handler, as with Caravan's uncouple.
+34. **A pin joint has no "seat".** A rider pinned to a wagon turns freely, so it stays upright,
+    which is good. There is no way to say "sit on top": the seat point is on the hook line, and a
+    point above it would swing under the wagon when the wagon heads left (gap 25).
 
 ## Not verified
 
