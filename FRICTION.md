@@ -126,6 +126,22 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 32. **"Already a family" piggybacks on `mounted`.** There is no membership rejection, so the Nest
     asks the World to mount the family's existing nest again and shows the `mounted` reason.
 
+## Round 3 gaps
+
+35. **Refusals don't name the link.** `AttachmentRejected` carries only a `reason`. Parade replays the
+    request through final-beast's own `translationEquations` (same order: the band's law first, then the
+    new gaps) to find the first row that can't be added. That is our model of the solver's order, not
+    the solver's answer.
+36. **`gestureMachine` needs a hand-built `Press` and a Deferred.** Using it outside the World means
+    making `token`, `pointer` and `anchor` yourself and keeping a Scope alive for the page.
+37. **`begin()` preview is synchronous and only inside an EDIT.** "Who comes with me" can't run while a
+    hand holds the World (the EDIT is busy), so it is a double-tap, not a long-press.
+38. **`SpatialWorld.hit` needs a Pixi node.** final-beast has no point query. The team runs a Pixi
+    `EventBoundary.hitTest` on the stage and hides the carried rider first.
+39. **CoverageRejected "face" and RepetitionRejected "placement"/"instance" are unreachable by play.**
+    Every face and placement the teams build is finite and fresh, so only `limit` and `count` show
+    up. The faces 🫥 🌀 👯 are mapped but are never seen.
+
 ## Divis (the Loop team)
 
 D1. **gridOccupancy has no admission rule.** It refuses `occupied` and `coordinate`, but cannot say

@@ -173,6 +173,10 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
 | Mix | A rider boards only the wagon it is dropped **on** (precise hit-test). Dropping on a seated rider means that seat (🙅 occupied) | Pixi hit-test → `SpatialWorld.hit` → `SpatialWorld.anchor` | Touching isn't belonging |
 | Mix | The seat glows follow each wagon's pose | `paintSurface` + `rectContour` | |
 | Mix | The camera opens on the platform, not the whole loop | kit camera | |
+| Parade | The refused zig-zag now **names the link that said no**: only the two musicians on the refusing link frown, with a red zap between them | `translationEquations`: the band's equal-spacing rows first, then each zig-zag gap; the first gap it can't add is the culprit | Refusal has a reason (and a place) |
+| Nest | The lasso's lifetime is a gesture. A loop around nobody is refused 🤷, and a scribble too short to be a loop 👆 | `gestureMachine` + `GestureRejected "target"/"pointer"` | Refusal has a reason |
+| Nest | Tap the tulips and they double each way (48 → 192 → 768 → 3 072). Past 10 000 copies the field is refused 🔢 and starts over | `grid` → `repeat` → `RepetitionRejected "count"` | Refusal has a reason |
+| Nest | One blanket is at most 256 patches. Gather everyone into one family and the quilt is refused 🫠 | `rectangleCoverage` → `CoverageRejected "limit"` | Family · Refusal has a reason |
 
 ## Shared glue (`src/kit/`), all of it calling final-beast
 

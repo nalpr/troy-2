@@ -253,4 +253,40 @@ teams.r3caravan = async ({ page, T, w, log, shot }) => {
   log("double-tap engine → moved", await T(p, "lastPeek"));
 };
 
+teams.r3parade = async ({ page, T, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/parade/?skip`); await w(3500);
+  await T(p, "focus"); await w(1500);
+  await T(p, "lineUp"); await w(900);
+  await T(p, "lineUp"); await w(350);
+  await shot(p, "r3-parade-names-the-link");
+  log("zig-zag culprit link", await T(p, "culprit"), "feelings", (await T(p, "feelings")).slice(-3));
+};
+teams.r3nest = async ({ page, T, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/nest/?skip`); await w(3500);
+  await T(p, "approach", "meadow"); await w(1500);
+  // a real tap on the tulips (empty ground)
+  const at = await T(p, "world2screen", -300, 300);
+  await p.mouse.click(at.x, at.y); await w(400);
+  log("tap tulips →", await T(p, "tulips"));
+  for (let i = 0; i < 2; i++) { await T(p, "grow"); await w(300); }
+  log("grown →", await T(p, "tulips"));
+  await shot(p, "r3-nest-tulips-3072");
+  await T(p, "grow"); await w(300);
+  log("one more →", await T(p, "tulips"), (await T(p, "feelings")).slice(-1));
+  await shot(p, "r3-nest-tulips-refused");
+  // lasso around nobody → GestureRejected target
+  const c = await T(p, "world2screen", 300, -380);
+  await p.mouse.move(c.x + 60, c.y); await p.mouse.down(); await w(600);
+  for (let k = 1; k <= 16; k++) { await p.mouse.move(c.x + Math.cos(k / 16 * 6.283) * 60, c.y + Math.sin(k / 16 * 6.283) * 40, { steps: 2 }); await w(15); }
+  await p.mouse.up(); await w(300);
+  log("empty lasso →", (await T(p, "feelings")).slice(-1));
+  await shot(p, "r3-nest-empty-lasso");
+  await T(p, "gather", [0,1,2,3,4,5,6,7,8,9,10,11]); await w(2500);
+  log("everyone one family →", await T(p, "nests"), (await T(p, "feelings")).slice(-2));
+  await T(p, "ret"); await w(1400);
+  await shot(p, "r3-nest-too-big");
+};
+
 export default teams;

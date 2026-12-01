@@ -1,5 +1,5 @@
-import { Effect } from "effect";
-import { Circle, Container, Graphics, GraphicsPath, type PointData } from "pixi.js";
+import { Effect, Result } from "effect";
+import { Circle, Container, Graphics, GraphicsContext, GraphicsPath, type PointData } from "pixi.js";
 import type { Texture } from "pixi.js";
 import { coverageSurface, gridOccupancy, makeTextureAssets, mountPrepared, pattern, radial, rectangleCoverage, repeat, grid, sharedShadow, surface, type Cell, type Face, type SpatialWorld, type WorldActor } from "../fb";
 import { feel } from "../kit/feel";
@@ -12,6 +12,7 @@ import { hud, intro } from "../kit/hud";
 import { frames, isPressed, motor, value, type Motion } from "../kit/motor";
 import { boop, cheer, midi, pentatonic, pop, tone } from "../kit/sound";
 import { onTap } from "../kit/tap";
+import { GestureRejected, lifetime } from "../kit/gesture";
 
 /**
  * NEST — the Family team. Fluffy puffs wander, bump and blush. Bumping is only contact:
@@ -32,6 +33,19 @@ const rule: Record<string, { speed: number; drift: PointData; bob: number }> = {
   breeze: { speed: 70, drift: { x: 14, y: -6 }, bob: 0.4 },
 };
 
+const tulipLooks = [0xff6b6b, 0xffd93d, 0xff8fab, 0xc77dff].map((c) =>
+  new GraphicsContext().moveTo(0, 0).lineTo(0, -34).stroke({ color: 0x2d6a4f, width: 4 }).poly([-12, -34, -12, -56, -4, -48, 0, -60, 4, -48, 12, -56, 12, -34]).fill(c),
+);
+/** The tulip field, `f` times denser on each side: a `grid` placement fed to `repeat`. */
+const tulipField = (f: number) =>
+  Result.flatMap(grid({ x: -560, y: -480 }, { x: 140 / f, y: 0 }, { x: 60 / f, y: 170 / f }, 8 * f, 6 * f), (slots) =>
+    repeat(slots, ({ index }) => {
+      const g = new Graphics(tulipLooks[index % 4]!);
+      g.scale.set(Math.max(0.3, 1 / Math.sqrt(f)));
+      return g;
+    }),
+  );
+
 function backdrop() {
   const root = new Container({ eventMode: "none" });
   root.addChild(new Graphics().rect(-1800, -550, 1200, 1100).fill(0x8fd3ff).rect(-600, -550, 1200, 1100).fill(0xb7efc5).rect(600, -550, 1200, 1100).fill(0xe9dcf5));
@@ -39,14 +53,14 @@ function backdrop() {
   const pads = value(repeat(value(radial({ x: -1200, y: 0 }, { count: 7, radius: 300, start: 0.3, sweep: Math.PI * 2, facing: "radial" })), () =>
     new Graphics().circle(0, 0, 44).fill(0x52b788).poly([0, 0, 44, -12, 44, 12]).fill(0x56cfe1)));
   root.addChild(pads.root);
-  const tulips = value(repeat(value(grid({ x: -560, y: -480 }, { x: 140, y: 0 }, { x: 60, y: 170 }, 8, 6)), ({ index }) =>
-    new Graphics().moveTo(0, 0).lineTo(0, -34).stroke({ color: 0x2d6a4f, width: 4 }).poly([-12, -34, -12, -56, -4, -48, 0, -60, 4, -48, 12, -56, 12, -34]).fill([0xff6b6b, 0xffd93d, 0xff8fab, 0xc77dff][index % 4]!)));
-  root.addChild(tulips.root);
+  const field = new Container();
+  field.addChild(value(tulipField(1)).root);
+  root.addChild(field);
   const clouds = value(repeat(value(grid({ x: 700, y: -470 }, { x: 330, y: 60 }, { x: -120, y: 260 }, 3, 4)), () =>
     new Graphics().circle(0, 0, 50).circle(50, 10, 40).circle(-50, 12, 38).circle(10, 28, 44).fill({ color: 0xffffff, alpha: 0.8 })));
   root.addChild(clouds.root);
   for (const x of [-600, 600]) root.addChild(new Graphics().rect(x - 5, -550, 10, 1100).fill({ color: 0xffffff, alpha: 0.5 }));
-  return { root, clouds: clouds.copies.map((c) => c.frame), tulips: tulips.copies.map((c) => c.node) };
+  return { root, clouds: clouds.copies.map((c) => c.frame), field };
 }
 
 /** One quilt pattern per family colour: hearts on the family's own colour. */
@@ -123,7 +137,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
    * sharedShadow. Two families never share ground: an overlapping claim is refused (🙅 occupied).
    * A footprint split into more than one component means someone is far away (🥺 apart).
    */
-  const nests = new Map<number, { node: Container; apart: boolean; refusedAt: number; parts: number }>();
+  const nests = new Map<number, { node: Container; apart: boolean; refusedAt: number; parts: number; tooBig?: boolean }>();
   const makeNest = (id: number) => {
     const node = new Container({ eventMode: "none" });
     nests.set(id, { node, apart: false, refusedAt: 0, parts: 0 });
@@ -144,7 +158,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       (ok) => ok || nest.node.destroy({ children: true }),
     );
   };
-  const G = 56;
+  const G = 40;
   const footprint = (f: number) => {
     const fam = members(f);
     const c = centre(fam);
@@ -154,7 +168,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       const cell = { column: Math.round(x / G), row: Math.round(y / G) };
       seen.set(`${cell.column},${cell.row}`, cell);
     };
-    for (const p of ring) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) add(p.node.x + dx * G, p.node.y + 20 + dy * G);
+    for (const p of ring) for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) add(p.node.x + dx * G, p.node.y + 20 + dy * G);
     // Hands: cells along each held string, only while they are within reach.
     for (let k = 0; k < ring.length; k++) {
       const a = ring[k]!.node;
@@ -201,7 +215,17 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       nest.apart = parts > 1;
       const faces: Face[] = mine.map((q) => ({ x: q.column * G - G / 2, y: q.row * G - G / 2, width: G, height: G }));
       const regions = rectangleCoverage(faces);
-      if (regions._tag === "Failure") continue;
+      if (regions._tag === "Failure") {
+        // One blanket is at most 256 patches: a huge family's quilt is refused (CoverageRejected
+        // "limit") and they look 🫠, keeping their last blanket.
+        nest.tooBig = true;
+        if (clock - nest.refusedAt > 3) {
+          nest.refusedAt = clock;
+          for (const p of members(id)) feel(fx, { x: p.node.x, y: p.node.y - 110 }, regions.failure.reason, p.face.node);
+        }
+        continue;
+      }
+      nest.tooBig = false;
       for (const old of nest.node.removeChildren()) old.destroy();
       const tex = quilts[id % quilts.length];
       nest.node.addChild(sharedShadow(regions.success, { offset: { x: 10, y: 14 }, fill: { color: 0x2a1b47, alpha: 0.22 } }));
@@ -301,6 +325,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       timer: window.setTimeout(() => {
         if (!pending) return;
         lasso = { id: pending.id, pts: [space.root.toLocal({ x: pending.x, y: pending.y })] };
+        loop.begin(pending.id, lasso.pts[0]!);
         canvas().dispatchEvent(new PointerEvent("pointercancel", { pointerId: pending.id, bubbles: true }));
         pending = undefined;
         tone(midi(84), { dur: 0.12, type: "sine", gain: 0.2 });
@@ -321,22 +346,68 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       if (Math.hypot(p.x - last.x, p.y - last.y) > 8) lasso.pts.push(p);
     }
   });
+  /**
+   * The lasso's lifetime is final-beast's gestureMachine: BEGIN when the hold turns into a loop,
+   * RELEASE closes it. A loop around nobody (or one puff) is GestureRejected "target" 🤷; a scribble
+   * too short to be a loop is "pointer" 👆.
+   */
+  let lastLoop: PointData[] = [];
+  const loopCentre = () => lastLoop.length ? lastLoop.reduce((a, q) => ({ x: a.x + q.x / lastLoop.length, y: a.y + q.y / lastLoop.length }), { x: 0, y: 0 }) : { x: 0, y: 0 };
+  const loop = lifetime(
+    () =>
+      Effect.succeed({
+        finish: (end) => {
+          if (end.type === "CANCEL") return Effect.void;
+          const pts = lastLoop;
+          if (pts.length < 6) return new GestureRejected({ reason: "pointer" });
+          const caught = puffs.filter((p) => inside(pts, p.node.position));
+          if (caught.length < 2) return new GestureRejected({ reason: "target" });
+          return Effect.sync(() => gather(caught));
+        },
+      }),
+    (reason) => {
+      const c = loopCentre();
+      feel(fx, c, reason);
+      bits.push(...burst(fx, c, [0xffffff], 6, 120));
+    },
+  );
+  let density = 1;
+  let groundDown: { x: number; y: number; t: number } | undefined;
+  mount.addEventListener("pointerdown", (e) => (groundDown = { ...local(e), t: performance.now() }));
+  mount.addEventListener("pointerup", (e) => {
+    const d = groundDown;
+    groundDown = undefined;
+    const s = local(e);
+    if (!d || lasso || Math.hypot(s.x - d.x, s.y - d.y) > 12 || performance.now() - d.t > 350) return;
+    const at = space.root.toLocal(s);
+    if (at.x < -600 || at.x > 600 || at.y > 380 || puffs.some((p) => Math.hypot(p.node.x - at.x, p.node.y - at.y) < 90)) return;
+    growTulips(at);
+  });
+  /** Tap the tulips: twice as many each way. Past 10 000, repeat says no (🔢) and they start over. */
+  const growTulips = (at: PointData) => {
+    const next = tulipField(density * 2);
+    if (Result.isFailure(next)) {
+      feel(fx, at, next.failure.reason);
+      density = 1;
+    } else density *= 2;
+    const field = density === 1 ? value(tulipField(1)) : Result.isSuccess(next) ? next.success : value(tulipField(1));
+    for (const old of decor.field.removeChildren()) old.destroy({ children: true });
+    decor.field.addChild(field.root);
+    tone(midi(72 + Math.log2(density) * 2), { dur: 0.15, type: "sine", gain: 0.2 });
+    tulipCount = field.copies.length;
+  };
+  let tulipCount = 48;
   const finish = (e: PointerEvent) => {
     if (pending && pending.id === e.pointerId) {
       clearTimeout(pending.timer);
       pending = undefined;
     }
     if (!lasso || lasso.id !== e.pointerId) return;
-    const pts = lasso.pts;
+    lastLoop = lasso.pts;
     lasso = undefined;
     ink2.clear();
-    if (pts.length < 6) return;
-    const caught = puffs.filter((p) => inside(pts, p.node.position));
-    if (caught.length < 2) {
-      bits.push(...burst(fx, pts[0]!, [0xffffff], 6, 120));
-      return;
-    }
-    gather(caught);
+    if (e.type === "pointercancel") loop.cancel();
+    else loop.release(lastLoop[lastLoop.length - 1]!);
   };
   const gather = (caught: Puff[]) => {
     // Already exactly one family? Its nest is already mounted; asking the World to mount it again
@@ -370,8 +441,10 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
 
   expose("__troy", {
     team: "nest",
+    tulips: () => tulipCount,
+    grow: () => growTulips({ x: 0, y: 0 }),
     gather: (ids: number[]) => gather(ids.map((i) => puffs[i]!)),
-    nests: () => [...nests].map(([id, n]) => ({ id, parts: n.parts, mounted: !!n.node.parent, layers: n.node.children.length })),
+    nests: () => [...nests].map(([id, n]) => ({ id, tooBig: !!n.tooBig, parts: n.parts, mounted: !!n.node.parent, layers: n.node.children.length })),
     feelings: () => ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
     camera: () => camera.snapshot(),
     screen: (name: string) => space.root.toGlobal(puffs[Number(name.slice(1))]!.node.position),
@@ -481,7 +554,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
     }
     if (!lasso) move.send(moves);
     decor.clouds.forEach((c, k) => (c.x = 640 + (((((k % 3) * 330 - (k >> 2) * 120 + t * 30) % 1100) + 1100) % 1100)));
-    decor.tulips.forEach((tl, k) => (tl.rotation = Math.sin(t * 2 + k) * 0.1));
+    decor.field.skew.x = Math.sin(t * 2) * 0.03;
     quiltClock += dt;
     if (quiltClock > 0.12) {
       quiltClock = 0;

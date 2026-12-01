@@ -3,6 +3,7 @@ import { Container, Graphics, GraphicsPath, Rectangle, type Texture } from "pixi
 import {
   coverageSurface,
   makeTextureAssets,
+  translationEquations,
   pattern,
   linear,
   grid,
@@ -261,6 +262,23 @@ function play(
    * (uneven one-shot gaps) and refuses: its persistent equal-spacing link says no (conflict).
    */
   let lineUps = 0;
+  let lastCulprit = -2;
+  const culprit = (gaps: number[]) => {
+    const n = band.length;
+    const xs = band.map((m) => m.node.x);
+    const sys = translationEquations(n, 1e-6);
+    const row = (coef: [number, number][], target: number) => {
+      const values = new Float64Array(n);
+      for (const [i, c] of coef) values[i]! += c;
+      return { values, target };
+    };
+    // Unknowns: how far each musician would move. The first one is the reference (stays).
+    sys.add([row([[0, 1]], 0)]);
+    // The band's own law: equal spacing (each gap equals the next).
+    for (let i = 1; i < n - 1; i++) sys.add([row([[i + 1, 1], [i, -2], [i - 1, 1]], 0)]);
+    for (let k = 0; k < n - 1; k++) if (!sys.add([row([[k + 1, 1], [k, -1]], gaps[k]! - (xs[k + 1]! - xs[k]!))])) return k;
+    return -1;
+  };
   const lineUp = () => {
     lineUps++;
     const loose = friends.filter((f) => !f.joined);
@@ -293,7 +311,22 @@ function play(
         (s) => s.distributeOnce({ anchors: band.map((m) => at(m.node)), axis: worldX, spacing: { kind: "fixed", gaps }, references: [0] }),
         (ok, reason) => {
           if (ok) return;
-          for (const m of band) feel(fx, { x: m.node.x, y: m.node.y - 270 }, reason ?? "conflict", m.puppet);
+          // final-beast says "conflict" but not which link. Ask its own equation system
+          // (translationEquations) in the same order: the band's equal-spacing law first, then the
+          // zig-zag gaps one by one. The first gap it cannot add is the link that refused.
+          const k = culprit(gaps);
+          lastCulprit = k;
+          const pair = k < 0 ? band : [band[k]!, band[k + 1]!];
+          for (const m of pair) feel(fx, { x: m.node.x, y: m.node.y - 270 }, reason ?? "conflict", m.puppet);
+          if (k >= 0) {
+            const a = band[k]!.node;
+            const b = band[k + 1]!.node;
+            const zap = new Graphics().moveTo(a.x, a.y - 120);
+            for (let j = 1; j <= 6; j++) zap.lineTo(a.x + ((b.x - a.x) * j) / 6, a.y - 120 + (j % 2 ? -22 : 22));
+            zap.stroke({ color: 0xff3b3b, width: 10, cap: "round", join: "round" });
+            fx.addChild(zap);
+            setTimeout(() => zap.destroy(), 1500);
+          }
         },
       );
     }
@@ -335,6 +368,7 @@ function play(
   expose("__troy", {
     team: "parade",
     lineUp,
+    culprit: () => lastCulprit,
     grip: (i: number) => band[i]!.kit.toGlobal(band[i]!.grip),
     feelings: () => ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
     camera: () => camera.snapshot(),
