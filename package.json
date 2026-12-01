@@ -1,0 +1,22 @@
+{
+  "name": "troy-2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun ./build.ts",
+    "dev": "bun ./build.ts && bunx --bun serve docs 2>/dev/null || python3 -m http.server -d docs 3600",
+    "typecheck": "tsc --noEmit",
+    "verify:final-beast": "bun ./verify-final-beast.ts",
+    "verify": "bun run typecheck && bun run build && bun run verify:final-beast"
+  },
+  "dependencies": {
+    "@xstate/effect": "1.0.0-beta.3",
+    "effect": "4.1.7",
+    "pixi.js": "8.23.0",
+    "xstate": "6.0.0-beta.6"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

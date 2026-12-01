@@ -1,0 +1,18 @@
+/**
+ * The one door into the real final-beast engine (vendored, unmodified, from
+ * nalpr/final-beast@72337d7 under ../vendor/final-beast). Every Troy 2 team runs on these.
+ */
+export { startWorld, requestEdit, editWorld, type WorldActor } from "../vendor/final-beast/src/world";
+export { pixiHost } from "../vendor/final-beast/src/pixi-world";
+export { SpatialWorld } from "../vendor/final-beast/src/spatial-world";
+export { mountPrepared, constructionMachine } from "../vendor/final-beast/src/prepared-composition";
+export type { Anchor, DriverEdit, AlignmentAxis } from "../vendor/final-beast/src/attachment";
+export { surface, paintSurface } from "../vendor/final-beast/src/surface";
+export { linear, grid, radial, repeat } from "../vendor/final-beast/src/repetition";
+export { rectangleCoverage, type Face } from "../vendor/final-beast/src/rect-coverage";
+export { coverageSurface, sharedShadow, seamedSurface, rectContour } from "../vendor/final-beast/src/connected-surface";
+export { gridOccupancy } from "../vendor/final-beast/src/grid-occupancy";
+
+export const worldX = { kind: "world", coordinate: "x" } as const;
+export const worldY = { kind: "world", coordinate: "y" } as const;
+export const origin = { x: 0, y: 0 } as const;

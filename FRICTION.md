@@ -1,0 +1,100 @@
+# FRICTION — what final-beast could not do, and what Troy 2 did instead
+
+Troy 2 runs on the real engine: `vendor/final-beast` is an unmodified snapshot of
+`nalpr/final-beast@72337d7` (checked by `vendor/final-beast.sha256`). Its own `bun run verify` passes
+(typecheck, 42 tests, oxlint, oxfmt, bundle), and `bun run verify:final-beast` re-runs it. Every
+experience starts with `startWorld` and `pixiHost`, builds through `mountPrepared` and `SpatialWorld.mount`,
+links things with `attach`, `linkDistribution` and `linkAlignment`, grabs through `bindGrab` and the
+World's own gesture lease, pans and wheel-zooms with the World camera, and moves anything constrained
+only through `SpatialWorld.transform` inside a World EDIT. The glue in `src/kit/` calls final-beast.
+It does not replace any part of it.
+
+Each gap below gives what was missing, what the glue does, and where to find it.
+
+## Runtime and motion
+
+1. **No ticker or frame hook.** The World has no per-frame callback, and the Pixi ticker is private to
+   the session. *Glue:* one `requestAnimationFrame` loop per team (`kit/motor.ts › frames`).
+2. **Programmatic motion has to be an EDIT, and EDITs and presses exclude each other.** A PRESS that
+   arrives while an EDIT runs is dropped (`ready.editing` has no PRESS handler). An EDIT that arrives
+   while a gesture is held is rejected as `busy`. *Glue:* `motor` sends at most one batched EDIT per
+   frame and drops frames while a finger is down. A press that lands mid-edit is held at capture and
+   replayed when the World is free (the pattern from the Toys experiments).
+3. **Nothing else can move during a grab.** This follows from #2. While you carry one puff in Nest,
+   the rest of the World freezes, so the family cannot run after it *during* the carry. It rallies
+   on release instead. Parade and Caravan pause their march or drive the same way. A World option to
+   allow "background edits on unrelated scopes during a lease" would fix this.
+4. **No queue for deliberate edits.** A coupling or join request made while a motion EDIT is in
+   flight is rejected as busy. *Glue:* `motor.edit` queues such jobs ahead of motion and re-queues
+   them on `busy`.
+5. **Live multi-step edits.** Caravan needs "turn these, then read the engine's solved pose, then
+   translate it". *Glue:* `motor.run(fn)` runs a sequence of `space.transform` calls inside one EDIT,
+   reading poses as the solver updates them.
+
+## Constraints
+
+6. **No detach and no list or remove of links.** `attach` and `link*` are permanent until the node is
+   removed. *Glue (Caravan uncouple):* `space.remove(tail)`, then `space.mount` a fresh twin at the
+   same World pose and `bindGrab` it again. That keeps the pose (ZDi dec-006). It only works for the
+   tail, because removing a middle car would also drop the links of the cars behind it.
+7. **Links cannot be extended.** You cannot add an anchor to an existing `linkDistribution`.
+   *Design inside the limit (Parade joiners):* a new friend gets its own two-anchor fixed-gap
+   `linkDistribution` plus a `linkAlignment` to the current end of the line, so the line grows by
+   chaining. Joiners keep a fixed gap and do not share the band's equal spacing.
+8. **No rigid "drag the middle" mode for a line.** In equal distribution, the solver's
+   least-extra-translation spreads any drive across the line. Dragging an end stretches it, and
+   dragging near the middle translates it almost rigidly, which is close to the ZDi rule but not
+   exact. Parade's inchworm march uses this: step the leader (stretch), then step the tail (squeeze).
+9. **Joints are pins, not hinges with limits.** A turn on one car swings its neighbours (no priority),
+   so following a curved track needs per-car turn edits every frame, plus a final engine translate
+   that re-anchors the chain to the rails. No damping or angle limits exist.
+10. **No rope or spring constraint.** Everything is exact coincidence, so stretchy strings (Nest
+    hand-holding) are drawn every frame and are not constrained.
+11. **No physics.** There is no gravity, mass, collision or bounce. The design stays inside this:
+    hops are scripted translate curves, Nest's bump-and-blush is a steering separation force, and
+    Caravan's "back on the rails" is an eased pull toward the track.
+
+## Groups (Family)
+
+12. **No group or membership concept.** Families are plain data in Nest, and they move through
+    per-member transforms. That is correct by ZDi (family is membership, not geometry), but the
+    engine offers no multi-scope grab. One grab moves one scope plus whatever is attached to it.
+13. **No lasso.** The World owns the empty-space drag (pan). *Glue:* hold still for 380 ms on empty
+    ground, then the World's pan is cancelled through its own `pointercancel` path (so the camera is
+    restored, uncommitted) and the stroke is drawn and point-in-polygon tested in team code.
+
+## Camera and input
+
+14. **No camera API.** Pan and wheel zoom exist, but there is no fit, focus, follow, animate or
+    read-back, and no "camera changed" event. *Glue (`kit/camera.ts`):* eases the same native camera
+    container (`space.root.parent`) that the World's pan and wheel write, and implements ZDi
+    Approach, Fit, Focus and Return. Return restores the exact saved `{pivot, scale}`. Approach
+    triggers when a zoom settles over an area (detected by watching the camera scale, since there
+    are no events). It never triggers on a tap.
+15. **No pinch or twist.** The World tracks one pointer lease. *Glue:* when a second touch lands,
+    the first one's World gesture is cancelled through `pointercancel`, and the pinch writes the
+    camera container around the finger midpoint. Twist is not implemented.
+16. **No tap or long-press events.** A grab is a press, so taps are detected per node from Pixi
+    `pointerdown`/`pointerup` (short and still) in `kit/tap.ts`.
+17. **No areas.** Areas are team data (rects, colour, icon) plus rules evaluated against each thing's
+    own position, so things change at the seam.
+18. **Intro and empty World.** The World starts empty with no scene, framing or chrome. The HUD,
+    wordless intro, ghost-hand hints and audio are DOM or Web Audio glue.
+
+## Rendering and packaging
+
+19. **No particle or effect layer.** Smoke, confetti, notes and snow are unconstrained Pixi nodes
+    in a mounted `fx` container.
+20. **No public package entry.** final-beast is consumed by path (`src/fb.ts` re-exports the
+    modules used). Because `vendor/final-beast` has no `node_modules`, it resolves `pixi.js`,
+    `effect` and `xstate` from troy-2's identical pins, so there is a single Pixi instance.
+21. **Tooling detail.** oxfmt and oxlint respect parent ignore files, so the vendored engine is
+    verified from a copy in the OS temp directory (`verify-final-beast.ts`), not under the repo.
+22. **Beta stack.** `xstate@6.0.0-beta.6` and `@xstate/effect@1.0.0-beta.3` are pinned exactly as
+    final-beast pins them.
+
+## Not verified
+
+- Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)
+  cover the intro, overview, focus, Approach and Return, stretch, hop, join, couple and uncouple,
+  lasso, rally, chord and a CDP two-finger pinch. Audio was not heard (it is headless).

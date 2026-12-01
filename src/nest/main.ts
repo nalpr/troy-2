@@ -1,0 +1,419 @@
+import { Effect } from "effect";
+import { Circle, Container, Graphics, GraphicsPath, type PointData } from "pixi.js";
+import { mountPrepared, radial, repeat, grid, surface, type SpatialWorld, type WorldActor } from "../fb";
+import { boot, expose, zoomRange } from "../kit/boot";
+import { makeCamera, pinch, type Area } from "../kit/camera";
+import { burst, face, ink, stepBits, type Bit } from "../kit/draw";
+import { ghost } from "../kit/ghost";
+import { hud, intro } from "../kit/hud";
+import { frames, isPressed, motor, value, type Motion } from "../kit/motor";
+import { boop, cheer, midi, pentatonic, pop, tone } from "../kit/sound";
+import { onTap } from "../kit/tap";
+
+/**
+ * NEST — the Family team. Fluffy puffs wander, bump and blush. Bumping is only contact:
+ * touching is not belonging. Hold still on empty ground, then draw a loop around puffs, and
+ * they become a family: same hat, hands held, they stay together, sing one chord, and come
+ * running when one of them is carried away. Families are membership, not geometry, so they
+ * use no constraint: every step is a final-beast transform the team asks the World for.
+ */
+const areas: Area[] = [
+  { id: "pond", rect: { x: -1800, y: -550, w: 1200, h: 1100 }, color: "#4cc9f0", icon: "💧" },
+  { id: "meadow", rect: { x: -600, y: -550, w: 1200, h: 1100 }, color: "#80ed99", icon: "🌷" },
+  { id: "breeze", rect: { x: 600, y: -550, w: 1200, h: 1100 }, color: "#cdb4db", icon: "🍃" },
+];
+const all = { x: -1800, y: -550, w: 3600, h: 1100 };
+const rule: Record<string, { speed: number; drift: PointData; bob: number }> = {
+  pond: { speed: 45, drift: { x: 0, y: 0 }, bob: 1 },
+  meadow: { speed: 90, drift: { x: 0, y: 0 }, bob: 0 },
+  breeze: { speed: 70, drift: { x: 14, y: -6 }, bob: 0.4 },
+};
+const fur = [0xffadad, 0xffd6a5, 0xfdffb6, 0xcaffbf, 0x9bf6ff, 0xa0c4ff, 0xbdb2ff, 0xffc6ff];
+const hats = [0xe63946, 0x2a9d8f, 0xf4a261, 0x6a4c93, 0x1982c4, 0xff595e];
+
+function puff(i: number, at: PointData) {
+  const node = new Container({ position: at });
+  node.hitArea = new Circle(0, 0, 76);
+  const art = new Container({ eventMode: "none", scale: 1.35 });
+  const color = fur[i % fur.length]!;
+  // Fluff: a radial repeat of tufts around the body.
+  const tufts = value(repeat(value(radial({ x: 0, y: 0 }, { count: 14, radius: 36, start: i, sweep: Math.PI * 2, facing: "radial" })), () =>
+    new Graphics().circle(0, 0, 14).fill(color)));
+  const body = surface(new GraphicsPath().circle(0, 0, 40), { fill: { color }, outline: { color: ink, width: 4 } });
+  const feet = new Graphics().ellipse(-16, 40, 12, 7).fill(ink).ellipse(16, 40, 12, 7).fill(ink);
+  const hat = new Graphics();
+  hat.visible = false;
+  const ripple = new Graphics().ellipse(0, 40, 64, 16).stroke({ color: 0xffffff, width: 4, alpha: 0.7 });
+  ripple.alpha = 0;
+  const f = face(34);
+  f.node.position.set(0, -2);
+  art.addChild(ripple, feet, tufts.root, body, f.node, hat);
+  node.addChild(art);
+  return {
+    node,
+    art,
+    face: f,
+    hat,
+    ripple,
+    i,
+    v: { x: Math.cos(i * 2.4) * 40, y: Math.sin(i * 2.4) * 40 },
+    wander: i,
+    family: -1,
+    blush: 0,
+    hop: 0,
+    sing: 0,
+    note: pentatonic[i % 7]!,
+  };
+}
+type Puff = ReturnType<typeof puff>;
+
+function backdrop() {
+  const root = new Container({ eventMode: "none" });
+  root.addChild(new Graphics().rect(-1800, -550, 1200, 1100).fill(0x8fd3ff).rect(-600, -550, 1200, 1100).fill(0xb7efc5).rect(600, -550, 1200, 1100).fill(0xe9dcf5));
+  root.addChild(new Graphics().ellipse(-1200, 0, 500, 400).fill(0x4cc9f0).ellipse(-1200, 0, 410, 320).fill(0x56cfe1));
+  const pads = value(repeat(value(radial({ x: -1200, y: 0 }, { count: 7, radius: 300, start: 0.3, sweep: Math.PI * 2, facing: "radial" })), () =>
+    new Graphics().circle(0, 0, 44).fill(0x52b788).poly([0, 0, 44, -12, 44, 12]).fill(0x56cfe1)));
+  root.addChild(pads.root);
+  const tulips = value(repeat(value(grid({ x: -560, y: -480 }, { x: 140, y: 0 }, { x: 60, y: 170 }, 8, 6)), ({ index }) =>
+    new Graphics().moveTo(0, 0).lineTo(0, -34).stroke({ color: 0x2d6a4f, width: 4 }).poly([-12, -34, -12, -56, -4, -48, 0, -60, 4, -48, 12, -56, 12, -34]).fill([0xff6b6b, 0xffd93d, 0xff8fab, 0xc77dff][index % 4]!)));
+  root.addChild(tulips.root);
+  const clouds = value(repeat(value(grid({ x: 700, y: -470 }, { x: 330, y: 60 }, { x: -120, y: 260 }, 3, 4)), () =>
+    new Graphics().circle(0, 0, 50).circle(50, 10, 40).circle(-50, 12, 38).circle(10, 28, 44).fill({ color: 0xffffff, alpha: 0.8 })));
+  root.addChild(clouds.root);
+  for (const x of [-600, 600]) root.addChild(new Graphics().rect(x - 5, -550, 10, 1100).fill({ color: 0xffffff, alpha: 0.5 }));
+  return { root, clouds: clouds.copies.map((c) => c.frame), tulips: tulips.copies.map((c) => c.node) };
+}
+
+const runNest = (world: WorldActor) => {
+  let decor!: ReturnType<typeof backdrop>;
+  return mountPrepared(
+    world,
+    Effect.succeed(() => {
+      decor = backdrop();
+      return decor.root;
+    }),
+    {
+      bind: (space) =>
+        Effect.gen(function* () {
+          const puffs: Puff[] = [];
+          const spots = [
+            [-1400, -220], [-1100, 220], [-900, -60], [-1350, 260],
+            [-300, -250], [200, -150], [-100, 220], [350, 180],
+            [900, -220], [1200, 60], [1500, -180], [1000, 280],
+          ];
+          for (const [k, [x, y]] of spots.entries()) {
+            const p = puff(k, { x: x!, y: y! });
+            yield* space.mount(() => p.node);
+            space.bindGrab({ node: p.node, scope: p.node, point: { x: 0, y: 0 } }, p.node);
+            puffs.push(p);
+          }
+          const strings = yield* space.mount(() => new Container({ eventMode: "none" }));
+          space.root.setChildIndex(strings, 1);
+          const fx = yield* space.mount(() => new Container({ eventMode: "none" }));
+          yield* Effect.sync(() => play(world, space, puffs, strings, fx, decor));
+        }),
+    },
+  );
+};
+
+const inside = (poly: PointData[], p: PointData) => {
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!;
+    const b = poly[j]!;
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) hit = !hit;
+  }
+  return hit;
+};
+
+function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Container, fx: Container, decor: ReturnType<typeof backdrop>) {
+  const mount = document.getElementById("world")!;
+  const camera = makeCamera(space, mount, areas, all, zoomRange);
+  const pinching = pinch(space, () => mount.querySelector("canvas"), zoomRange);
+  const move = motor(world);
+  const bits: Bit[] = [];
+  const lines = new Graphics();
+  strings.addChild(lines);
+  const ink2 = new Graphics();
+  fx.addChild(ink2);
+  let families = 0;
+  let rally: { family: number; until: number } | undefined;
+  let held: Puff | undefined;
+  let lastLeave: { d: number; spread: number; from: number } | undefined;
+  let heldFrom = 0;
+  let clock = 0;
+  const members = (f: number) => puffs.filter((p) => p.family === f);
+  const centre = (list: Puff[]) => ({
+    x: list.reduce((a, p) => a + p.node.x, 0) / list.length,
+    y: list.reduce((a, p) => a + p.node.y, 0) / list.length,
+  });
+  const areaOf = (p: Puff) => camera.areaAt(p.node.position)?.id ?? "meadow";
+  const flockRect = () => {
+    const fam = puffs.filter((p) => p.family >= 0);
+    const list = fam.length ? fam : puffs;
+    const xs = list.map((p) => p.node.x);
+    const ys = list.map((p) => p.node.y);
+    const x = Math.min(...xs) - 200;
+    const y = Math.min(...ys) - 200;
+    return { x, y, w: Math.max(...xs) + 200 - x, h: Math.max(...ys) + 200 - y };
+  };
+  hud(camera, { focus: flockRect });
+
+  const chord = (f: number) => {
+    members(f).forEach((p, k) => {
+      tone(midi(60 + p.note), { dur: 0.7, type: "sine", gain: 0.3, delay: k * 0.05 });
+      p.hop = 0.001;
+      p.sing = 1;
+    });
+  };
+  for (const p of puffs) {
+    onTap(p.node, () => {
+      if (p.family >= 0) chord(p.family);
+      else {
+        boop(0.9 + p.note / 24);
+        p.hop = 0.001;
+      }
+    });
+    p.node.on("pointerdown", () => {
+      held = p;
+      const rest = p.family >= 0 ? members(p.family).filter((q) => q !== p) : [];
+      const c = rest.length ? centre(rest) : p.node.position;
+      heldFrom = Math.hypot(p.node.x - c.x, p.node.y - c.y);
+    });
+  }
+  window.addEventListener("pointerup", () => {
+    // Carried away? The family comes running. Too far? You have left the family.
+    const p = held;
+    held = undefined;
+    if (!p || p.family < 0) return;
+    const rest = members(p.family).filter((q) => q !== p);
+    if (!rest.length) return;
+    const c = centre(rest);
+    const spread = Math.max(...rest.map((q) => Math.hypot(q.node.x - c.x, q.node.y - c.y)));
+    const d = Math.hypot(p.node.x - c.x, p.node.y - c.y);
+    lastLeave = { d: Math.round(d), spread: Math.round(spread), from: Math.round(heldFrom) };
+    // Leaving is deliberate: carried a long way out, beyond the family's own reach.
+    if (d - heldFrom > 500 && d > spread + 300) {
+      const f = p.family;
+      p.family = -1;
+      p.hat.visible = false;
+      pop();
+      if (rest.length === 1) {
+        rest[0]!.family = -1;
+        rest[0]!.hat.visible = false;
+      }
+      void f;
+    } else rally = { family: p.family, until: clock + 2.2 };
+  });
+
+  // Lasso: hold still on empty ground, then draw. The World's own pan is cancelled through
+  // its pointercancel path; the stroke is ours.
+  let lasso: { id: number; pts: PointData[] } | undefined;
+  let pending: { id: number; x: number; y: number; timer: number } | undefined;
+  const canvas = () => mount.querySelector("canvas")!;
+  const local = (e: PointerEvent) => {
+    const r = canvas().getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  mount.addEventListener("pointerdown", (e) => {
+    if (pinching.active || lasso) return;
+    const at = space.root.toLocal(local(e));
+    if (puffs.some((p) => Math.hypot(p.node.x - at.x, p.node.y - at.y) < 60)) return;
+    const s = local(e);
+    pending = {
+      id: e.pointerId,
+      x: s.x,
+      y: s.y,
+      timer: window.setTimeout(() => {
+        if (!pending) return;
+        lasso = { id: pending.id, pts: [space.root.toLocal({ x: pending.x, y: pending.y })] };
+        canvas().dispatchEvent(new PointerEvent("pointercancel", { pointerId: pending.id, bubbles: true }));
+        pending = undefined;
+        tone(midi(84), { dur: 0.12, type: "sine", gain: 0.2 });
+      }, 380),
+    };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (pending && pending.id === e.pointerId) {
+      const s = local(e);
+      if (Math.hypot(s.x - pending.x, s.y - pending.y) > 12 || pinching.active) {
+        clearTimeout(pending.timer);
+        pending = undefined;
+      }
+    }
+    if (lasso && lasso.id === e.pointerId) {
+      const p = space.root.toLocal(local(e));
+      const last = lasso.pts[lasso.pts.length - 1]!;
+      if (Math.hypot(p.x - last.x, p.y - last.y) > 8) lasso.pts.push(p);
+    }
+  });
+  const finish = (e: PointerEvent) => {
+    if (pending && pending.id === e.pointerId) {
+      clearTimeout(pending.timer);
+      pending = undefined;
+    }
+    if (!lasso || lasso.id !== e.pointerId) return;
+    const pts = lasso.pts;
+    lasso = undefined;
+    ink2.clear();
+    if (pts.length < 6) return;
+    const caught = puffs.filter((p) => inside(pts, p.node.position));
+    if (caught.length < 2) {
+      bits.push(...burst(fx, pts[0]!, [0xffffff], 6, 120));
+      return;
+    }
+    // Explicit act → membership. Families inside the loop merge into one.
+    const id = families++;
+    for (const p of caught) {
+      p.family = id;
+      p.hat.clear().poly([-22, -34, 0, -86, 22, -34]).fill(hats[id % hats.length]!).stroke({ color: ink, width: 3 }).circle(0, -88, 8).fill(0xffffff);
+      p.hat.visible = true;
+    }
+    cheer();
+    chord(id);
+    bits.push(...burst(fx, centre(caught), [hats[id % hats.length]!, 0xffffff, 0xffe14d], 30));
+  };
+  window.addEventListener("pointerup", finish);
+  window.addEventListener("pointercancel", (e) => e.isTrusted && finish(e));
+
+  expose("__troy", {
+    team: "nest",
+    camera: () => camera.snapshot(),
+    screen: (name: string) => space.root.toGlobal(puffs[Number(name.slice(1))]!.node.position),
+    world2screen: (x: number, y: number) => space.root.toGlobal({ x, y }),
+    state: () => ({
+      families: [...new Set(puffs.filter((p) => p.family >= 0).map((p) => p.family))].map((f) => members(f).map((p) => p.i)),
+      blushing: puffs.filter((p) => p.blush > 0.5).length,
+      pos: puffs.map((p) => [Math.round(p.node.x), Math.round(p.node.y)]),
+      areas: puffs.map(areaOf),
+      sent: move.stats(),
+      lastLeave,
+    }),
+    focus: () => camera.focus(flockRect()),
+    approach: (id: string) => camera.approach(areas.find((a) => a.id === id)!),
+    ret: () => camera.ret(),
+  });
+
+  const g = ghost([
+    () => {
+      const near = puffs.filter((p) => areaOf(p) === (camera.current?.id ?? "meadow")).slice(0, 3);
+      if (near.length < 2) return undefined;
+      const c = centre(near);
+      const r = Math.max(...near.map((p) => Math.hypot(p.node.x - c.x, p.node.y - c.y))) + 90;
+      const pts = Array.from({ length: 9 }, (_, k) => space.root.toGlobal({ x: c.x + Math.cos((k / 8) * 6.28) * r, y: c.y + Math.sin((k / 8) * 6.28) * r }));
+      return [{ at: pts[0]!, ms: 400 }, { at: pts[0]!, down: true, ms: 600 }, ...pts.slice(1).map((at) => ({ at, down: true, ms: 220 })), { at: pts[8]!, ms: 300 }];
+    },
+    () => {
+      const p = puffs.find((q) => q.family >= 0) ?? puffs[5]!;
+      const a = space.root.toGlobal(p.node.position);
+      return [{ at: a, ms: 400 }, { at: a, down: true, ms: 300 }, { at: { x: a.x + 170, y: a.y + 40 }, down: true, ms: 900 }, { at: { x: a.x + 170, y: a.y + 40 }, ms: 300 }];
+    },
+    () => {
+      const p = puffs.find((q) => q.family >= 0) ?? puffs[6]!;
+      const a = space.root.toGlobal(p.node.position);
+      return [{ at: a, ms: 400 }, { at: a, down: true, ms: 200 }, { at: a, ms: 300 }];
+    },
+  ]);
+  intro("🐣🐥🐤", "#80ed99", () => {
+    camera.arrive(flockRect());
+    g.start(2600);
+  });
+
+  frames((t, dt) => {
+    clock += dt;
+    stepBits(bits, dt);
+    // Steering: wander, keep a little apart, stay with your family, obey the place.
+    const moves: Motion[] = [];
+    for (const p of puffs) {
+      const r = rule[areaOf(p)]!;
+      p.wander += (Math.random() - 0.5) * dt * 3;
+      let ax = Math.cos(p.wander) * 60;
+      let ay = Math.sin(p.wander) * 60;
+      for (const q of puffs) {
+        if (q === p) continue;
+        const dx = p.node.x - q.node.x;
+        const dy = p.node.y - q.node.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < 130) {
+          // Contact: a bump and a blush, nothing more. Touching is not belonging.
+          ax += (dx / d) * (130 - d) * 9;
+          ay += (dy / d) * (130 - d) * 9;
+          if (d < 118 && p.blush < 0.2) {
+            p.blush = 1;
+            if (Math.random() < 0.3) tone(midi(72 + p.note), { dur: 0.08, type: "sine", gain: 0.12 });
+          }
+        }
+      }
+      if (p.family >= 0) {
+        const fam = members(p.family);
+        const c = centre(fam);
+        const pull = rally?.family === p.family && clock < rally.until ? 6 : 1.2;
+        const dx = c.x - p.node.x;
+        const dy = c.y - p.node.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d > 100 + fam.length * 28) {
+          ax += (dx / d) * Math.min(400, d) * pull;
+          ay += (dy / d) * Math.min(400, d) * pull;
+        }
+      }
+      // Stay inside the world.
+      if (Math.abs(p.node.x) > 1700) ax -= Math.sign(p.node.x) * 300;
+      if (Math.abs(p.node.y) > 450) ay -= Math.sign(p.node.y) * 300;
+      p.v.x += ax * dt;
+      p.v.y += ay * dt;
+      const sp = Math.hypot(p.v.x, p.v.y) || 1;
+      const max = r.speed * (rally?.family === p.family && clock < (rally?.until ?? 0) ? 3.5 : 1);
+      if (sp > max) {
+        p.v.x = (p.v.x / sp) * max;
+        p.v.y = (p.v.y / sp) * max;
+      }
+      if (p !== held) moves.push({ scope: p.node, edit: { translate: { x: (p.v.x + r.drift.x) * dt, y: (p.v.y + r.drift.y) * dt } } });
+      // Puppetry.
+      const a = areaOf(p);
+      if (p.hop > 0) {
+        p.hop += dt / 0.45;
+        if (p.hop >= 1) p.hop = 0;
+      }
+      const hopping = a === "meadow" ? Math.abs(Math.sin(t * 5 + p.i)) * 10 : 0;
+      p.art.y = -Math.sin(Math.PI * p.hop) * 50 - hopping + Math.sin(t * 2 + p.i) * 6 * r.bob;
+      p.art.rotation = a === "breeze" ? Math.sin(t * 3 + p.i) * 0.15 + 0.12 : Math.sin(t * 2 + p.i) * 0.05;
+      p.ripple.alpha += ((a === "pond" ? 1 : 0) - p.ripple.alpha) * Math.min(1, dt * 3);
+      p.ripple.scale.set(1 + Math.sin(t * 3 + p.i) * 0.1);
+      p.blush = Math.max(0, p.blush - dt * 0.7);
+      p.sing = Math.max(0, p.sing - dt);
+      p.face.cheeks.alpha = 0.3 + p.blush * 0.7;
+      p.face.set({ x: Math.cos(p.wander), y: Math.sin(p.wander) }, p.family >= 0 ? 1 : 0.5, p.sing > 0.3 || p === held);
+    }
+    if (!lasso) move.send(moves);
+    decor.clouds.forEach((c, k) => (c.x = 640 + (((((k % 3) * 330 - (k >> 2) * 120 + t * 30) % 1100) + 1100) % 1100)));
+    decor.tulips.forEach((tl, k) => (tl.rotation = Math.sin(t * 2 + k) * 0.1));
+    // Families hold hands: a soft string between each member and the next.
+    lines.clear();
+    const seen = new Set<number>();
+    for (const p of puffs) {
+      if (p.family < 0 || seen.has(p.family)) continue;
+      seen.add(p.family);
+      // Hold hands around the circle, ordered by angle so the strings never cross.
+      const ring = members(p.family);
+      const c = centre(ring);
+      const fam = ring.sort((a, b) => Math.atan2(a.node.y - c.y, a.node.x - c.x) - Math.atan2(b.node.y - c.y, b.node.x - c.x));
+      for (let k = 0; k < fam.length; k++) {
+        const a = fam[k]!.node;
+        const b = fam[(k + 1) % fam.length]!.node;
+        if (fam.length === 2 && k === 1) break;
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 + 30;
+        lines.moveTo(a.x, a.y + 10).quadraticCurveTo(mx, my, b.x, b.y + 10).stroke({ color: hats[p.family % hats.length]!, width: 7, alpha: 0.8, cap: "round" });
+      }
+    }
+    ink2.clear();
+    if (lasso && lasso.pts.length > 1) {
+      ink2.moveTo(lasso.pts[0]!.x, lasso.pts[0]!.y);
+      for (const q of lasso.pts) ink2.lineTo(q.x, q.y);
+      ink2.stroke({ color: 0xffffff, width: 10, cap: "round", join: "round", alpha: 0.9 });
+      ink2.circle(lasso.pts[0]!.x, lasso.pts[0]!.y, 16).fill({ color: 0xffe14d, alpha: 0.9 });
+    }
+  });
+}
+
+boot(runNest);

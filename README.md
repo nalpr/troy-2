@@ -1,0 +1,112 @@
+# Troy 2
+
+Three teams, one engine. Troy 2 is a wordless, phone-first playground for children, built **only** on
+[final-beast](https://github.com/nalpr/final-beast) (TypeScript, Bun, PixiJS 8, Effect 4, XState 6).
+The engine is vendored unmodified in `vendor/final-beast` (from `nalpr/final-beast@72337d7`) and
+bundled into every page. The World, the solver, the gestures and the camera are final-beast's own.
+
+Each team is one of final-beast's three kinds of together:
+
+| Team | Kind of together | Place rules (areas) |
+| --- | --- | --- |
+| 🥁 **Parade** (`/parade/`) | **Line**: `linkDistribution` | 🌼 Meadow · 🏠 Town · 🌙 Night |
+| 🚂 **Caravan** (`/caravan/`) | **Joint**: `attach` chain | 🌵 Desert · ❄️ Snow · 🌴 Jungle |
+| 🐣 **Nest** (`/nest/`) | **Family**: membership by lasso | 💧 Pond · 🌷 Meadow · 🍃 Breeze |
+
+All three follow the same laws:
+
+- **Touching is not belonging.** Contact makes things blush and glow, but it never joins them.
+- **A tap never navigates.** A tap makes a thing play, hop, toot or sing.
+- **Zoom is navigation.** Zoom into an area (pinch or wheel) and the camera *Approaches* and lands in
+  it. Zoom out past the world and it *Fits* everything. ◎ *Focuses* the team, which is not the same
+  as selecting it. ↩ *Returns* to the exact view from before.
+- **Each area owns its rules**, and every thing obeys the area it is standing in, so behaviour
+  changes right at the seam.
+
+## The teams
+
+### 🥁 Parade: the Line team
+Six musicians share **one `linkDistribution`** (equal spacing on World X) and a **chain of
+`linkAlignment`** on World Y.
+
+- **Spacing is tempo.** Drag the leader and the line stretches and the beat slows down. Squeeze it
+  and the beat quickens. The band marches like an inchworm: the leader steps, then the tail catches
+  up, each step a `space.transform` inside a World EDIT.
+- **Tap a musician** and it plays a solo and hops. The Y link makes the whole band hop with it.
+- **Three friends** (🔔 🪇 📯) wait at the roadside. Push one against the band and the musicians only
+  blush. Drop it into the **glowing ring at the front** and it joins through its own fixed-gap
+  `linkDistribution` and `linkAlignment`.
+- **Areas:** the Meadow is slow and triangle-voiced, with flowers that bounce on the beat. The Town
+  is quick and square-voiced, with windows that blink. Night is slow and sine-voiced, with lanterns
+  glowing and stars twinkling.
+- **final-beast used:** `linkDistribution` (equal and fixed), `linkAlignment`, `bindGrab` plus the
+  World grab, `transform`, `repeat` with `linear` and `grid` (hills, flowers, windows, stars),
+  `rectangleCoverage` and `coverageSurface` (the town is one seamless connected surface), and
+  `surface`.
+
+### 🚂 Caravan: the Joint team
+An engine and four wagons form an **`attach` chain**: each wagon's front hook coincides with the rear
+hook of the car ahead (the measured gap is 0).
+
+- **Grab any car** and the whole train comes with it. Let go and it eases back onto the rails.
+- The train follows a looping track. Each wagon gets a `turn` toward its stretch of rail, the solver
+  swings the neighbours around the pins, and the engine translate re-anchors the chain.
+- **Tap the engine** to toot and speed up. **Tap a wagon** and its animal jumps.
+- **Three loose wagons** (🐪 🐧 🐘) are parked inside the loop. Bring one to the tail and the train
+  waits, but it does not couple. A **hitch knob glows**, and tapping the hitch couples it with
+  `attach`. The small knob on the last coupling uncouples the tail. final-beast has no detach, so
+  the glue removes the car and mounts a twin at the same pose.
+- **Areas:** the Desert is fast and dusty. In the Snow the train is slow and the wagons collect snow
+  caps, which melt again in the desert. In the Jungle the headlights come on.
+- **final-beast used:** `attach`, `transform` (turn and translate), `point`, `remove` and `mount`,
+  `bindGrab` plus the World grab, `repeat` over explicit placements (the sleepers along the track),
+  `grid` (cacti, pines, palms) and `radial`, and `surface`.
+
+### 🐣 Nest: the Family team
+Twelve fluffy puffs wander, bump into each other and blush. Bumping is only contact.
+
+- **Hold still on the ground, then draw a loop** around some puffs, and they become a **family**: the
+  same party hat, strings holding hands, staying together, and **one chord** when you tap any member.
+- **Carry one away** and, when you let go, the family comes running. Carry it very far and it leaves
+  the family with a *pop*.
+- **Areas:** the Pond is slow and floaty, with ripples. The Meadow is hoppy. In the Breeze the puffs
+  drift and lean in the wind.
+- **final-beast used:** `mount`, `bindGrab` plus the World grab and pan, `transform` for every
+  steering step, the World's `pointercancel` path (it hands the stroke from pan to lasso), and
+  `repeat` with `radial` (fluff, lily pads) and `grid` (tulips, clouds).
+- A family is membership, not geometry (ZDi). It uses no constraint, on purpose.
+
+## Shared glue (`src/kit/`), all of it calling final-beast
+
+- `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.
+- `motor.ts`: the frame loop, and batched or live `space.transform` EDITs. It holds and replays a
+  press that lands mid-edit, and queues deliberate edits.
+- `camera.ts`: Approach, Fit, Focus and Return on final-beast's own camera container, plus a
+  two-finger pinch.
+- `tap.ts`, `hud.ts` (wordless icon buttons and intro), `ghost.ts` (ghost-hand hints),
+  `sound.ts` (Web Audio), `draw.ts` (faces, particles).
+
+The gaps are in [FRICTION.md](FRICTION.md).
+
+## Build, verify, deploy
+
+```sh
+bun install
+bun run build            # → docs/ (hub + parade/ caravan/ nest/), relative paths, docs/.nojekyll
+bun run verify           # typecheck + build + final-beast's own verify on the vendored copy
+node shots.mjs all       # headless Chrome proofs + screenshots → /workspace/troy-2-shots
+```
+
+**GitHub Pages:** serve the **`docs/`** folder of the default branch (Settings → Pages → Deploy from a
+branch → `main` / `/docs`). Everything uses relative paths, so it works under `/<repo>/`.
+
+## Layout
+
+```
+src/fb.ts            the one import door into vendor/final-beast
+src/kit/             shared glue (above)
+src/parade|caravan|nest/  index.html + main.ts per team
+src/hub/             Troy 2 hub page (static HTML/CSS)
+vendor/final-beast/  unmodified engine snapshot (+ vendor/final-beast.sha256)
+docs/                built site for GitHub Pages
+```

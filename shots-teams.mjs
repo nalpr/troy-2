@@ -1,0 +1,117 @@
+const base = "http://localhost:8811";
+const teams = {
+  async parade({ page, T, drag, tap, w, log, shot }) {
+    const p = await page({ viewport: { width: 1440, height: 900 } });
+    await p.goto(`${base}/parade/`); await w(1200); await shot(p, "10-parade-intro");
+    await p.click(".play", { force: true }); await w(2600); await shot(p, "11-parade-overview");
+    log("parade start", await T(p, "state"), await T(p, "camera"));
+    await T(p, "focus"); await w(1200); await shot(p, "12-parade-focus");
+    const s0 = await T(p, "state");
+    await drag(p, await T(p, "screen", "m5"), { ...(await T(p, "screen", "m5")), x: (await T(p, "screen", "m5")).x + 220 });
+    const s1 = await T(p, "state"); log("stretch end", s0.spacing, "->", s1.spacing, s1.xs);
+    await shot(p, "13-parade-stretched");
+    await tap(p, await T(p, "screen", "m2")); await w(150); const hop = await T(p, "state"); log("hop ys", hop.ys); await shot(p, "14-parade-hop");
+    await w(3000); log("marched", (await T(p, "state")).xs);
+    // Touching is not belonging: drop a friend right against the band, then into the front slot.
+    await T(p, "approach", "meadow"); await w(1400);
+    const v0 = await T(p, "camera");
+    const f0 = await T(p, "screen", "f0"); const m3 = await T(p, "screen", "m3");
+    await drag(p, f0, { x: m3.x + 10, y: m3.y + 20 }); await w(400);
+    log("friend touching band → joined?", (await T(p, "state")).joined);
+    await shot(p, "15-parade-touching");
+    const slot = await T(p, "slot"); const f0b = await T(p, "screen", "f0");
+    await drag(p, f0b, { x: slot.x, y: slot.y + 30 }, 20); await w(900);
+    const js = await T(p, "state"); log("friend in slot → joined", js.joined, js.xs);
+    await shot(p, "16-parade-joined");
+    await T(p, "approach", "night"); await w(1300); await shot(p, "17-parade-night-area");
+    await T(p, "ret"); await w(1300); const v1 = await T(p, "camera");
+    log("return exact:", JSON.stringify(v0.view) === JSON.stringify(v1.view), v0.view, v1.view);
+  },
+};
+teams.caravan = async ({ page, T, drag, tap, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/caravan/`); await w(1000); await shot(p, "20-caravan-intro");
+  await p.click(".play", { force: true }); await w(3000); await shot(p, "21-caravan-overview");
+  log("caravan", await T(p, "state"));
+  await T(p, "focus"); await w(1500); await shot(p, "22-caravan-focus");
+  const before = await T(p, "state");
+  const a = await T(p, "screen", "t2");
+  await drag(p, a, { x: a.x + 80, y: a.y - 200 });
+  const mid = await T(p, "state"); log("dragged wagon: engine moved", before.engine, "->", mid.engine, "gaps", mid.gaps);
+  await shot(p, "23-caravan-yank");
+  await w(2500); log("back on rails", await T(p, "state"));
+  // Couple a loose wagon: bring it to the tail (touching), then tap the glowing hitch.
+  await T(p, "approach", "snow"); await w(1500);
+  const lw = await T(p, "screen", "l1");
+  let tail = await T(p, "tailRear");
+  await drag(p, lw, { x: tail.x - 30, y: tail.y - 30 }, 20);
+  await w(700);
+  log("touching tail → cars", (await T(p, "state")).cars, "hitch", await T(p, "hitch"));
+  const tl = await T(p, "tailRear"); const lw2 = await T(p, "screen", "l1");
+  await shot(p, "24-caravan-hitch-glows");
+  let h = await T(p, "hitch");
+  if (!h) { await drag(p, lw2, { x: tl.x - 40, y: tl.y }, 20); await w(600); h = await T(p, "hitch"); }
+  if (h) { await tap(p, h); await w(900); }
+  const c = await T(p, "state"); log("after hitch tap", c.cars, c.couplings, "gaps", c.gaps);
+  await T(p, "focus"); await w(1300); await shot(p, "25-caravan-coupled");
+  await w(2500); await shot(p, "26-caravan-running");
+  const u = await T(p, "unhitch"); await tap(p, u); await w(900);
+  log("after unhitch", (await T(p, "state")).cars, (await T(p, "state")).loose);
+  await shot(p, "27-caravan-uncoupled");
+};
+
+teams.nest = async ({ page, T, drag, tap, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/nest/`); await w(1000); await shot(p, "30-nest-intro");
+  await p.click(".play", { force: true }); await w(3000); await shot(p, "31-nest-overview");
+  await T(p, "approach", "meadow"); await w(1500);
+  log("nest camera", await T(p, "camera"));
+  await shot(p, "32-nest-meadow");
+  await T(p, "ret"); await w(1300); // lasso from the overview so the loop fits on screen
+  // Lasso: hold still on empty ground, then draw a loop around the meadow puffs.
+  const st = await T(p, "state");
+  const ids = [4, 5, 6, 7];
+  const pts = ids.map((i) => st.pos[i]);
+  const cx = pts.reduce((a, q) => a + q[0], 0) / 4, cy = pts.reduce((a, q) => a + q[1], 0) / 4;
+  const r = Math.max(...pts.map((q) => Math.hypot(q[0] - cx, q[1] - cy))) + 130;
+  const ring = []; for (let k = 0; k <= 24; k++) ring.push(await T(p, "world2screen", cx + Math.cos(k / 24 * 6.283) * r, cy + Math.sin(k / 24 * 6.283) * r));
+  await p.mouse.move(ring[0].x, ring[0].y); await p.mouse.down(); await w(600);
+  for (const q of ring.slice(1)) { await p.mouse.move(q.x, q.y, { steps: 2 }); await w(15); }
+  await shot(p, "33-nest-lasso-drawing");
+  await p.mouse.up(); await w(800);
+  const fam = await T(p, "state"); log("families", fam.families, "camera after lasso", await T(p, "camera"));
+  await shot(p, "34-nest-family");
+  const f0 = fam.families[0];
+  if (f0) {
+    const a = await T(p, "screen", "p" + f0[0]);
+    await drag(p, a, { x: a.x + 150, y: a.y + 40 });
+    await w(300); await shot(p, "35-nest-carried");
+    await w(2500); log("after rally", (await T(p, "state")).families, (await T(p, "state")).lastLeave);
+    await shot(p, "36-nest-rally");
+    await tap(p, await T(p, "screen", "p" + f0[1])); await w(200); await shot(p, "37-nest-chord");
+    const b = await T(p, "screen", "p" + f0[2]);
+    await drag(p, b, { x: b.x < 700 ? b.x + 650 : b.x - 650, y: b.y }, 24); await w(600);
+    log("carried far away → families", (await T(p, "state")).families, (await T(p, "state")).lastLeave);
+    await shot(p, "38-nest-left-family");
+  }
+  await T(p, "ret"); await w(1200); log("return", await T(p, "camera"));
+};
+teams.phone = async ({ page, T, w, log, shot }) => {
+  for (const team of ["parade", "caravan", "nest"]) {
+    const p = await page({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+    await p.goto(`${base}/${team}/`); await w(900); await shot(p, `4${team[0]}-phone-${team}-intro`);
+    await p.tap(".play", { force: true }); await w(2800);
+    await shot(p, `4${team[0]}-phone-${team}-overview`);
+    // Two-finger pinch out in the middle, through CDP touch events.
+    const cdp = await p.context().newCDPSession(p);
+    const c = { x: 206, y: 430 };
+    const t = (d) => [{ x: c.x - d, y: c.y, id: 1 }, { x: c.x + d, y: c.y, id: 2 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: t(30) });
+    for (let d = 30; d <= 150; d += 10) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: t(d) }); await w(20); }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await w(1700);
+    log(team, "after pinch", await T(p, "camera"));
+    await shot(p, `4${team[0]}-phone-${team}-pinched`);
+  }
+};
+export default teams;
