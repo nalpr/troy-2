@@ -159,4 +159,43 @@ teams.r2parade = async ({ page, T, drag, tap, w, log, shot }) => {
   void s0; void drag; void tap;
 };
 
+teams.r2nest = async ({ page, T, drag, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/nest/?skip`); await w(3500);
+  await T(p, "ret"); await w(1300);
+  const lasso = async (ids, pad = 130) => {
+    const st = await T(p, "state");
+    const pts = ids.map((i) => st.pos[i]);
+    const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
+    const r = Math.max(...pts.map((q) => Math.hypot(q[0] - cx, q[1] - cy))) + pad;
+    const ring = []; for (let k = 0; k <= 24; k++) ring.push(await T(p, "world2screen", cx + Math.cos(k / 24 * 6.283) * r, cy + Math.sin(k / 24 * 6.283) * r));
+    await p.mouse.move(ring[0].x, ring[0].y); await p.mouse.down(); await w(600);
+    for (const q of ring.slice(1)) { await p.mouse.move(q.x, q.y, { steps: 2 }); await w(15); }
+    await p.mouse.up(); await w(900);
+  };
+  for (const pad of [130, 160, 190]) { await lasso([4, 5, 6, 7], pad); if ((await T(p, "state")).families.length) break; }
+  const fam = (await T(p, "state")).families;
+  log("family", fam, "nests", await T(p, "nests"));
+  await T(p, "approach", "meadow"); await w(1500);
+  await shot(p, "r2-nest-quilt");
+  await T(p, "ret"); await w(1300);
+  const f = fam[0];
+  await w(4000); // the family gathers
+  await T(p, "approach", "meadow"); await w(1400);
+  log("gathered nests", await T(p, "nests"));
+  await shot(p, "r2-nest-quilt-gathered");
+  await T(p, "gather", f); await w(300); // the same family again (the lasso's own path) → mount refused
+  log("same family again → feelings", (await T(p, "feelings")).slice(-8), "families", (await T(p, "state")).families);
+  await shot(p, "r2-nest-already-family");
+  // Stretch: hold one puff far away (still held) → its ground splits → apart
+  const a = await T(p, "screen", "p" + f[0]);
+  await p.mouse.move(a.x, a.y); await p.mouse.down(); await w(100);
+  await p.mouse.move(a.x < 700 ? a.x + 650 : a.x - 650, 160, { steps: 24 }); await w(900);
+  await shot(p, "r2-nest-missing-you");
+  log("stretched → nests", await T(p, "nests"), "feelings", (await T(p, "feelings")).slice(-6));
+  await p.mouse.up(); await w(2500);
+  log("after rally nests", await T(p, "nests"));
+  void drag;
+};
+
 export default teams;

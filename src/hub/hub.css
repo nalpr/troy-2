@@ -45,3 +45,12 @@ h1 b { color: #ffe14d; display: inline-block; animation: wob 2s ease-in-out infi
 @keyframes loner { 0%, 100% { transform: translateX(var(--x)); } 50% { transform: translateX(calc(var(--x) * 1.1)) translateY(8px); } }
 footer { margin-top: 28px; opacity: 0.75; font-size: 13px; text-align: center; }
 footer a { color: #ffe14d; }
+/* Divis: eight divs around one loop (different instincts, same direction). */
+.divis { background: #e4d4ff; }
+.divis .stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px; border: 5px dashed #2a1b47; border-radius: 50%; }
+.divis .stage i { width: 26px; height: 32px; border-radius: 8px; left: 50%; top: 50%; margin: -16px -13px; animation: divloop 8s linear infinite; animation-delay: calc(var(--k) * -1s); }
+.divis .stage i:nth-child(1) { --k: 0; background: #7b5ea7; } .divis .stage i:nth-child(2) { --k: 1; background: #e0505a; }
+.divis .stage i:nth-child(3) { --k: 2; background: #6f8f4e; } .divis .stage i:nth-child(4) { --k: 3; background: #2bb3c0; }
+.divis .stage i:nth-child(5) { --k: 4; background: #9b5de5; } .divis .stage i:nth-child(6) { --k: 5; background: #d8c3a5; }
+.divis .stage i:nth-child(7) { --k: 6; background: #f08a24; } .divis .stage i:nth-child(8) { --k: 7; background: #4f86c6; }
+@keyframes divloop { from { transform: rotate(0deg) translateY(-55px) rotate(0deg); } to { transform: rotate(360deg) translateY(-55px) rotate(-360deg); } }

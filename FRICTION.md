@@ -118,6 +118,14 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 29. **Two handles on one scope have no identity.** `bindGrab` doesn't report which handle took the
     grab. To know "held by the instrument", the team listens to pixi `pointerdown` on the handle.
 
+30. **Coverage is rebuilt, not updated.** A moving family's quilt re-runs `gridOccupancy` →
+    `rectangleCoverage` → `coverageSurface` → `sharedShadow` about 8 times a second and replaces the
+    Graphics. There is no incremental or animated coverage.
+31. **Occupancy components are 4-connected only.** A diagonal hand needs a plus-shaped brush, or
+    the family's ground splits into islands that aren't really apart.
+32. **"Already a family" piggybacks on `mounted`.** There is no membership rejection, so the Nest
+    asks the World to mount the family's existing nest again and shows the `mounted` reason.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)

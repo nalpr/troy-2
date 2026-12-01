@@ -1,6 +1,8 @@
 import { Effect } from "effect";
 import { Circle, Container, Graphics, GraphicsPath, type PointData } from "pixi.js";
-import { mountPrepared, radial, repeat, grid, surface, type SpatialWorld, type WorldActor } from "../fb";
+import type { Texture } from "pixi.js";
+import { coverageSurface, gridOccupancy, makeTextureAssets, mountPrepared, pattern, radial, rectangleCoverage, repeat, grid, sharedShadow, surface, type Cell, type Face, type SpatialWorld, type WorldActor } from "../fb";
+import { feel } from "../kit/feel";
 import { boot, expose, zoomRange } from "../kit/boot";
 import { makeCamera, pinch, type Area } from "../kit/camera";
 import { burst, face, ink, stepBits, type Bit } from "../kit/draw";
@@ -84,13 +86,27 @@ function backdrop() {
   return { root, clouds: clouds.copies.map((c) => c.frame), tulips: tulips.copies.map((c) => c.node) };
 }
 
+/** One quilt pattern per family colour: hearts on the family's own colour. */
+const quiltUrl = (c: number) => {
+  const hex = `#${c.toString(16).padStart(6, "0")}`;
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" fill="${hex}"/><path d="M12 18c-3-5-10-2-7 4l7 6 7-6c3-6-4-9-7-4z" fill="#ffffff" opacity="0.55"/><path d="M36 42c-3-5-10-2-7 4l7 6 7-6c3-6-4-9-7-4z" fill="#ffffff" opacity="0.55"/><circle cx="36" cy="14" r="3" fill="#ffffff" opacity="0.5"/><circle cx="12" cy="40" r="2" fill="#ffffff" opacity="0.5"/></svg>`,
+  )}`;
+};
+let quilts: Texture[] = [];
+
 const runNest = (world: WorldActor) => {
   let decor!: ReturnType<typeof backdrop>;
   return mountPrepared(
     world,
-    Effect.succeed(() => {
-      decor = backdrop();
-      return decor.root;
+    Effect.gen(function* () {
+      const assets = yield* makeTextureAssets();
+      quilts = [];
+      for (const h of hats) quilts.push(yield* assets.pattern(quiltUrl(h)));
+      return () => {
+        decor = backdrop();
+        return decor.root;
+      };
     }),
     {
       bind: (space) =>
@@ -137,6 +153,100 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
   const ink2 = new Graphics();
   fx.addChild(ink2);
   let families = 0;
+  /**
+   * Each family owns a nest: a world node (mounted through the World) whose ground is a
+   * gridOccupancy footprint: the cells under its members and along the hands they hold. The
+   * footprint becomes one connected quilt (rectangleCoverage → coverageSurface) with one
+   * sharedShadow. Two families never share ground: an overlapping claim is refused (🙅 occupied).
+   * A footprint split into more than one component means someone is far away (🥺 apart).
+   */
+  const nests = new Map<number, { node: Container; apart: boolean; refusedAt: number; parts: number }>();
+  const makeNest = (id: number) => {
+    const node = new Container({ eventMode: "none" });
+    nests.set(id, { node, apart: false, refusedAt: 0, parts: 0 });
+    move.edit(
+      (s) => Effect.asVoid(s.mount(() => node)),
+      (ok, reason) => {
+        if (ok) space.root.setChildIndex(node, 1);
+        else feel(fx, centre(members(id)), reason ?? "mounted");
+      },
+    );
+  };
+  const dropNest = (id: number) => {
+    const nest = nests.get(id);
+    if (!nest) return;
+    nests.delete(id);
+    move.edit(
+      (s) => s.remove(nest.node),
+      (ok) => ok || nest.node.destroy({ children: true }),
+    );
+  };
+  const G = 56;
+  const footprint = (f: number) => {
+    const fam = members(f);
+    const c = centre(fam);
+    const ring = fam.sort((a, b) => Math.atan2(a.node.y - c.y, a.node.x - c.x) - Math.atan2(b.node.y - c.y, b.node.x - c.x));
+    const seen = new Map<string, Cell>();
+    const add = (x: number, y: number) => {
+      const cell = { column: Math.round(x / G), row: Math.round(y / G) };
+      seen.set(`${cell.column},${cell.row}`, cell);
+    };
+    for (const p of ring) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) add(p.node.x + dx * G, p.node.y + 20 + dy * G);
+    // Hands: cells along each held string, only while they are within reach.
+    for (let k = 0; k < ring.length; k++) {
+      const a = ring[k]!.node;
+      const b = ring[(k + 1) % ring.length]!.node;
+      if (ring.length === 2 && k === 1) break;
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d > 650) continue; // out of reach: the hand lets go
+      const n = Math.ceil(d / (G / 2));
+      for (let j = 0; j <= n; j++) {
+        const x = a.x + ((b.x - a.x) * j) / n;
+        const y = a.y + 20 + ((b.y - a.y) * j) / n;
+        // A plus-shaped brush, so diagonal steps stay 4-connected for the occupancy components.
+        add(x, y), add(x + G / 2, y), add(x, y + G / 2);
+      }
+    }
+    return [...seen.values()];
+  };
+  let quiltClock = 0;
+  const quilt = () => {
+    const claims: { owner: number; cells: Cell[] }[] = [];
+    for (const [id, nest] of nests) {
+      if (!nest.node.parent) continue;
+      const cells = footprint(id);
+      // Touching is not belonging: a family claims ground only if nobody else holds it.
+      const tried = gridOccupancy([...claims, { owner: id, cells }]);
+      let mine = cells;
+      if (tried._tag === "Failure") {
+        const shared = new Set(claims.flatMap((c) => c.cells.map((q) => `${q.column},${q.row}`)));
+        mine = cells.filter((q) => !shared.has(`${q.column},${q.row}`));
+        if (clock - nest.refusedAt > 3) {
+          nest.refusedAt = clock;
+          for (const p of members(id)) feel(fx, { x: p.node.x, y: p.node.y - 110 }, tried.failure.reason, p.face.node);
+        }
+      }
+      claims.push({ owner: id, cells: mine });
+      const own = gridOccupancy([{ owner: id, cells: mine }]);
+      if (own._tag === "Failure") continue;
+      const parts = own.success.components.length;
+      if (parts > 1 && nest.parts === 1 && clock - nest.refusedAt > 1.5) {
+        nest.refusedAt = clock;
+        for (const p of members(id)) feel(fx, { x: p.node.x, y: p.node.y - 110 }, "apart", p.face.node);
+      }
+      nest.parts = parts;
+      nest.apart = parts > 1;
+      const faces: Face[] = mine.map((q) => ({ x: q.column * G - G / 2, y: q.row * G - G / 2, width: G, height: G }));
+      const regions = rectangleCoverage(faces);
+      if (regions._tag === "Failure") continue;
+      for (const old of nest.node.removeChildren()) old.destroy();
+      const tex = quilts[id % quilts.length];
+      nest.node.addChild(sharedShadow(regions.success, { offset: { x: 10, y: 14 }, fill: { color: 0x2a1b47, alpha: 0.22 } }));
+      const cover = coverageSurface(regions.success, { fill: tex ? pattern(tex) : { color: hats[id % hats.length]! }, outline: { color: ink, width: 5 } });
+      cover.alpha = 0.55;
+      nest.node.addChild(cover);
+    }
+  };
   let rally: { family: number; until: number } | undefined;
   let held: Puff | undefined;
   let lastLeave: { d: number; spread: number; from: number } | undefined;
@@ -201,6 +311,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       if (rest.length === 1) {
         rest[0]!.family = -1;
         rest[0]!.hat.visible = false;
+        dropNest(f);
       }
       void f;
     } else rally = { family: p.family, until: clock + 2.2 };
@@ -262,8 +373,26 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
       bits.push(...burst(fx, pts[0]!, [0xffffff], 6, 120));
       return;
     }
+    gather(caught);
+  };
+  const gather = (caught: Puff[]) => {
+    // Already exactly one family? Its nest is already mounted; asking the World to mount it again
+    // is refused (CompositionRejected "mounted") and the puffs blush 😳: "we already are one".
+    const fams = new Set(caught.map((p) => p.family));
+    if (fams.size === 1 && !fams.has(-1) && members(caught[0]!.family).length === caught.length) {
+      const nest = nests.get(caught[0]!.family)!;
+      move.edit(
+        (s) => Effect.asVoid(s.mount(() => nest.node)),
+        (ok, reason) => {
+          if (!ok) for (const p of caught) feel(fx, { x: p.node.x, y: p.node.y - 110 }, reason ?? "mounted", p.face.node);
+        },
+      );
+      return;
+    }
     // Explicit act → membership. Families inside the loop merge into one.
     const id = families++;
+    for (const f of fams) if (f >= 0) dropNest(f);
+    makeNest(id);
     for (const p of caught) {
       p.family = id;
       p.hat.clear().poly([-22, -34, 0, -86, 22, -34]).fill(hats[id % hats.length]!).stroke({ color: ink, width: 3 }).circle(0, -88, 8).fill(0xffffff);
@@ -278,6 +407,9 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
 
   expose("__troy", {
     team: "nest",
+    gather: (ids: number[]) => gather(ids.map((i) => puffs[i]!)),
+    nests: () => [...nests].map(([id, n]) => ({ id, parts: n.parts, mounted: !!n.node.parent, layers: n.node.children.length })),
+    feelings: () => ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
     camera: () => camera.snapshot(),
     screen: (name: string) => space.root.toGlobal(puffs[Number(name.slice(1))]!.node.position),
     world2screen: (x: number, y: number) => space.root.toGlobal({ x, y }),
@@ -387,6 +519,11 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
     if (!lasso) move.send(moves);
     decor.clouds.forEach((c, k) => (c.x = 640 + (((((k % 3) * 330 - (k >> 2) * 120 + t * 30) % 1100) + 1100) % 1100)));
     decor.tulips.forEach((tl, k) => (tl.rotation = Math.sin(t * 2 + k) * 0.1));
+    quiltClock += dt;
+    if (quiltClock > 0.12) {
+      quiltClock = 0;
+      quilt();
+    }
     // Families hold hands: a soft string between each member and the next.
     lines.clear();
     const seen = new Set<number>();

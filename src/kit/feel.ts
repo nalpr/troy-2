@@ -22,6 +22,8 @@ export const feelings: Record<string, { face: string; pitch: number; meaning: st
   // CoverageRejected / RepetitionRejected
   limit: { face: "🫠", pitch: 0.6, meaning: "too many pieces" },
   count: { face: "🔢", pitch: 1, meaning: "I cannot make that many" },
+  // gridOccupancy components > 1 (a family's ground split in two)
+  apart: { face: "🥺", pitch: 0.85, meaning: "I miss you, come back" },
   // WorldUnavailable
   busy: { face: "⏳", pitch: 1, meaning: "wait, I am busy" },
   inactive: { face: "😴", pitch: 0.6, meaning: "the world is asleep" },

@@ -103,6 +103,15 @@ belonging**, or **Refusal has a reason**. Every refusal is a real tagged final-b
 | A failed join or march step shows its reason on that character | `AttachmentRejected.reason`, transform rejections | Refusal has a reason |
 | Cobblestone street | `makeTextureAssets` → `pattern` | (richer art) |
 
+### 🐣 Nest
+| Feature | final-beast API | Law |
+| --- | --- | --- |
+| Every family gets a nest: a world node mounted through the World, and removed when the family ends | `SpatialWorld.mount` / `remove` | Family (membership is a thing, not a distance) |
+| The nest's ground is a footprint: cells under each member and along the hands they hold. It is drawn as one connected heart-quilt with one shadow | `gridOccupancy` → `rectangleCoverage` → `coverageSurface` + `sharedShadow`, `makeTextureAssets` → `pattern` | Family (one body) |
+| Carry one puff far away: the hand lets go, the ground splits in two, and the whole family looks 🥺 until it runs back | `gridOccupancy(...).components.length > 1` | Family · Refusal has a reason |
+| Two families can touch, but never share ground: an overlapping claim is refused 🙅 and the newer family's quilt stops at the border | `OccupancyRejected{reason:"occupied"}` | Touching isn't belonging |
+| Loop a family that already exists: its nest is already mounted, the World refuses, and they blush 😳 ("we already are one") | `CompositionRejected{reason:"mounted"}` | Refusal has a reason |
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.

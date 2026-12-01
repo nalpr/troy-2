@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun ./build.ts",
+    "build": "bun ./build.ts && bun ./build-divis.ts",
     "dev": "bun ./build.ts && python3 -m http.server -d docs 3600",
     "typecheck": "tsc --noEmit",
     "verify:final-beast": "bun ./verify-final-beast.ts",
