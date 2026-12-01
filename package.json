@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bun ./build.ts",
-    "dev": "bun ./build.ts && bunx --bun serve docs 2>/dev/null || python3 -m http.server -d docs 3600",
+    "dev": "bun ./build.ts && python3 -m http.server -d docs 3600",
     "typecheck": "tsc --noEmit",
     "verify:final-beast": "bun ./verify-final-beast.ts",
     "verify": "bun run typecheck && bun run build && bun run verify:final-beast"
