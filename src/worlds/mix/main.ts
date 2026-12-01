@@ -4,6 +4,7 @@ import { gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectCont
 import { all, areas, backdrop, badgeUrl, car, front, HOOK, nearest, rear, skins, stripesUrl, track, turnBy, type Car } from "../../teams/caravan/parts";
 import { musician } from "../../teams/parade/parts";
 import { puff } from "../../teams/nest/parts";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { chamfer, glow } from "../../kit/neon";
 import { neon } from "../../style/tokens";
@@ -101,10 +102,7 @@ const runMix = (world: WorldActor) =>
   );
 
 function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Rider[], fx: Container, s0: number) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera } = shell(space, fx, areas, all, () => trainRect());
   breathe(riders.map((r) => r.head));
   const move = motor(world);
   const bits: Bit[] = [];
@@ -123,7 +121,6 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
     const y = Math.min(...ys) - 240;
     return { x, y, w: Math.max(...xs) + 200 - x, h: Math.max(...ys) + 200 - y };
   };
-  hud(camera, { focus: trainRect });
 
   /** The seat map: one cell per wagon (column k). gridOccupancy decides who may sit. */
   const seats = () => riders.filter((r) => r.seat !== undefined).map((r) => ({ owner: r, cells: [{ column: r.seat!, row: 0 } as Cell] }));

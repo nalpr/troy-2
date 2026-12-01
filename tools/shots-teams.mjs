@@ -393,4 +393,24 @@ teams.r4map = async ({ page, w, shot, log, T, tap }) => {
   }
 };
 
+teams.r4fx = async ({ page, T, w, log, shot }) => {
+  // neon trail: grab a loose wagon and swing it (screenshot while still held)
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/caravan/?skip`); await w(3500);
+  await T(p, "approach", "snow"); await w(1600);
+  const a = await T(p, "screen", "l1");
+  await p.mouse.move(a.x, a.y); await p.mouse.down(); await w(120);
+  for (let k = 0; k <= 16; k++) { await p.mouse.move(a.x + Math.sin(k / 3) * 180 + k * 8, a.y - k * 12); await w(16); }
+  await shot(p, "r4-after-fx-trail");
+  await p.mouse.up(); await w(300); await p.close();
+  // glitch on refusal: Parade's zig-zag line is refused, the culprit pair glitches
+  const q = await page({ viewport: { width: 1440, height: 900 } });
+  await q.goto(`${base}/parade/?skip`); await q.waitForFunction(() => window.__troy, null, { timeout: 20000 }); await w(1500);
+  await T(q, "focus"); await w(1500);
+  await T(q, "lineUp"); await w(900);
+  await T(q, "lineUp"); await w(90);
+  await shot(q, "r4-after-fx-glitch");
+  log("feelings", (await T(q, "feelings")).slice(-2));
+};
+
 export default teams;

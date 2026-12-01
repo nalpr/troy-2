@@ -85,11 +85,11 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 
 19. **No particle or effect layer.** Smoke, confetti, notes and snow are unconstrained Pixi nodes
     in a mounted `fx` container.
-20. **No public package entry.** final-beast is consumed by path (`src/fb.ts` re-exports the
+20. **No public package entry.** final-beast is consumed by path (`src/engine.ts` re-exports the
     modules used). Because `vendor/final-beast` has no `node_modules`, it resolves `pixi.js`,
     `effect` and `xstate` from troy-2's identical pins, so there is a single Pixi instance.
 21. **Tooling detail.** oxfmt and oxlint respect parent ignore files, so the vendored engine is
-    verified from a copy in the OS temp directory (`verify-final-beast.ts`), not under the repo.
+    verified from a copy in the OS temp directory (`tools/verify-final-beast.ts`), not under the repo.
 22. **Beta stack.** `xstate@6.0.0-beta.6` and `@xstate/effect@1.0.0-beta.3` are pinned exactly as
     final-beast pins them.
 
@@ -155,6 +155,23 @@ Each gap below gives what was missing, what the glue does, and where to find it.
     feelings first.
 43. **`editWorld` is refused at once while a hand holds the World** (`busy`). Beast's 🦁 while
     something is grabbed shows ⏳ on the band, which is honest, but there's no "when free" variant.
+
+## Round 4 (structure + restyle)
+
+44. **No index, no public surface.** final-beast has no `index.ts`/package `exports`; "public" has to
+    be inferred as every `export` outside tests/benches/proofs/demo. `tools/catalog.ts` does that
+    with a line parser (TypeScript 7's compiler has no JS API to lean on).
+45. **The grab feedback is not pluggable.** `grabFeedback` is built inside `pixiHost`; a team can
+    only swap its two built-in rings (`REPLACE_FEEDBACK`). The neon grab trail is team code that
+    finds the grabbed anchor with `space.hit` and follows it with `space.anchor` + `space.point`.
+46. **No grab start/end event.** The World knows who is held but tells no one; teams still listen to
+    raw Pixi `pointerdown` on their nodes (the catalog's "raw pointer handler" parallels).
+47. **Surfaces have no glow, alpha per part or blend.** A neon line is two `surface`s (wide faint
+    halo + crisp core); `Treatment` is only `fill` and `outline`.
+48. **Reasons are ambiguous across errors.** `conflict` is both an `AttachmentRejected` and a
+    `GestureRejected` reason; evidence by reason string cannot tell which one happened.
+49. **No frame or effect layer** (still): breathing, glitch and trail are rAF loops in `kit/fx.ts`
+    acting only on `eventMode: "none"` art, so the solver's poses stay exact.
 
 ## Divis (the Loop team)
 

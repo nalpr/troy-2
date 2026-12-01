@@ -58,7 +58,7 @@
   "unused": 18,
   "members": 52,
   "membersUsed": 25,
-  "parallels": 46
+  "parallels": 38
  },
  "exports": [
   {
@@ -72,15 +72,15 @@
    "uses": [
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 225
+     "line": 222
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 136
+     "line": 138
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 137
+     "line": 139
     },
     {
      "file": "src/teams/parade/main.ts",
@@ -88,15 +88,15 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 133
+     "line": 134
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 232
+     "line": 229
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 280
+     "line": 277
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -104,15 +104,11 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 52
+     "line": 53
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 164
-    },
-    {
-     "file": "src/worlds/mix/main.ts",
-     "line": 30
+     "line": 162
     },
     {
      "file": "src/worlds/mix/main.ts",
@@ -120,7 +116,11 @@
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 113
+     "line": 32
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 111
     }
    ],
    "pages": [
@@ -145,8 +145,8 @@
      "used": true,
      "where": [
       "src/kit/peek.ts:12",
-      "src/teams/caravan/main.ts:179",
-      "src/teams/caravan/main.ts:251"
+      "src/teams/caravan/main.ts:176",
+      "src/teams/caravan/main.ts:248"
      ]
     },
     {
@@ -154,9 +154,9 @@
      "kind": "key",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:251",
-      "src/teams/caravan/main.ts:339",
-      "src/teams/caravan/main.ts:346"
+      "src/teams/caravan/main.ts:248",
+      "src/teams/caravan/main.ts:336",
+      "src/teams/caravan/main.ts:343"
      ]
     },
     {
@@ -418,43 +418,47 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 81
+     "line": 82
     },
     {
      "file": "src/map/main.ts",
-     "line": 123
+     "line": 124
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 172
+     "line": 169
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 81
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 125
+     "line": 126
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 127
+     "line": 128
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 138
+     "line": 139
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 96
+     "line": 97
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 105
+     "line": 106
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 437
+     "line": 434
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 309
+     "line": 306
     }
    ],
    "pages": [
@@ -479,27 +483,27 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 101
+     "line": 102
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 194
+     "line": 196
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 242
+     "line": 239
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 241
+     "line": 239
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 93
+     "line": 94
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 214
+     "line": 211
     }
    ],
    "pages": [
@@ -523,23 +527,23 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 100
+     "line": 101
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 193
+     "line": 195
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 241
+     "line": 238
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 240
+     "line": 238
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 213
+     "line": 210
     }
    ],
    "pages": [
@@ -562,11 +566,11 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 116
+     "line": 117
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 86
+     "line": 87
     }
    ],
    "pages": [
@@ -756,15 +760,15 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 133
+     "line": 135
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 177
+     "line": 179
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 178
+     "line": 180
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -772,31 +776,31 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 191
+     "line": 192
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 227
+     "line": 224
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 228
+     "line": 225
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 229
+     "line": 226
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 247
+     "line": 244
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 175
+     "line": 173
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 200
+     "line": 198
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -804,15 +808,15 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 187
+     "line": 184
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 189
+     "line": 186
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 129
+     "line": 126
     }
    ],
    "pages": [
@@ -845,7 +849,7 @@
      "where": [
       "play:beast",
       "play:caravan",
-      "play:divis"
+      "play:mix"
      ]
     }
    ],
@@ -853,7 +857,7 @@
    "pages": [
     "beast",
     "caravan",
-    "divis"
+    "mix"
    ],
    "status": "partly"
   },
@@ -868,55 +872,55 @@
    "uses": [
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 70
+     "line": 71
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 98
+     "line": 99
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 116
+     "line": 117
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 169
+     "line": 166
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 209
+     "line": 206
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 226
+     "line": 223
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 325
+     "line": 322
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 205
+     "line": 203
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 216
+     "line": 214
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 199
+     "line": 196
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 239
+     "line": 236
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 293
+     "line": 290
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 168
+     "line": 165
     }
    ],
    "pages": [
@@ -964,31 +968,31 @@
    "uses": [
     {
      "file": "src/map/main.ts",
-     "line": 112
-    },
-    {
-     "file": "src/teams/caravan/main.ts",
-     "line": 25
-    },
-    {
-     "file": "src/teams/divis/main.ts",
-     "line": 161
-    },
-    {
-     "file": "src/teams/nest/main.ts",
-     "line": 83
-    },
-    {
-     "file": "src/teams/parade/main.ts",
      "line": 113
     },
     {
+     "file": "src/teams/caravan/main.ts",
+     "line": 26
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 162
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 84
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 114
+    },
+    {
      "file": "src/worlds/beast/main.ts",
-     "line": 72
+     "line": 73
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 51
+     "line": 52
     }
    ],
    "pages": [
@@ -1042,15 +1046,15 @@
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 94
+     "line": 95
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 185
+     "line": 187
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 225
+     "line": 223
     },
     {
      "file": "src/teams/parade/main.ts",
@@ -1058,7 +1062,7 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 86
+     "line": 87
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -1066,7 +1070,7 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 209
+     "line": 206
     }
    ],
    "pages": [
@@ -1132,27 +1136,27 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 99
+     "line": 100
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 191
+     "line": 193
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 240
+     "line": 237
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 226
+     "line": 224
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 92
+     "line": 93
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 209
+     "line": 206
     }
    ],
    "pages": [
@@ -1227,19 +1231,19 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 80
+     "line": 81
     },
     {
      "file": "src/map/main.ts",
-     "line": 85
+     "line": 86
     },
     {
      "file": "src/map/main.ts",
-     "line": 146
+     "line": 147
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 123
+     "line": 124
     }
    ],
    "pages": [
@@ -1264,39 +1268,39 @@
    "uses": [
     {
      "file": "src/map/main.ts",
-     "line": 139
+     "line": 140
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 149
+     "line": 151
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 126
+     "line": 127
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 152
+     "line": 153
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 45
+     "line": 46
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 66
+     "line": 67
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 81
+     "line": 82
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 95
+     "line": 96
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 101
+     "line": 102
     }
    ],
    "pages": [
@@ -1321,15 +1325,15 @@
    "uses": [
     {
      "file": "src/teams/divis/main.ts",
-     "line": 137
+     "line": 138
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 140
+     "line": 141
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 59
+     "line": 60
     },
     {
      "file": "src/teams/nest/parts.ts",
@@ -1359,67 +1363,67 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 80
+     "line": 81
     },
     {
      "file": "src/map/main.ts",
-     "line": 85
+     "line": 86
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 149
+     "line": 151
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 158
+     "line": 160
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 196
+     "line": 198
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 64
+     "line": 65
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 123
+     "line": 124
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 126
+     "line": 127
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 137
+     "line": 138
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 140
+     "line": 141
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 152
+     "line": 153
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 401
+     "line": 398
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 636
+     "line": 633
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 46
+     "line": 47
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 59
+     "line": 60
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 66
+     "line": 67
     },
     {
      "file": "src/teams/nest/parts.ts",
@@ -1427,15 +1431,15 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 81
+     "line": 82
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 95
+     "line": 96
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 101
+     "line": 102
     }
    ],
    "pages": [
@@ -1491,43 +1495,43 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/map/main.ts:135",
-      "src/map/main.ts:142",
-      "src/map/main.ts:150",
-      "src/teams/caravan/main.ts:43",
-      "src/teams/caravan/main.ts:50",
-      "src/teams/caravan/main.ts:57",
-      "src/teams/caravan/main.ts:75",
-      "src/teams/caravan/main.ts:79",
+      "src/map/main.ts:136",
+      "src/map/main.ts:143",
+      "src/map/main.ts:151",
+      "src/teams/caravan/main.ts:44",
+      "src/teams/caravan/main.ts:51",
+      "src/teams/caravan/main.ts:58",
+      "src/teams/caravan/main.ts:76",
       "src/teams/caravan/main.ts:80",
-      "src/teams/caravan/main.ts:239",
-      "src/teams/divis/main.ts:176",
-      "src/teams/divis/main.ts:180",
-      "src/teams/divis/main.ts:184",
-      "src/teams/divis/main.ts:275",
-      "src/teams/divis/main.ts:432",
-      "src/teams/divis/main.ts:456",
-      "src/teams/divis/main.ts:517",
-      "src/teams/nest/main.ts:106",
-      "src/teams/nest/main.ts:110",
-      "src/teams/nest/main.ts:112",
-      "src/teams/nest/main.ts:154",
-      "src/teams/nest/main.ts:428",
-      "src/teams/parade/main.ts:130",
-      "src/teams/parade/main.ts:145",
-      "src/teams/parade/main.ts:149",
-      "src/worlds/beast/main.ts:94",
-      "src/worlds/beast/main.ts:102",
-      "src/worlds/beast/main.ts:110",
-      "src/worlds/beast/main.ts:121",
-      "src/worlds/beast/main.ts:129",
-      "src/worlds/beast/main.ts:135",
-      "src/worlds/beast/main.ts:139",
-      "src/worlds/mix/main.ts:75",
-      "src/worlds/mix/main.ts:83",
-      "src/worlds/mix/main.ts:93",
-      "src/worlds/mix/main.ts:97",
-      "src/worlds/mix/main.ts:196"
+      "src/teams/caravan/main.ts:81",
+      "src/teams/caravan/main.ts:236",
+      "src/teams/divis/main.ts:177",
+      "src/teams/divis/main.ts:181",
+      "src/teams/divis/main.ts:185",
+      "src/teams/divis/main.ts:272",
+      "src/teams/divis/main.ts:429",
+      "src/teams/divis/main.ts:453",
+      "src/teams/divis/main.ts:514",
+      "src/teams/nest/main.ts:107",
+      "src/teams/nest/main.ts:111",
+      "src/teams/nest/main.ts:113",
+      "src/teams/nest/main.ts:152",
+      "src/teams/nest/main.ts:425",
+      "src/teams/parade/main.ts:131",
+      "src/teams/parade/main.ts:146",
+      "src/teams/parade/main.ts:150",
+      "src/worlds/beast/main.ts:95",
+      "src/worlds/beast/main.ts:103",
+      "src/worlds/beast/main.ts:111",
+      "src/worlds/beast/main.ts:122",
+      "src/worlds/beast/main.ts:130",
+      "src/worlds/beast/main.ts:136",
+      "src/worlds/beast/main.ts:140",
+      "src/worlds/mix/main.ts:76",
+      "src/worlds/mix/main.ts:84",
+      "src/worlds/mix/main.ts:94",
+      "src/worlds/mix/main.ts:98",
+      "src/worlds/mix/main.ts:193"
      ]
     },
     {
@@ -1535,11 +1539,11 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:235",
-      "src/teams/divis/main.ts:455",
-      "src/teams/divis/main.ts:516",
-      "src/teams/nest/main.ts:166",
-      "src/worlds/mix/main.ts:195"
+      "src/teams/caravan/main.ts:232",
+      "src/teams/divis/main.ts:452",
+      "src/teams/divis/main.ts:513",
+      "src/teams/nest/main.ts:164",
+      "src/worlds/mix/main.ts:192"
      ]
     },
     {
@@ -1547,13 +1551,13 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:59",
-      "src/teams/caravan/main.ts:207",
-      "src/teams/divis/main.ts:433",
-      "src/worlds/beast/main.ts:111",
-      "src/worlds/beast/main.ts:138",
-      "src/worlds/mix/main.ts:84",
-      "src/worlds/mix/main.ts:175"
+      "src/teams/caravan/main.ts:60",
+      "src/teams/caravan/main.ts:204",
+      "src/teams/divis/main.ts:430",
+      "src/worlds/beast/main.ts:112",
+      "src/worlds/beast/main.ts:139",
+      "src/worlds/mix/main.ts:85",
+      "src/worlds/mix/main.ts:172"
      ]
     },
     {
@@ -1561,8 +1565,8 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/divis/main.ts:490",
-      "src/teams/parade/main.ts:288"
+      "src/teams/divis/main.ts:487",
+      "src/teams/parade/main.ts:285"
      ]
     },
     {
@@ -1570,10 +1574,10 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/divis/main.ts:492",
-      "src/teams/parade/main.ts:136",
-      "src/teams/parade/main.ts:234",
-      "src/worlds/beast/main.ts:123"
+      "src/teams/divis/main.ts:489",
+      "src/teams/parade/main.ts:137",
+      "src/teams/parade/main.ts:231",
+      "src/worlds/beast/main.ts:124"
      ]
     },
     {
@@ -1581,10 +1585,10 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/divis/main.ts:489",
-      "src/teams/parade/main.ts:287",
-      "src/teams/parade/main.ts:305",
-      "src/worlds/beast/main.ts:282"
+      "src/teams/divis/main.ts:486",
+      "src/teams/parade/main.ts:284",
+      "src/teams/parade/main.ts:302",
+      "src/worlds/beast/main.ts:279"
      ]
     },
     {
@@ -1592,10 +1596,10 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/divis/main.ts:491",
-      "src/teams/parade/main.ts:135",
-      "src/teams/parade/main.ts:233",
-      "src/worlds/beast/main.ts:122"
+      "src/teams/divis/main.ts:488",
+      "src/teams/parade/main.ts:136",
+      "src/teams/parade/main.ts:230",
+      "src/worlds/beast/main.ts:123"
      ]
     },
     {
@@ -1604,19 +1608,19 @@
      "used": true,
      "where": [
       "src/kit/motor.ts:129",
-      "src/teams/caravan/main.ts:251",
-      "src/teams/caravan/main.ts:339",
-      "src/teams/caravan/main.ts:346",
-      "src/teams/caravan/main.ts:356",
-      "src/teams/caravan/main.ts:362",
-      "src/teams/divis/main.ts:488",
-      "src/worlds/beast/main.ts:404",
-      "src/worlds/beast/main.ts:410",
-      "src/worlds/beast/main.ts:415",
-      "src/worlds/beast/main.ts:416",
-      "src/worlds/mix/main.ts:268",
-      "src/worlds/mix/main.ts:274",
-      "src/worlds/mix/main.ts:279"
+      "src/teams/caravan/main.ts:248",
+      "src/teams/caravan/main.ts:336",
+      "src/teams/caravan/main.ts:343",
+      "src/teams/caravan/main.ts:353",
+      "src/teams/caravan/main.ts:359",
+      "src/teams/divis/main.ts:485",
+      "src/worlds/beast/main.ts:401",
+      "src/worlds/beast/main.ts:407",
+      "src/worlds/beast/main.ts:412",
+      "src/worlds/beast/main.ts:413",
+      "src/worlds/mix/main.ts:265",
+      "src/worlds/mix/main.ts:271",
+      "src/worlds/mix/main.ts:276"
      ]
     },
     {
@@ -1625,10 +1629,10 @@
      "used": true,
      "where": [
       "src/kit/fx.ts:80",
-      "src/teams/caravan/main.ts:225",
-      "src/teams/caravan/main.ts:407",
-      "src/worlds/beast/main.ts:164",
-      "src/worlds/mix/main.ts:113"
+      "src/teams/caravan/main.ts:222",
+      "src/teams/caravan/main.ts:404",
+      "src/worlds/beast/main.ts:162",
+      "src/worlds/mix/main.ts:111"
      ]
     },
     {
@@ -1644,23 +1648,23 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:62",
-      "src/teams/caravan/main.ts:76",
-      "src/teams/caravan/main.ts:241",
-      "src/teams/divis/main.ts:181",
-      "src/teams/divis/main.ts:268",
-      "src/teams/divis/main.ts:518",
-      "src/teams/nest/main.ts:107",
-      "src/teams/parade/main.ts:138",
-      "src/teams/parade/main.ts:140",
-      "src/teams/parade/main.ts:146",
-      "src/worlds/beast/main.ts:114",
-      "src/worlds/beast/main.ts:124",
-      "src/worlds/beast/main.ts:130",
-      "src/worlds/beast/main.ts:136",
-      "src/worlds/mix/main.ts:87",
-      "src/worlds/mix/main.ts:94",
-      "src/worlds/mix/main.ts:198"
+      "src/teams/caravan/main.ts:63",
+      "src/teams/caravan/main.ts:77",
+      "src/teams/caravan/main.ts:238",
+      "src/teams/divis/main.ts:182",
+      "src/teams/divis/main.ts:265",
+      "src/teams/divis/main.ts:515",
+      "src/teams/nest/main.ts:108",
+      "src/teams/parade/main.ts:139",
+      "src/teams/parade/main.ts:141",
+      "src/teams/parade/main.ts:147",
+      "src/worlds/beast/main.ts:115",
+      "src/worlds/beast/main.ts:125",
+      "src/worlds/beast/main.ts:131",
+      "src/worlds/beast/main.ts:137",
+      "src/worlds/mix/main.ts:88",
+      "src/worlds/mix/main.ts:95",
+      "src/worlds/mix/main.ts:195"
      ]
     },
     {
@@ -1669,7 +1673,7 @@
      "used": true,
      "where": [
       "src/kit/fx.ts:72",
-      "src/worlds/mix/main.ts:157"
+      "src/worlds/mix/main.ts:154"
      ]
     },
     {
@@ -1678,7 +1682,7 @@
      "used": true,
      "where": [
       "src/kit/fx.ts:78",
-      "src/worlds/mix/main.ts:158"
+      "src/worlds/mix/main.ts:155"
      ]
     }
    ],
@@ -1716,44 +1720,44 @@
      "line": 16
     },
     {
-     "file": "src/map/main.ts",
-     "line": 135
+     "file": "src/kit/stage.ts",
+     "line": 13
     },
     {
      "file": "src/map/main.ts",
-     "line": 142
+     "line": 136
     },
     {
      "file": "src/map/main.ts",
-     "line": 150
+     "line": 143
     },
     {
      "file": "src/map/main.ts",
-     "line": 159
+     "line": 151
+    },
+    {
+     "file": "src/map/main.ts",
+     "line": 160
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 43
+     "line": 44
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 50
+     "line": 51
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 57
+     "line": 58
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 59
+     "line": 60
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 62
-    },
-    {
-     "file": "src/teams/caravan/main.ts",
-     "line": 75
+     "line": 63
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -1761,7 +1765,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 79
+     "line": 77
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -1769,51 +1773,55 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 86
+     "line": 81
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 207
+     "line": 87
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 225
+     "line": 204
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 235
+     "line": 222
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 239
+     "line": 232
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 241
+     "line": 236
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 251
+     "line": 238
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 339
+     "line": 248
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 346
+     "line": 336
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 356
+     "line": 343
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 362
+     "line": 353
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 407
+     "line": 359
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 404
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -1821,11 +1829,7 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 176
-    },
-    {
-     "file": "src/teams/divis/main.ts",
-     "line": 180
+     "line": 177
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -1833,35 +1837,51 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 184
+     "line": 182
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 193
+     "line": 185
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 268
+     "line": 194
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 275
+     "line": 265
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 432
+     "line": 272
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 433
+     "line": 429
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 455
+     "line": 430
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 456
+     "line": 452
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 453
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 485
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 486
+    },
+    {
+     "file": "src/teams/divis/main.ts",
+     "line": 487
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -1873,31 +1893,15 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 490
+     "line": 513
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 491
+     "line": 514
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 492
-    },
-    {
-     "file": "src/teams/divis/main.ts",
-     "line": 516
-    },
-    {
-     "file": "src/teams/divis/main.ts",
-     "line": 517
-    },
-    {
-     "file": "src/teams/divis/main.ts",
-     "line": 518
-    },
-    {
-     "file": "src/teams/nest/main.ts",
-     "line": 106
+     "line": 515
     },
     {
      "file": "src/teams/nest/main.ts",
@@ -1905,35 +1909,35 @@
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 110
+     "line": 108
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 112
+     "line": 111
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 129
+     "line": 113
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 154
-    },
-    {
-     "file": "src/teams/nest/main.ts",
-     "line": 166
-    },
-    {
-     "file": "src/teams/nest/main.ts",
-     "line": 428
-    },
-    {
-     "file": "src/teams/parade/main.ts",
      "line": 130
     },
     {
+     "file": "src/teams/nest/main.ts",
+     "line": 152
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 164
+    },
+    {
+     "file": "src/teams/nest/main.ts",
+     "line": 425
+    },
+    {
      "file": "src/teams/parade/main.ts",
-     "line": 135
+     "line": 131
     },
     {
      "file": "src/teams/parade/main.ts",
@@ -1941,15 +1945,15 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 138
+     "line": 137
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 140
+     "line": 139
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 145
+     "line": 141
     },
     {
      "file": "src/teams/parade/main.ts",
@@ -1957,27 +1961,31 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 149
+     "line": 147
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 233
+     "line": 150
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 234
+     "line": 230
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 287
+     "line": 231
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 288
+     "line": 284
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 305
+     "line": 285
+    },
+    {
+     "file": "src/teams/parade/main.ts",
+     "line": 302
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -1985,15 +1993,11 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 94
+     "line": 95
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 102
-    },
-    {
-     "file": "src/worlds/beast/main.ts",
-     "line": 110
+     "line": 103
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2001,11 +2005,11 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 114
+     "line": 112
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 121
+     "line": 115
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2021,7 +2025,7 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 129
+     "line": 125
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2029,7 +2033,7 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 135
+     "line": 131
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2037,7 +2041,7 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 138
+     "line": 137
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2045,39 +2049,39 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 147
+     "line": 140
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 164
+     "line": 148
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 282
+     "line": 162
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 404
+     "line": 279
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 410
+     "line": 401
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 415
+     "line": 407
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 416
+     "line": 412
+    },
+    {
+     "file": "src/worlds/beast/main.ts",
+     "line": 413
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 75
-    },
-    {
-     "file": "src/worlds/mix/main.ts",
-     "line": 83
+     "line": 76
     },
     {
      "file": "src/worlds/mix/main.ts",
@@ -2085,11 +2089,11 @@
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 87
+     "line": 85
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 93
+     "line": 88
     },
     {
      "file": "src/worlds/mix/main.ts",
@@ -2097,27 +2101,39 @@
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 97
+     "line": 95
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 103
+     "line": 98
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 113
+     "line": 104
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 157
+     "line": 111
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 158
+     "line": 154
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 175
+     "line": 155
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 172
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 192
+    },
+    {
+     "file": "src/worlds/mix/main.ts",
+     "line": 193
     },
     {
      "file": "src/worlds/mix/main.ts",
@@ -2125,23 +2141,15 @@
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 196
+     "line": 265
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 198
+     "line": 271
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 268
-    },
-    {
-     "file": "src/worlds/mix/main.ts",
-     "line": 274
-    },
-    {
-     "file": "src/worlds/mix/main.ts",
-     "line": 279
+     "line": 276
     }
    ],
    "pages": [
@@ -2207,23 +2215,23 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 214
+     "line": 212
     },
     {
      "file": "src/map/main.ts",
-     "line": 215
+     "line": 213
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 172
+     "line": 169
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 437
+     "line": 434
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 309
+     "line": 306
     }
    ],
    "pages": [
@@ -2248,7 +2256,19 @@
    "uses": [
     {
      "file": "src/kit/draw.ts",
-     "line": 46
+     "line": 15
+    },
+    {
+     "file": "src/kit/draw.ts",
+     "line": 17
+    },
+    {
+     "file": "src/kit/draw.ts",
+     "line": 22
+    },
+    {
+     "file": "src/kit/draw.ts",
+     "line": 47
     },
     {
      "file": "src/kit/neon.ts",
@@ -2272,19 +2292,31 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 81
+     "line": 82
     },
     {
      "file": "src/map/main.ts",
-     "line": 88
+     "line": 89
     },
     {
      "file": "src/map/main.ts",
-     "line": 123
+     "line": 124
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 102
+     "line": 80
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 81
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 85
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 89
     },
     {
      "file": "src/teams/caravan/parts.ts",
@@ -2292,15 +2324,23 @@
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 149
+     "line": 104
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 158
+     "line": 131
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 197
+     "line": 151
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 160
+    },
+    {
+     "file": "src/teams/caravan/parts.ts",
+     "line": 199
     },
     {
      "file": "src/teams/divis/glyphs.ts",
@@ -2324,35 +2364,35 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 116
+     "line": 117
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 125
+     "line": 126
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 127
+     "line": 128
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 133
+     "line": 134
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 138
+     "line": 139
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 153
+     "line": 154
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 60
+     "line": 61
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 67
+     "line": 68
     },
     {
      "file": "src/teams/nest/parts.ts",
@@ -2372,23 +2412,23 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 65
+     "line": 66
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 82
+     "line": 83
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 96
+     "line": 97
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 102
+     "line": 103
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 105
+     "line": 106
     },
     {
      "file": "src/teams/parade/parts.ts",
@@ -2456,31 +2496,31 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 29
+     "line": 30
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 165
+     "line": 166
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 381
+     "line": 378
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 86
+     "line": 87
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 116
+     "line": 117
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 75
+     "line": 76
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 54
+     "line": 55
     }
    ],
    "pages": [
@@ -2517,11 +2557,11 @@
    "uses": [
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 104
+     "line": 105
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 383
+     "line": 380
     }
    ],
    "pages": [
@@ -2551,19 +2591,19 @@
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 114
+     "line": 115
     },
     {
      "file": "src/teams/caravan/parts.ts",
-     "line": 194
+     "line": 196
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 241
+     "line": 239
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 105
+     "line": 106
     }
    ],
    "pages": [
@@ -2619,11 +2659,11 @@
    "uses": [
     {
      "file": "src/teams/parade/main.ts",
-     "line": 263
+     "line": 260
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 263
+     "line": 260
     }
    ],
    "pages": [
@@ -2669,15 +2709,13 @@
      "kind": "reason",
      "used": true,
      "where": [
-      "play:beast",
-      "play:divis"
+      "play:beast"
      ]
     }
    ],
    "uses": [],
    "pages": [
-    "beast",
-    "divis"
+    "beast"
    ],
    "status": "partly"
   },
@@ -2755,15 +2793,15 @@
     },
     {
      "file": "src/map/main.ts",
-     "line": 110
+     "line": 111
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 24
+     "line": 25
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 86
+     "line": 87
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -2771,19 +2809,19 @@
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 158
+     "line": 159
     },
     {
      "file": "src/teams/divis/main.ts",
-     "line": 193
+     "line": 194
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 81
+     "line": 82
     },
     {
      "file": "src/teams/nest/main.ts",
-     "line": 129
+     "line": 130
     },
     {
      "file": "src/teams/parade/main.ts",
@@ -2791,11 +2829,11 @@
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 110
+     "line": 111
     },
     {
      "file": "src/teams/parade/main.ts",
-     "line": 159
+     "line": 160
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -2803,19 +2841,19 @@
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 71
+     "line": 72
     },
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 146
+     "line": 147
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 50
+     "line": 51
     },
     {
      "file": "src/worlds/mix/main.ts",
-     "line": 103
+     "line": 104
     }
    ],
    "pages": [
@@ -2923,7 +2961,7 @@
    "uses": [
     {
      "file": "src/worlds/beast/main.ts",
-     "line": 318
+     "line": 315
     }
    ],
    "pages": [
@@ -2933,18 +2971,6 @@
   }
  ],
  "duplicates": [
-  {
-   "kind": "parallel",
-   "file": "src/kit/draw.ts",
-   "what": "hand-drawn Graphics shape",
-   "engine": "surface / paintSurface",
-   "count": 3,
-   "lines": [
-    15,
-    16,
-    21
-   ]
-  },
   {
    "kind": "parallel",
    "file": "src/kit/fx.ts",
@@ -2993,8 +3019,8 @@
    "engine": "surface / paintSurface",
    "count": 2,
    "lines": [
-    408,
-    427
+    405,
+    424
    ]
   },
   {
@@ -3004,22 +3030,8 @@
    "engine": "gestureMachine",
    "count": 2,
    "lines": [
-    186,
-    187
-   ]
-  },
-  {
-   "kind": "parallel",
-   "file": "src/teams/caravan/parts.ts",
-   "what": "hand-drawn Graphics shape",
-   "engine": "surface / paintSurface",
-   "count": 5,
-   "lines": [
-    80,
-    84,
-    88,
-    130,
-    131
+    183,
+    184
    ]
   },
   {
@@ -3029,7 +3041,7 @@
    "engine": "surface / paintSurface",
    "count": 1,
    "lines": [
-    342
+    339
    ]
   },
   {
@@ -3039,9 +3051,9 @@
    "engine": "gestureMachine",
    "count": 3,
    "lines": [
-    269,
-    283,
-    291
+    266,
+    280,
+    288
    ]
   },
   {
@@ -3051,12 +3063,12 @@
    "engine": "gestureMachine",
    "count": 6,
    "lines": [
-    283,
-    290,
-    325,
-    385,
-    386,
-    448
+    280,
+    287,
+    322,
+    382,
+    383,
+    445
    ]
   },
   {
@@ -3066,8 +3078,8 @@
    "engine": "surface / paintSurface",
    "count": 2,
    "lines": [
-    70,
-    71
+    71,
+    72
    ]
   },
   {
@@ -3077,11 +3089,11 @@
    "engine": "gestureMachine",
    "count": 5,
    "lines": [
-    222,
-    330,
-    348,
-    353,
-    355
+    219,
+    327,
+    345,
+    350,
+    352
    ]
   },
   {
@@ -3108,8 +3120,8 @@
    "engine": "gestureMachine",
    "count": 2,
    "lines": [
-    225,
-    370
+    222,
+    367
    ]
   },
   {
@@ -3119,8 +3131,8 @@
    "engine": "gestureMachine",
    "count": 2,
    "lines": [
-    210,
-    228
+    207,
+    225
    ]
   },
   {
@@ -3188,43 +3200,11 @@
    "lines": []
   },
   {
-   "kind": "same-name",
-   "file": "src/kit/camera.ts + src/teams/nest/main.ts",
-   "what": "inside() defined in 2 files",
-   "engine": "—",
-   "count": 2,
-   "lines": []
-  },
-  {
-   "kind": "same-name",
-   "file": "src/kit/page.ts + src/map/main.ts",
-   "what": "accent() defined in 2 files",
-   "engine": "—",
-   "count": 2,
-   "lines": []
-  },
-  {
-   "kind": "same-name",
-   "file": "src/map/main.ts + src/teams/caravan/parts.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts",
-   "what": "all() defined in 5 files",
-   "engine": "—",
-   "count": 5,
-   "lines": []
-  },
-  {
-   "kind": "same-name",
-   "file": "src/map/main.ts + src/teams/caravan/main.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts + src/worlds/beast/main.ts + src/worlds/mix/main.ts",
-   "what": "play() defined in 7 files",
-   "engine": "—",
-   "count": 7,
-   "lines": []
-  },
-  {
-   "kind": "same-name",
-   "file": "src/teams/caravan/parts.ts + src/teams/divis/main.ts + src/teams/nest/main.ts + src/teams/parade/main.ts",
-   "what": "backdrop() defined in 4 files",
-   "engine": "—",
-   "count": 4,
+   "kind": "wrapper",
+   "file": "src/kit/stage.ts",
+   "what": "wraps SpatialWorld",
+   "engine": "SpatialWorld",
+   "count": 1,
    "lines": []
   }
  ]

@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { pages } from "../src/site";
+import { conventions, pages } from "../src/site";
 
 const root = resolve(import.meta.dir, "..");
 const engineDir = join(root, "vendor/final-beast/src");
@@ -246,7 +246,7 @@ for (const f of files) {
     (decl.get(m[1]!) ?? decl.set(m[1]!, []).get(m[1]!)!).push(rel(f));
 }
 for (const [name, fs] of decl)
-  if (new Set(fs).size > 1)
+  if (new Set(fs).size > 1 && !(conventions as readonly string[]).includes(name))
     dups.push({ kind: "same-name", file: [...new Set(fs)].join(" + "), what: `${name}() defined in ${new Set(fs).size} files`, engine: "—", count: new Set(fs).size, lines: [] });
 
 // ---------- 6. write ----------

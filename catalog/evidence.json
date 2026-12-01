@@ -8,12 +8,12 @@
   "occupied"
  ],
  "divis": [
-  "TextureUnavailable",
-  "busy",
+  "TextureUnavailable"
+ ],
+ "mix": [
   "occupied"
  ],
  "nest": [
-  "apart",
   "count",
   "limit",
   "mounted",

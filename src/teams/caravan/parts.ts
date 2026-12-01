@@ -1,9 +1,9 @@
 import { Container, Graphics, GraphicsPath, Rectangle, type PointData, type Texture } from "pixi.js";
-import { coverageSurface, grid, image, pattern, rectangleCoverage, repeat, seamedSurface, sharedShadow, surface, type Anchor, type Cell, type Face } from "../../engine";
+import { coverageSurface, grid, image, pattern, rectangleCoverage, rectContour, repeat, seamedSurface, sharedShadow, surface, type Anchor, type Cell, type Face } from "../../engine";
 import type { Area } from "../../kit/camera";
 import { emoji, face, ink } from "../../kit/draw";
 import { value } from "../../kit/motor";
-import { areaFrame, floor, glow, svgUrl } from "../../kit/neon";
+import { areaFrame, chamfer, floor, glow, svgUrl } from "../../kit/neon";
 import { base, hex, neon } from "../../style/tokens";
 
 export const areas: Area[] = [
@@ -77,15 +77,16 @@ export function car(kind: "engine" | number) {
   const art = new Container({ eventMode: "none" });
   const wheels: Graphics[] = [];
   for (const x of [-42, 42]) {
-    const w = new Graphics().circle(0, 0, 20).fill(base.void).stroke({ color: ink, width: 3 }).rect(-2, -18, 4, 36).fill(ink);
+    const w = surface(new GraphicsPath().circle(0, 0, 20), { fill: { color: base.void }, outline: { color: ink, width: 3 } });
+    w.addChild(surface(rectContour({ x: -2, y: -18, width: 4, height: 36 }), { fill: { color: ink } }));
     w.position.set(x, 30);
     wheels.push(w);
   }
-  const cap = new Graphics().roundRect(-64, -62, 128, 22, 11).fill(0xe8e6ff).stroke({ color: 0x1ee8ff, width: 3 });
+  const cap = surface(chamfer({ x: -64, y: -62, w: 128, h: 22 }, 8), { fill: { color: 0xe8e6ff }, outline: { color: 0x1ee8ff, width: 3 } });
   cap.alpha = 0;
   let rider: Container;
   let f: ReturnType<typeof face> | undefined;
-  const light = new Graphics().poly([80, -10, 520, -170, 520, 150]).fill({ color: 0xffb020, alpha: 0.22 });
+  const light = surface(new GraphicsPath().poly([80, -10, 520, -170, 520, 150], true), { fill: { color: 0xffb020, alpha: 0.22 } });
   light.alpha = 0;
   if (kind === "engine") {
     art.addChild(light);
@@ -127,8 +128,9 @@ export function car(kind: "engine" | number) {
   }
   art.addChildAt(rider, kind === "engine" ? art.children.length : 0);
   art.addChild(...wheels, cap);
-  art.addChild(new Graphics().circle(-HOOK, 0, 8).fill(base.void).stroke({ color: neon.amber, width: 3 }));
-  if (kind !== "engine") art.addChild(new Graphics().circle(HOOK, 0, 8).fill(base.void).stroke({ color: neon.amber, width: 3 }));
+  const hook = (x: number) => surface(new GraphicsPath().circle(x, 0, 8), { fill: { color: base.void }, outline: { color: neon.amber, width: 3 } });
+  art.addChild(hook(-HOOK));
+  if (kind !== "engine") art.addChild(hook(HOOK));
   node.addChild(art);
   return { node, art, wheels, rider, cap, light, face: f, kind, hop: 0, snow: 0, cell: undefined as Cell | undefined };
 }

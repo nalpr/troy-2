@@ -19,6 +19,7 @@ import {
   type Face,
   type WorldActor,
 } from "../../engine";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { breathe, trail } from "../../kit/fx";
 import { areaFrame, floor, glow, loadSkin, svgUrl } from "../../kit/neon";
@@ -164,10 +165,7 @@ function play(
   slot: Graphics,
   decor: ReturnType<typeof backdrop>,
 ) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera } = shell(space, fx, areas, all, () => bandRect());
   breathe(band.map((m) => m.face.node));
   const move = motor(world);
   const bits: Bit[] = [];
@@ -194,7 +192,6 @@ function play(
     const b = Math.max(...v) + 220;
     return { x: a, y: band[0]!.node.y - 420, w: b - a, h: 560 };
   };
-  hud(camera, { focus: bandRect });
 
   const sing = (m: { node: Container; puppet: Container }, n: number, area: string, solo = false) => {
     const r = rules[area]!;

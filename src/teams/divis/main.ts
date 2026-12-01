@@ -21,6 +21,7 @@ import {
   type SpatialWorld,
   type WorldActor,
 } from "../../engine";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { areaFrame, chamfer, floor, glow } from "../../kit/neon";
 import { base, hex, neon } from "../../style/tokens";
@@ -191,16 +192,12 @@ const runDivis = (world: WorldActor) => {
 type Print = { node: Container; art: Container; kind: Kind; cell: Cell; target?: PointData; from: PointData };
 
 function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Container, fx: Container, decor: ReturnType<typeof backdrop>, textures: Texture[]) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera } = shell(space, fx, areas, all, () => ({ x: -560, y: -540, w: 1120, h: 1080 }));
   const move = motor(world);
   const bits: Bit[] = [];
   const prints: Print[] = [];
   const areaOf = (p: PointData) => camera.areaAt(p)?.id ?? "loop";
   const voice = (c: Card, k = 0) => tone(midi(c.c.note + k), { dur: 0.25, type: c.c.wave as Wave, gain: 0.25 });
-  hud(camera, { focus: () => ({ x: -560, y: -540, w: 1120, h: 1080 }) });
 
   // ---- seats: a final-beast gridOccupancy of one row, column = instinct ----
   const seated = () => cards.filter((c) => c.seat >= 0).map((c) => ({ owner: c.i, cells: [{ column: c.seat, row: 0 }] }));

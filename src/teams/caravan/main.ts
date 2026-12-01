@@ -4,6 +4,7 @@ import { all, areas, backdrop, badgeUrl, car, cellAt, cellCentre, front, gravelU
 import { feel, reasonOf } from "../../kit/feel";
 import { peek } from "../../kit/peek";
 import { gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectContour, type Anchor, type SpatialWorld, type WorldActor } from "../../engine";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { loadSkin } from "../../kit/neon";
 import { trail } from "../../kit/fx";
@@ -118,10 +119,7 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       }
     return undefined;
   };
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera } = shell(space, fx, areas, all, () => trainRect());
   const move = motor(world);
   const bits: Bit[] = [];
   const smoke: { g: Graphics; life: number; vx: number; vy: number }[] = [];
@@ -146,7 +144,6 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
     const y = Math.min(...ys) - 260;
     return { x, y, w: Math.max(...xs) + 260 - x, h: Math.max(...ys) + 260 - y };
   };
-  hud(camera, { focus: trainRect });
 
   // Hitch: the explicit act that couples. A knob glows where a loose wagon touches the tail.
   const hitch = new Graphics();

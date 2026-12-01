@@ -18,8 +18,8 @@ All three follow the same laws:
 - **Touching is not belonging.** Contact makes things blush and glow, but it never joins them.
 - **A tap never navigates.** A tap makes a thing play, hop, toot or sing.
 - **Zoom is navigation.** Zoom into an area (pinch or wheel) and the camera *Approaches* and lands in
-  it. Zoom out past the world and it *Fits* everything. ◎ *Focuses* the team, which is not the same
-  as selecting it. ↩ *Returns* to the exact view from before.
+  it. Zoom out past the world (or ⤢) and it *Fits* everything. *Focus* frames the team without
+  selecting it (a camera verb; its button went in round 4). ↩ *Returns* to the exact view from before.
 - **Each area owns its rules**, and every thing obeys the area it is standing in, so behaviour
   changes right at the seam.
 
@@ -118,10 +118,11 @@ Divis is Nima's collective of monsters: *"Divis is the collective; each individu
 (Drive: *DIVIS — Design & Engineering Studio*). Seven divs plus **DiViS** the maker, *"Different
 instincts. Same direction."* (Drive: *Seven Monsters: Design Language Sheet*). Their world is the
 workshop loop **LOOK → WANT → ORGANIZE → PREPARE → PRINT → FAIL → GIVE OUT → REPEAT** (Drive:
-*DIVIS — Mythology — Origins & Audio Fragments* and the board *DiViS: 3D Print My Way Up*). The
-character art on the cards is Nima's own (cropped from the design-language and workshop-crew boards,
-`src/divis/art/`). The card frames, soft palette and tarot-like layout take their mood from his
-Pinterest saves (character cards, cute creatures); they are inspiration, not characters.
+*DIVIS — Mythology — Origins & Audio Fragments* and the board *DiViS: 3D Print My Way Up*). Since
+round 4 each div is a neon glyph monster drawn from final-beast surfaces (`src/teams/divis/glyphs.ts`),
+following the design-language sheet: geometric, no hands or legs, one colour, its play feature
+animated. Nima's own art (cropped from the design-language and workshop-crew boards) stays in
+`src/teams/divis/art/` as the source.
 
 | Seat | Div | Instinct (source) | Play feature (source) |
 | --- | --- | --- | --- |
@@ -208,23 +209,13 @@ All the teams and four divs share **one** final-beast World, with every law on s
   ended World answers the next request with its own error, shown as 😴. **🌅** starts a fresh World in
   place: no navigation, and no intro the second time.
 
-## final-beast coverage (round 3)
+## final-beast coverage: generated, never hand-counted
 
-**Used: 44 of 44 public features** (the six `run*Proof` demo runners and the internal `worldMachine`
-aren't counted).
-- **Added in round 3:**
-  - `paintSurface` and `rectContour`
-  - `editWorld` and `stopWorld`
-  - `SpatialWorld.begin`, `hit` and `anchor` called directly
-  - `gestureMachine` (all taps and the Nest lasso)
-  - `translationEquations`
-  - `CoverageRejected "limit"`, `RepetitionRejected "count"` and `TextureUnavailable`, each shown as a
-    feeling
-  - `GestureRejected "pointer"/"target"`
-  - `WorldUnavailable "busy"`
-- **Reachable but not by play:** `CoverageRejected "face"`, `RepetitionRejected
-  "placement"/"instance"` and `WorldUnavailable "inactive"` (FRICTION 39, 42). They are mapped to
-  faces but no player action produces them.
+**[CATALOG.md](CATALOG.md)** and `catalog/catalog.json` are written by `bun run catalog`
+(`tools/catalog.ts`) from vendor/final-beast's real `export`s and a scan of `src/`; the live
+**[Map](https://nalpr.github.io/troy-2/map/)** draws the same JSON. `bun run verify` fails when they are stale.
+(Round 3's hand count, "44 of 44", counted values only and every reason as used; the generator counts
+types, methods, variants and only refusals that really happened in play, so it is stricter.)
 
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
@@ -239,6 +230,9 @@ aren't counted).
 - `motor.ts` also has `ask()` (awaited `editWorld`) and `stopFrames()` (a World that ends).
 - `tap.ts`, `hud.ts` (wordless icon buttons and intro), `ghost.ts` (ghost-hand hints),
   `sound.ts` (Web Audio), `draw.ts` (faces, particles).
+- Round 4: `stage.ts` (`shell()`: camera + pinch + trail + HUD, the boilerplate every page copied),
+  `page.ts` (this page's `site.ts` entry and its one accent), `neon.ts` (the look, all final-beast
+  surfaces/patterns), `fx.ts` (breathe, glitch, trail).
 
 The gaps are in [FRICTION.md](FRICTION.md).
 
@@ -246,9 +240,11 @@ The gaps are in [FRICTION.md](FRICTION.md).
 
 ```sh
 bun install
-bun run build            # → docs/ (hub + parade/ caravan/ nest/), relative paths, docs/.nojekyll
-bun run verify           # typecheck + build + final-beast's own verify on the vendored copy
-node shots.mjs all       # headless Chrome proofs + screenshots → /workspace/troy-2-shots
+bun run catalog          # → CATALOG.md + catalog/catalog.json (what final-beast offers, what we use)
+bun run build            # → docs/: every page in src/site.ts + the generated hub, relative paths
+bun run verify           # typecheck + catalog --check + build + final-beast's own verify (vendored copy)
+node tools/shots.mjs r4  # headless Chrome proofs + screenshots → /workspace/troy-2-shots
+                         # (every refusal seen in play is recorded in catalog/evidence.json)
 ```
 
 **GitHub Pages:** serve the **`docs/`** folder of the default branch (Settings → Pages → Deploy from a
@@ -257,10 +253,44 @@ branch → `main` / `/docs`). Everything uses relative paths, so it works under 
 ## Layout
 
 ```
-src/fb.ts            the one import door into vendor/final-beast
-src/kit/             shared glue (above)
-src/parade|caravan|nest/  index.html + main.ts per team
-src/hub/             Troy 2 hub page (static HTML/CSS)
+src/site.ts          the ONE declarative list of pages (id, dir, kind, law, accent, glyphs)
+src/engine.ts        the one import door into vendor/final-beast
+src/kit/             shared glue, all calling final-beast (stage, neon, fx, camera, motor, feel, …)
+src/style/           design tokens (tokens.ts) + troy.css (page chrome) + hub.css
+src/teams/           parade/ caravan/ nest/ divis/  — main.ts (+ parts.ts, divis glyphs.ts)
+src/worlds/          mix/ beast/  — the teams meeting in one World
+src/map/             the live catalog map (reads catalog/catalog.json)
+tools/               build.ts (generates page HTML + hub from site.ts), catalog.ts, shots*.mjs,
+                     verify-final-beast.ts
+catalog/             catalog.json (generated), evidence.json (refusals seen in play)
+CATALOG.md           generated
 vendor/final-beast/  unmodified engine snapshot (+ vendor/final-beast.sha256)
 docs/                built site for GitHub Pages
 ```
+
+## Round 4: structure from final-beast, and a cyber skin
+
+- **One definition, generated pages.** `src/site.ts` lists every page; `tools/build.ts` writes each
+  page's HTML (title, favicon, tokens, accent) and the hub from it. No per-page `index.html` exists.
+  `kit/stage.ts` replaces the shell every `play()` copied.
+- **The catalog** (above) lists every export, its members (methods, reasons, variants, keys), its uses
+  by file:line and page, what is unused or partly used, kit wrappers, hand-rolled parallels (raw
+  pointer handlers, hand-drawn `Graphics`) and same-name helpers.
+- **The Map** (`/map/`): one angular tile per export, grouped by module (laid out with `repeat(grid)`
+  and `linear`, column count chosen by the screen's shape), lit by status; member ticks lit when used;
+  pips in each page's accent. Tap a page hexagon: wires find every export it uses. Tap a tile: wires
+  find its pages. Taps never move the camera.
+- **Design system** (`src/style/tokens.ts`): void base, neon acid / magenta / devil red / cyan /
+  amber / violet, mono type, one accent per page (from `site.ts`). In the World every line is a
+  final-beast `surface` (halo + core), floors are `pattern` textures from `makeTextureAssets`
+  (grid with accent crosses, scanlines), frames are `rectContour`/chamfer contours, repaints use
+  `paintSurface`. CSS only styles the HTML chrome (angular buttons, boot-screen intro, hub).
+- **Active:** idle breath (faces, area frames), stepped RGB glitch on every refusal (the art, never
+  the solver's node), a neon comet on grab (`space.hit` → `space.anchor` → `space.point`,
+  repainted with `paintSurface`).
+- **Less clutter:** HUD down to home / ↩ / ⤢ / sound (+ the page's one action), fading after 3 s of
+  quiet; flowers, houses, clouds, cacti, palms and pines became sparse neon signs.
+- **Divis** are neon glyph monsters (`teams/divis/glyphs.ts`) after the Drive "Seven Monsters" sheet:
+  geometric, no hands or legs, one colour each (LODiVi red, TiDivi blue, DeDiVi purple, oDivi orange,
+  ODiVi green, cudivi teal, De beige, DiViS magenta), each with its play feature as the animated part.
+  Nima's art stays in `src/teams/divis/art/` as the source. Open source conflicts are unchanged.

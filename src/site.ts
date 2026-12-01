@@ -32,3 +32,6 @@ export const pages = [
 
 export type PageId = (typeof pages)[number]["id"];
 export const page = (id: PageId): PageDef => pages.find((p) => p.id === id)!;
+
+/** Names every page defines by convention (not duplicates): tools/catalog.ts lists them as the page contract. */
+export const conventions = ["play", "backdrop", "all", "areas"] as const;

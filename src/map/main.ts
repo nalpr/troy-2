@@ -2,6 +2,7 @@ import { Effect } from "effect";
 import { Container, Graphics, GraphicsPath, Rectangle, Text } from "pixi.js";
 import { grid, linear, mountPrepared, paintSurface, rectContour, repeat, surface, type SpatialWorld, type WorldActor } from "../engine";
 import catalog from "../../catalog/catalog.json";
+import { shell } from "../kit/stage";
 import { boot, expose, zoomRange } from "../kit/boot";
 import { makeCamera, pinch, type Area } from "../kit/camera";
 import { hud, intro } from "../kit/hud";
@@ -21,7 +22,7 @@ import { base, font, neon } from "../style/tokens";
  */
 type Exp = (typeof catalog.exports)[number];
 const pageDefs = catalog.pages;
-const accent = (k: string) => neon[k as keyof typeof neon];
+const accentOf = (k: string) => neon[k as keyof typeof neon];
 const TW = 300;
 const TH = 132;
 const GAP = 24;
@@ -85,14 +86,14 @@ function tile(e: Exp, x: number, y: number): Tile {
   const pips = value(repeat(value(linear({ x: -TW / 2 + 16, y: TH / 2 - 26 }, { x: 34, y: 0 }, pageDefs.length)), ({ index }) => {
     const p = pageDefs[index]!;
     const on = e.pages.includes(p.id);
-    return surface(new GraphicsPath().poly([0, 6, 6, 0, 26, 0, 26, 8, 20, 14, 0, 14], true), on ? { fill: { color: accent(p.accent) } } : { outline: { color: base.dim, width: 1.2 } });
+    return surface(new GraphicsPath().poly([0, 6, 6, 0, 26, 0, 26, 8, 20, 14, 0, 14], true), on ? { fill: { color: accentOf(p.accent) } } : { outline: { color: base.dim, width: 1.2 } });
   }));
   art.addChild(pips.root);
   return { e, node, frame, x, y };
 }
 
 function pageNode(p: (typeof pageDefs)[number], x: number, y: number): PageNode {
-  const color = accent(p.accent);
+  const color = accentOf(p.accent);
   const node = new Container({ position: { x, y } });
   node.hitArea = new Rectangle(-110, -90, 220, 180);
   const art = new Container({ eventMode: "none" });
@@ -115,7 +116,7 @@ const runMap = (world: WorldActor) => {
       skin = yield* loadSkin(neon.cyan);
       return () => {
         const root = floor(all, skin);
-        for (const a of areas) root.addChild(areaFrame(a.rect, accent(a.id === "pages" ? "cyan" : "acid")).node);
+        for (const a of areas) root.addChild(areaFrame(a.rect, accentOf(a.id === "pages" ? "cyan" : "acid")).node);
         for (const b of blocks) {
           const h = new Text({ text: `/${b.m}`, style: mono(22, neon.magenta, "700") });
           h.position.set(b.x + GAP, b.y + 14);
@@ -123,7 +124,7 @@ const runMap = (world: WorldActor) => {
           root.addChild(surface(rectContour({ x: b.x + GAP, y: b.y + 48, width: TW, height: 2 }), { fill: { color: neon.magenta, alpha: 0.5 } }));
         }
         const t = catalog.totals;
-        const head = new Text({ text: `● ${t.used}   ◐ ${t.partly}   ○ ${t.unused}   / ${t.exports}`, style: mono(34, base.bone, "700") });
+        const head = new Text({ text: `● ${t.used}   ◐ ${t.partly}   ○ ${t.unused}   / ${t.exports}     ⫘ ${t.parallels}`, style: mono(34, base.bone, "700") });
         head.position.set(0, top - 40);
         root.addChild(head);
         return root;
@@ -157,10 +158,7 @@ const runMap = (world: WorldActor) => {
 };
 
 function play(space: SpatialWorld, tiles: Tile[], nodes: PageNode[], wires: Container) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  hud(camera, { focus: () => field });
+  const { mount, camera } = shell(space, wires, areas, all, () => field);
   const lines = new Graphics({ eventMode: "none" });
   const halo = new Graphics({ eventMode: "none" });
   wires.addChild(halo, lines);

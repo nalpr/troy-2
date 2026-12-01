@@ -4,6 +4,7 @@ import type { Texture } from "pixi.js";
 import { coverageSurface, gridOccupancy, makeTextureAssets, mountPrepared, pattern, radial, rectangleCoverage, repeat, grid, sharedShadow, surface, type Cell, type Face, type SpatialWorld, type WorldActor } from "../../engine";
 import { feel } from "../../kit/feel";
 import { hats, puff, type Puff } from "./parts";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { areaFrame, floor, glow } from "../../kit/neon";
 import { base, hex, neon } from "../../style/tokens";
@@ -116,7 +117,7 @@ const runNest = (world: WorldActor) => {
   );
 };
 
-const inside = (poly: PointData[], p: PointData) => {
+const insidePoly = (poly: PointData[], p: PointData) => {
   let hit = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const a = poly[i]!;
@@ -127,10 +128,7 @@ const inside = (poly: PointData[], p: PointData) => {
 };
 
 function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Container, fx: Container, decor: ReturnType<typeof backdrop>) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  const pinching = pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera, pinching } = shell(space, fx, areas, all, () => flockRect());
   breathe(puffs.map((p) => p.face.node));
   const move = motor(world);
   const bits: Bit[] = [];
@@ -263,7 +261,6 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
     const y = Math.min(...ys) - 200;
     return { x, y, w: Math.max(...xs) + 200 - x, h: Math.max(...ys) + 200 - y };
   };
-  hud(camera, { focus: flockRect });
 
   const chord = (f: number) => {
     members(f).forEach((p, k) => {
@@ -369,7 +366,7 @@ function play(world: WorldActor, space: SpatialWorld, puffs: Puff[], strings: Co
           if (end.type === "CANCEL") return Effect.void;
           const pts = lastLoop;
           if (pts.length < 6) return new GestureRejected({ reason: "pointer" });
-          const caught = puffs.filter((p) => inside(pts, p.node.position));
+          const caught = puffs.filter((p) => insidePoly(pts, p.node.position));
           if (caught.length < 2) return new GestureRejected({ reason: "target" });
           return Effect.sync(() => gather(caught));
         },

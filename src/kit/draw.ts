@@ -12,13 +12,14 @@ export const cream = base.deep;
 export function face(r: number) {
   const node = new Container({ eventMode: "none" });
   const eyes = [-1, 1].map((side) => {
-    const white = new Graphics().ellipse(side * r * 0.36, -r * 0.1, r * 0.22, r * 0.26).fill(base.void).stroke({ color: ink, width: 2.5 });
-    const pupil = new Graphics().circle(0, 0, r * 0.11).fill(ink).circle(-r * 0.04, -r * 0.04, r * 0.035).fill(base.bone);
+    const white = surface(new GraphicsPath().ellipse(side * r * 0.36, -r * 0.1, r * 0.22, r * 0.26), { fill: { color: base.void }, outline: { color: ink, width: 2.5 } });
+    // a devil's slit pupil
+    const pupil = surface(new GraphicsPath().ellipse(0, 0, r * 0.06, r * 0.14), { fill: { color: ink } });
     pupil.position.set(side * r * 0.36, -r * 0.08);
     node.addChild(white, pupil);
     return { pupil, x: side * r * 0.36 };
   });
-  const cheeks = new Graphics().ellipse(-r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(ink).ellipse(r * 0.62, r * 0.22, r * 0.16, r * 0.09).fill(ink);
+  const cheeks = surface(new GraphicsPath().ellipse(-r * 0.62, r * 0.22, r * 0.16, r * 0.09).ellipse(r * 0.62, r * 0.22, r * 0.16, r * 0.09), { fill: { color: ink } });
   cheeks.alpha = 0;
   const mouth = new Graphics();
   node.addChild(cheeks, mouth);

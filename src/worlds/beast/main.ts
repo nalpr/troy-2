@@ -24,6 +24,7 @@ import {
 import { all, areas, backdrop, badgeUrl, car, front, HOOK, nearest, rear, skins, stripesUrl, track, turnBy, type Car } from "../../teams/caravan/parts";
 import { musician } from "../../teams/parade/parts";
 import { hats, puff } from "../../teams/nest/parts";
+import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { chamfer, glow } from "../../kit/neon";
 import { neon } from "../../style/tokens";
@@ -153,10 +154,7 @@ function play(
   fx: Container,
   s0: number,
 ) {
-  const mount = document.getElementById("world")!;
-  const camera = makeCamera(space, mount, areas, all, zoomRange);
-  pinch(space, () => mount.querySelector("canvas"), zoomRange);
-  trail(space, fx, ink);
+  const { mount, camera } = shell(space, fx, areas, all, () => inside);
   breathe([...band.map((m) => m.face.node), ...puffs.map((p) => p.face.node)]);
   const move = motor(world);
   const bits: Bit[] = [];
@@ -166,7 +164,6 @@ function play(
   let wasPressed = false;
   let boost = 0;
   const inside = { x: -600, y: -560, w: 1200, h: 1260 };
-  hud(camera, { focus: () => inside });
 
   // ---------- Family ----------
   const families = [[0, 1, 2], [3, 4]];
