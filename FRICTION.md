@@ -126,6 +126,25 @@ Each gap below gives what was missing, what the glue does, and where to find it.
 32. **"Already a family" piggybacks on `mounted`.** There is no membership rejection, so the Nest
     asks the World to mount the family's existing nest again and shows the `mounted` reason.
 
+## Divis (the Loop team)
+
+D1. **gridOccupancy has no admission rule.** It refuses `occupied` and `coordinate`, but cannot say
+    "only DeDiVi may sit in LOOK". The instinct check is team code and shows its own `role` face (🤨).
+D2. **No bounds on the map.** A shelf cell outside the 6×5 shelf is a perfectly valid integer cell to
+    `gridOccupancy`. Off-shelf drops are mapped to the `coordinate` feeling by the team.
+D3. **The map is rebuilt on every seat or shelf drop** (immutable, no claim/release), same as #24.
+D4. **Texture assets need a scope at prepare time.** `makeTextureAssets` lives in `mountPrepared`'s
+    prepare scope, so the art lives exactly as long as the composition (good), but nothing can load
+    a new picture later without a new composition.
+D5. **`seamedSurface` returns anonymous children.** To offset the picture plate inside a card, the team
+    reaches into `children[2]`/`[3]`; there is no per-piece transform in the piece spec.
+D6. **Pixi `GraphicsPath.star` draws nothing** inside `surface()` (it is a Graphics-only shortcut);
+    stars and gears are explicit polygons.
+D7. **Snapping is eased team transforms.** Seats and shelf cells are not constraints, so a seated card
+    is held by "no one moves it" rather than by a link; dragging it away simply leaves the seat.
+D8. **No timeline.** The loop (spark walks 8 seats, waits at an empty or wrong one, FAIL sends the work
+    back to PRINT once per new idea) is a frame-loop state machine in team code.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)

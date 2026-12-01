@@ -112,6 +112,48 @@ belonging**, or **Refusal has a reason**. Every refusal is a real tagged final-b
 | Two families can touch, but never share ground: an overlapping claim is refused 🙅 and the newer family's quilt stops at the border | `OccupancyRejected{reason:"occupied"}` | Touching isn't belonging |
 | Loop a family that already exists: its nest is already mounted, the World refuses, and they blush 😳 ("we already are one") | `CompositionRejected{reason:"mounted"}` | Refusal has a reason |
 
+## 🔁 Divis: the Loop team (Nima's Divis)
+
+Divis is Nima's collective of monsters: *"Divis is the collective; each individual is a div (دیو)"*
+(Drive: *DIVIS — Design & Engineering Studio*). Seven divs plus **DiViS** the maker, *"Different
+instincts. Same direction."* (Drive: *Seven Monsters: Design Language Sheet*). Their world is the
+workshop loop **LOOK → WANT → ORGANIZE → PREPARE → PRINT → FAIL → GIVE OUT → REPEAT** (Drive:
+*DIVIS — Mythology — Origins & Audio Fragments* and the board *DiViS: 3D Print My Way Up*). The
+character art on the cards is Nima's own (cropped from the design-language and workshop-crew boards,
+`src/divis/art/`). The card frames, soft palette and tarot-like layout take their mood from his
+Pinterest saves (character cards, cute creatures); they are inspiration, not characters.
+
+| Seat | Div | Instinct (source) | Play feature (source) |
+| --- | --- | --- | --- |
+| 👀 LOOK | DeDiVi | Evil Tutor, exposes opportunities | two-faced flip (dossier: rotating two-expression face) |
+| ❤️ WANT | LODiVi | desire, "I want more" | chomp; picks the next idea (dossier: hinged mouth) |
+| 🧺 ORGANIZE | ODiVi | gets what's needed | shell lifts (study: cargo hatch) |
+| ✂️ PREPARE | cudivi | prepares things to go out | chomp (dossier: cam-driven jaw) |
+| 🖨️ PRINT | DiViS | "3D print my way up" | the print grows |
+| 💥 FAIL | De | "I try. I fail. I learn." | self-righting wobble (dossier) |
+| 🎁 GIVE OUT | oDivi | makes it available | tray slides (study: sliding tray) |
+| 🔭 REPEAT | TiDivi | "Look outside. Something's happening." | indexed rotating head (dossier) |
+
+- **🌃 Street:** the divs wait as cards under the night city, sleepy and swaying.
+- **🔁 Loop:** eight seats on a `radial` repeat. Drag a div to a seat. Its own seat takes it, a
+  wrong seat refuses with a 🤨 and the card wobbles home, and a taken seat refuses with
+  `OccupancyRejected: occupied` 🙅. The spark walks the loop and **waits at an empty or wrong
+  seat**. LODiVi wants an idea, ODiVi organizes, cudivi prepares, DiViS prints, and the **first
+  print of a new idea fails** at De and goes back to PRINT. The second time De has learned, oDivi
+  gives it out and TiDivi starts the next lap.
+- **📦 Shelf:** oDivi's shelf is a `gridOccupancy` of 6×5 cells (drawn with `repeat` + `grid`).
+  Prints land in the next free cell. Drag them: a taken cell refuses (`occupied`), off the shelf
+  refuses (`coordinate`), and neighbouring prints become **one set**, one seamless glowing plate
+  (`gridOccupancy.components` → `rectangleCoverage` → `coverageSurface` + `sharedShadow`).
+- **Tap** any div and it does its feature and sings its own voice (Divis brief Q1.4: "each with its
+  own responsibility and sound"). A tap never navigates.
+- **final-beast used:** `makeTextureAssets` + `image` (Nima's art), `seamedSurface` with a sharp
+  shadow (cards), `gridOccupancy` (seats and shelf) with its rejection reasons, `rectangleCoverage`,
+  `coverageSurface`, `sharedShadow`, `repeat` with `linear`, `grid` and `radial`, `surface`,
+  `mount` and `bindGrab` with the World grab, `transform` EDITs, and the kit camera.
+- All sources are listed in `/workspace/divis-sources/drive/INDEX.md` on the box. Gaps are under
+  **Divis** in FRICTION.md.
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.

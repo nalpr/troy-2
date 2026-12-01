@@ -54,3 +54,12 @@ footer a { color: #ffe14d; }
 .divis .stage i:nth-child(5) { --k: 4; background: #9b5de5; } .divis .stage i:nth-child(6) { --k: 5; background: #d8c3a5; }
 .divis .stage i:nth-child(7) { --k: 6; background: #f08a24; } .divis .stage i:nth-child(8) { --k: 7; background: #4f86c6; }
 @keyframes divloop { from { transform: rotate(0deg) translateY(-55px) rotate(0deg); } to { transform: rotate(360deg) translateY(-55px) rotate(-360deg); } }
+/* Mix: the train carries the band and the puffs. */
+.mix { background: #ffd1e8; }
+.mix .stage { animation: sway 3s ease-in-out infinite; transform-origin: 85% 70%; }
+.mix .stage i { width: 62px; height: 40px; border-radius: 10px; bottom: 26px; }
+.mix .stage i:nth-child(1) { left: 66%; background: #e84a5f; width: 74px; height: 54px; }
+.mix .stage i:nth-child(2) { left: 42%; background: #ffc93c; } .mix .stage i:nth-child(3) { left: 18%; background: #2f9bff; }
+.mix .stage b { position: absolute; bottom: 62px; font-size: 30px; animation: bob 0.6s ease-in-out infinite alternate; }
+.mix .stage b:nth-of-type(1) { left: 46%; } .mix .stage b:nth-of-type(2) { left: 22%; animation-delay: -0.3s; }
+@keyframes bob { to { transform: translateY(-8px); } }
