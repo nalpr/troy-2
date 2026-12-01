@@ -2,7 +2,7 @@
  * The one door into the real final-beast engine (vendored, unmodified, from
  * nalpr/final-beast@72337d7 under ../vendor/final-beast). Every Troy 2 team runs on these.
  */
-export { startWorld, requestEdit, editWorld, type WorldActor } from "../vendor/final-beast/src/world";
+export { startWorld, requestEdit, editWorld, stopWorld, WorldUnavailable, type WorldActor } from "../vendor/final-beast/src/world";
 export { pixiHost } from "../vendor/final-beast/src/pixi-world";
 export { SpatialWorld } from "../vendor/final-beast/src/spatial-world";
 export { mountPrepared, constructionMachine } from "../vendor/final-beast/src/prepared-composition";
@@ -13,6 +13,11 @@ export { rectangleCoverage, type Face } from "../vendor/final-beast/src/rect-cov
 export { coverageSurface, sharedShadow, seamedSurface, rectContour } from "../vendor/final-beast/src/connected-surface";
 export { gridOccupancy, OccupancyRejected, type Cell } from "../vendor/final-beast/src/grid-occupancy";
 export { makeTextureAssets, image, pattern } from "../vendor/final-beast/src/texture-assets";
+export { gestureMachine, GestureRejected, type Ending, type Press } from "../vendor/final-beast/src/gesture";
+export { translationEquations } from "../vendor/final-beast/src/translation-equations";
+export { CoverageRejected } from "../vendor/final-beast/src/rect-coverage";
+export { RepetitionRejected } from "../vendor/final-beast/src/repetition";
+export { TextureUnavailable } from "../vendor/final-beast/src/texture-assets";
 export { grabFeedback } from "../vendor/final-beast/src/grab-feedback";
 export { AttachmentRejected } from "../vendor/final-beast/src/attachment";
 export { CompositionRejected } from "../vendor/final-beast/src/spatial-world";

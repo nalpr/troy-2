@@ -1,17 +1,35 @@
 import type { Container, FederatedPointerEvent, PointData } from "pixi.js";
+import { Effect } from "effect";
+import { GestureRejected, lifetime } from "./gesture";
 
-/** A tap is a short, still press. It makes the thing react; it never moves the camera. */
-export function onTap(node: Container, fn: (at: PointData) => void) {
+/**
+ * A tap is a short, still press. It makes the thing react; it never moves the camera.
+ * Its pointer lifetime is final-beast's gestureMachine; a long or moving press ends as
+ * GestureRejected "pointer" (not a tap), which is quietly ignored.
+ */
+export function onTap(node: Container, fn: (at: PointData) => void, twice?: (at: PointData) => void) {
   if (node.eventMode !== "static") node.eventMode = "static";
-  let down: { x: number; y: number; t: number } | undefined;
-  node.on("pointerdown", (e: FederatedPointerEvent) => {
-    down = { x: e.global.x, y: e.global.y, t: performance.now() };
+  let last = 0;
+  const life = lifetime((press) => {
+    const t = performance.now();
+    return Effect.succeed({
+      finish: (end) => {
+        if (end.type === "CANCEL") return Effect.void;
+        if (Math.hypot(end.at.x - press.at.x, end.at.y - press.at.y) >= 16 || performance.now() - t >= 450) return new GestureRejected({ reason: "pointer" });
+        return Effect.sync(() => {
+          const now = performance.now();
+          if (twice && now - last < 380) {
+            last = 0;
+            twice(end.at);
+          } else {
+            last = now;
+            fn(end.at);
+          }
+        });
+      },
+    });
   });
-  const up = (e: FederatedPointerEvent) => {
-    if (down && Math.hypot(e.global.x - down.x, e.global.y - down.y) < 16 && performance.now() - down.t < 450)
-      fn({ x: e.global.x, y: e.global.y });
-    down = undefined;
-  };
-  node.on("pointerup", up);
-  node.on("pointerupoutside", () => (down = undefined));
+  node.on("pointerdown", (e: FederatedPointerEvent) => life.begin(e.pointerId, e.global));
+  node.on("pointerup", (e: FederatedPointerEvent) => life.release(e.global));
+  node.on("pointerupoutside", () => life.cancel());
 }

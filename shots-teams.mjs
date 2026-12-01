@@ -227,4 +227,30 @@ teams.r2mix = async ({ page, T, w, log, shot }) => {
   log("tap rider → hop off", (await T(p, "state")).seats);
 };
 
+teams.r3caravan = async ({ page, T, w, log, shot }) => {
+  const p = await page({ viewport: { width: 1440, height: 900 } });
+  await p.goto(`${base}/caravan/?skip`); await w(3500);
+  await T(p, "approach", "snow"); await w(1500);
+  const a = await T(p, "screen", "l1");
+  await p.mouse.move(a.x, a.y); await p.mouse.down(); await w(100);
+  const c = await T(p, "cellScreen", -4, 0);
+  await p.mouse.move(c.x, c.y, { steps: 12 }); await w(300);
+  await shot(p, "r3-caravan-cell-taken");
+  const c2 = await T(p, "cellScreen", 2, -1);
+  await p.mouse.move(c2.x, c2.y, { steps: 8 }); await w(300);
+  await shot(p, "r3-caravan-cell-free");
+  await p.mouse.up(); await w(800);
+  log("yard", (await T(p, "state")).yard);
+  await T(p, "focus"); await w(1400);
+  await T(p, "peek", "t2"); await w(250);
+  await shot(p, "r3-caravan-who-comes");
+  log("peek train car → moved", await T(p, "lastPeek"), "of train", (await T(p, "state")).cars);
+  await T(p, "peek", "l0"); await w(300);
+  log("peek loose wagon → moved", await T(p, "lastPeek"));
+  // a real double tap on the engine
+  const e = await T(p, "screen", "t0");
+  await p.mouse.click(e.x, e.y); await w(120); await p.mouse.click(e.x, e.y); await w(400);
+  log("double-tap engine → moved", await T(p, "lastPeek"));
+};
+
 export default teams;

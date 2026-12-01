@@ -24,6 +24,16 @@ export const feelings: Record<string, { face: string; pitch: number; meaning: st
   count: { face: "🔢", pitch: 1, meaning: "I cannot make that many" },
   // gridOccupancy components > 1 (a family's ground split in two)
   apart: { face: "🥺", pitch: 0.85, meaning: "I miss you, come back" },
+  // CoverageRejected
+  face: { face: "🫥", pitch: 1.1, meaning: "that piece has no size" },
+  // RepetitionRejected
+  placement: { face: "🌀", pitch: 1.2, meaning: "I cannot stand there" },
+  instance: { face: "👯", pitch: 1.1, meaning: "that one is already used" },
+  // TextureUnavailable
+  TextureUnavailable: { face: "🖼️", pitch: 0.7, meaning: "the picture is not there yet" },
+  // GestureRejected
+  pointer: { face: "👆", pitch: 1.3, meaning: "that was not a tap" },
+  target: { face: "🤷", pitch: 1, meaning: "there is nobody there" },
   // WorldUnavailable
   busy: { face: "⏳", pitch: 1, meaning: "wait, I am busy" },
   inactive: { face: "😴", pitch: 0.6, meaning: "the world is asleep" },

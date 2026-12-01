@@ -1,6 +1,6 @@
 import { Effect, Result } from "effect";
 import type { Container } from "pixi.js";
-import { requestEdit, type DriverEdit, type WorldActor } from "../fb";
+import { editWorld, requestEdit, type DriverEdit, type WorldActor } from "../fb";
 import { reasonOf } from "./reason";
 
 export function value<A, E>(result: Result.Result<A, E>): A {
@@ -158,6 +158,16 @@ export function motor(world: WorldActor) {
      * Any other World edit (attach, link, remove, mount). Queued ahead of motion so a frame of
      * animation never starves a deliberate act.
      */
+    /**
+     * Ask the World and wait for the answer (final-beast's editWorld). Unlike `edit` it is not
+     * queued: if a hand is holding the World it is refused at once (WorldUnavailable "busy"), and
+     * a stopped World answers "inactive". The reason comes back so a character can show it.
+     */
+    ask<A, E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<A, E>): Promise<{ ok: true; value: A } | { ok: false; reason: string }> {
+      return Effect.runPromise(Effect.result(editWorld(world, run))).then((r) =>
+        Result.isSuccess(r) ? { ok: true as const, value: r.success } : { ok: false as const, reason: reasonOf(r.failure) },
+      );
+    },
     edit<E>(run: (space: import("../fb").SpatialWorld) => Effect.Effect<void, E>, onDone?: (ok: boolean, reason?: string) => void) {
       queue.push({ run, onDone } as Job);
       pump();

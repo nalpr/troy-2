@@ -1,6 +1,6 @@
 import { Effect, Result } from "effect";
-import { Container, Graphics, Rectangle, type PointData } from "pixi.js";
-import { gridOccupancy, makeTextureAssets, mountPrepared, type Anchor, type Cell, type SpatialWorld, type WorldActor } from "../fb";
+import { Container, EventBoundary, Graphics, Rectangle, type PointData } from "pixi.js";
+import { gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectContour, type Anchor, type Cell, type SpatialWorld, type WorldActor } from "../fb";
 import { all, areas, backdrop, badgeUrl, car, front, HOOK, nearest, rear, skins, stripesUrl, track, turnBy, type Car } from "../caravan/parts";
 import { musician } from "../parade/parts";
 import { puff } from "../nest/parts";
@@ -12,6 +12,7 @@ import { hud, intro } from "../kit/hud";
 import { frames, isPressed, motor } from "../kit/motor";
 import { boop, cheer, clunk, midi, pentatonic, tone } from "../kit/sound";
 import { onTap } from "../kit/tap";
+import { peek } from "../kit/peek";
 
 /**
  * MIX — the teams meet. The Caravan's train (a chain of attach() joints) comes round; Parade
@@ -106,8 +107,7 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
   let wasPressed = false;
   let beat = 0;
   let carrying: Rider | undefined;
-  const glow = new Graphics();
-  fx.addChild(glow);
+  const glows = wagons.map(() => fx.addChild(new Graphics({ eventMode: "none" })));
   const trainRect = () => {
     const xs = [...train, ...riders].map((c) => c.node.x);
     const ys = [...train, ...riders].map((c) => c.node.y);
@@ -132,8 +132,30 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
     });
     return best;
   };
+  /**
+   * Precise: which wagon is under the finger? Pixi hit-tests the stage, then the World answers with
+   * its own grab bindings (SpatialWorld.hit → anchor). Only a drop ON a wagon boards it.
+   */
+  const stage = () => {
+    let n: Container = space.root;
+    while (n.parent) n = n.parent;
+    return n;
+  };
+  const wagonUnder = (r: Rider, at: PointData) => {
+    const was = r.node.eventMode;
+    r.node.eventMode = "none";
+    const hitNode = new EventBoundary(stage()).hitTest(at.x, at.y);
+    r.node.eventMode = was;
+    const id = space.hit(hitNode);
+    const anchor = id === undefined ? undefined : space.anchor(id);
+    const k = wagons.findIndex((w) => w.node === anchor?.scope);
+    if (k >= 0) return k;
+    // Dropped on someone who is already riding: that is their seat.
+    return riders.find((o) => o.node === anchor?.scope && o.seat !== undefined)?.seat;
+  };
+  let dropAt: PointData | undefined;
   const board = (r: Rider) => {
-    const k = seatNear(r);
+    const k = dropAt ? wagonUnder(r, dropAt) : seatNear(r);
     if (k === undefined) return; // touching (or standing near) a wagon is not riding it
     const map = gridOccupancy([...seats(), { owner: r, cells: [{ column: k, row: 0 }] }]);
     if (Result.isFailure(map)) {
@@ -188,13 +210,23 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
     });
   };
   riders.forEach(wire);
-  window.addEventListener("pointerup", () => {
+  let lastPeek = 0;
+  const whoComes = (c: Car) =>
+    peek(move, c.node, [...train.map((o) => o.node), ...riders.map((r) => r.node)], fx, { translate: { x: 0, y: -160 } }, (moved, reason) => {
+      if (reason) feel(fx, { x: c.node.x, y: c.node.y - 130 }, reason, c.art);
+      lastPeek = moved.length;
+    });
+  for (const c of train) onTap(c.node, () => (c.hop = 0.001), () => whoComes(c));
+  window.addEventListener("pointerup", (e) => {
+    const box = mount.querySelector("canvas")!.getBoundingClientRect();
+    dropAt = { x: e.clientX - box.left, y: e.clientY - box.top };
     const r = carrying;
     carrying = undefined;
     if (r) setTimeout(() => board(r), 60);
   });
 
-  intro("🚂🥁🐣", "#ffb3d9", () => camera.arrive(trainRect()));
+  const platform = { x: -900, y: -760, w: 1800, h: 640 };
+  intro("🚂🥁🐣", "#ffb3d9", () => camera.arrive(platform));
 
   expose("__troy", {
     team: "mix",
@@ -207,6 +239,8 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
     state: () => ({ seats: riders.map((r) => r.seat ?? null), s: Math.round(s) }),
     feelings: () => ((window as unknown as { __feelings?: { reason: string }[] }).__feelings ?? []).map((f) => f.reason),
     board: (i: number) => board(riders[i]!),
+    peek: (k: number) => whoComes(train[k]!),
+    lastPeek: () => lastPeek,
     focus: () => camera.focus(trainRect()),
     ret: () => camera.ret(),
     approach: (id: string) => camera.approach(areas.find((a) => a.id === id)!),
@@ -254,15 +288,18 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], riders: Ride
       if (r.seat !== undefined && onBeat && r.kind === "puff" && Math.floor(beat) % 2 === 0) tone(midi(72 + pentatonic[r.i % 7]!), { dur: 0.3, type: "sine", gain: 0.08 });
     }
     // Free seats glow while you carry a rider.
-    glow.clear();
-    if (carrying) {
-      const taken = new Set(riders.map((r) => r.seat));
-      wagons.forEach((w, k) => {
-        const p = sp(seat(w));
-        const rr = 30 + Math.sin(t * 8) * 5;
-        glow.circle(p.x, p.y, rr).fill({ color: taken.has(k) ? 0xff5a5a : 0xffe14d, alpha: 0.6 }).stroke({ color: ink, width: 4 });
-      });
-    }
+    // Seats glow while you carry a rider: each glow is repainted in place (paintSurface) along the
+    // seat's contour (rectContour), following the wagon's pose.
+    const taken = new Set(riders.map((r) => r.seat));
+    wagons.forEach((w, k) => {
+      const g = glows[k]!;
+      if (!carrying) return void g.clear();
+      const p = sp(seat(w));
+      const h = 26 + Math.sin(t * 8) * 4;
+      g.position.copyFrom(p);
+      g.rotation = w.node.rotation;
+      paintSurface(g, rectContour({ x: -60, y: -h, width: 120, height: h * 2 }), { fill: { color: taken.has(k) ? 0xff5a5a : 0xffe14d, alpha: 0.55 }, outline: { color: ink, width: 4 } });
+    });
   });
 }
 

@@ -2,7 +2,8 @@ import { Effect, Result } from "effect";
 import { Container, Graphics, Rectangle } from "pixi.js";
 import { all, areas, backdrop, badgeUrl, car, cellAt, cellCentre, front, gravelUrl, HOOK, nearest, rear, skins, speeds, stripesUrl, track, turnBy, yard, yardPad, type Car } from "./parts";
 import { feel, reasonOf } from "../kit/feel";
-import { gridOccupancy, makeTextureAssets, mountPrepared, type Anchor, type SpatialWorld, type WorldActor } from "../fb";
+import { peek } from "../kit/peek";
+import { gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectContour, type Anchor, type SpatialWorld, type WorldActor } from "../fb";
 import { boot, expose, zoomRange } from "../kit/boot";
 import { makeCamera, pinch, type Area } from "../kit/camera";
 import { burst, emoji, face, ink, stepBits, type Bit } from "../kit/draw";
@@ -153,7 +154,32 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   unhitch.hitArea = new Rectangle(-40, -40, 80, 80);
   knobs.addChild(unhitch);
 
+  // The cell under a carried wagon lights up: one Graphics repainted in place (paintSurface) with
+  // the cell's own contour (rectContour): yellow when free, red when somebody already parks there.
+  const cellGlow = new Graphics({ eventMode: "none" });
+  knobs.addChildAt(cellGlow, 0);
+  let carried: Car | undefined;
+  const glowCell = (t: number) => {
+    const target = carried && loose.includes(carried) ? cellAt(carried.node.position) : undefined;
+    if (!target) return void cellGlow.clear();
+    const taken = Result.isFailure(gridOccupancy([...loose.filter((o) => o !== carried && o.cell).map((o) => ({ owner: o, cells: [o.cell!] })), { owner: carried, cells: [target] }]));
+    const c = cellCentre(target);
+    const pad = 14 - Math.sin(t * 8) * 4;
+    paintSurface(cellGlow, rectContour({ x: c.x - yard.w / 2 + pad, y: c.y - yard.h / 2 + pad, width: yard.w - pad * 2, height: yard.h - pad * 2 }), {
+      fill: { color: taken ? 0xff5a5a : 0xffe14d, alpha: 0.45 },
+      outline: { color: taken ? 0xb3261e : 0xffffff, width: 6 },
+    });
+  };
+  /** Double-tap a car: who comes with me? (SpatialWorld.begin → preview → restore.) */
+  const whoComes = (c: Car) =>
+    peek(move, c.node, [...train, ...loose].map((o) => o.node), fx, { translate: { x: 0, y: -150 } }, (moved, reason) => {
+      if (reason) feel(fx, { x: c.node.x, y: c.node.y - 130 }, reason, c.art);
+      else tone(midi(72 + Math.min(moved.length, 6) * 2), { dur: 0.2, type: "sine", gain: 0.2 });
+      lastPeek = moved.length;
+    });
+  let lastPeek = 0;
   const wire = (c: Car) => {
+    c.node.on("pointerdown", () => (carried = c));
     c.node.on("pointerup", () => loose.includes(c) && (dropped = c));
     c.node.on("pointerupoutside", () => loose.includes(c) && (dropped = c));
     onTap(c.node, () => {
@@ -165,7 +191,7 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
         boop(0.8 + (Number(c.kind) % 5) * 0.15);
         c.hop = 0.001;
       }
-    });
+    }, () => whoComes(c));
   };
   for (const c of [...train, ...loose]) wire(c);
 
@@ -234,6 +260,11 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
     },
     cellScreen: (c: number, r: number) => space.root.toGlobal(cellCentre({ column: c, row: r })),
     tailRear: () => space.root.toGlobal(sp(rear(train[train.length - 1]!))),
+    peek: (name: string) => {
+      const [kind, i] = [name[0], Number(name.slice(1))];
+      whoComes((kind === "t" ? train[i] : loose[i])!);
+    },
+    lastPeek: () => lastPeek,
     hitch: () => (hitch.visible ? space.root.toGlobal(hitch.position) : undefined),
     unhitch: () => space.root.toGlobal(unhitch.position),
     state: () => ({
@@ -328,6 +359,8 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
       }),
     );
 
+    if (!pressed) carried = undefined;
+    glowCell(t);
     if (dropped && !pressed && !move.busy) {
       park(dropped);
       dropped = undefined;

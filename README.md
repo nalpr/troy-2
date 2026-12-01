@@ -163,6 +163,17 @@ Pinterest saves (character cards, cute creatures); they are inspiration, not cha
 | Musicians aboard play on the beat and puffs sing. Grab a rider and the whole train comes along | the solver (the joint holds) | Joint |
 | Tap a rider to hop off: it is removed (its joint goes with it) and a fresh twin is mounted beside the wagon | `remove` + `mount` + `bindGrab` | (there is no detach, so this is the honest way) |
 
+## Round 3: unleash the beast
+
+| Where | Feature | final-beast API | Law |
+| --- | --- | --- | --- |
+| everywhere | Every tap runs on final-beast's own pointer lifetime. A long or moving press ends as `GestureRejected "pointer"` (not a tap) | `gestureMachine` (kit `gesture.ts`, `tap.ts`) | (feel) |
+| Caravan, Mix | Double-tap a car: white ghosts show exactly who would come along if you pulled it, and nothing really moves | `SpatialWorld.begin(scope)` → `preview` → `restore` | Joint (the coupled train ghosts; a loose wagon ghosts alone) · Touching isn't belonging |
+| Caravan | The cell under a carried wagon lights up: yellow when free, red when taken | `paintSurface` on one Graphics + `rectContour` + `gridOccupancy` | Touching isn't belonging |
+| Mix | A rider boards only the wagon it is dropped **on** (precise hit-test). Dropping on a seated rider means that seat (🙅 occupied) | Pixi hit-test → `SpatialWorld.hit` → `SpatialWorld.anchor` | Touching isn't belonging |
+| Mix | The seat glows follow each wagon's pose | `paintSurface` + `rectContour` | |
+| Mix | The camera opens on the platform, not the whole loop | kit camera | |
+
 ## Shared glue (`src/kit/`), all of it calling final-beast
 
 - `boot.ts`: `startWorld` + `pixiHost` + `constructionMachine`.
