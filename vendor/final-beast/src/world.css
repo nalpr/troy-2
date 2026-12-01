@@ -1,0 +1,14 @@
+html,
+body,
+#world {
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #121819;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
