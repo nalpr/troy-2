@@ -1,6 +1,7 @@
 import { createEffectActor, waitFor } from "@xstate/effect";
 import { Cause, Effect } from "effect";
 import { constructionMachine, pixiHost, startWorld, type WorldActor } from "../engine";
+import { adopt, drop } from "./live";
 
 export const zoomRange = { min: 0.08, max: 3 };
 
@@ -16,6 +17,9 @@ export function boot(team: (world: WorldActor) => Effect.Effect<unknown, unknown
         next: (s) => s.matches("failed") && console.error(s.context.failure),
         error: (e) => console.error(e),
       });
+      // The session is free: LiveWorld.camera, onFrame, onZoom, onTap and pointer leases are live.
+      yield* waitFor(world, (s) => s.matches({ session: { ready: "free" } }));
+      adopt(world.getSnapshot().context.live!);
       const construction = yield* createEffectActor(constructionMachine, {
         input: { prepare: team(world).pipe(Effect.asVoid) },
       });
@@ -25,6 +29,7 @@ export function boot(team: (world: WorldActor) => Effect.Effect<unknown, unknown
       });
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
+          drop();
           watch.unsubscribe();
           observe.unsubscribe();
         }),

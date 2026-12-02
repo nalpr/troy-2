@@ -65,3 +65,13 @@ body.calm .hud, body.calm .home { opacity: .18; }
 .night .wake { inline-size: 96px; block-size: 96px; font-size: 44px; --cut: 20px; }
 @keyframes zz { 50% { transform: translateY(-14px); opacity: .6; } }
 @media (max-width: 600px) { .btn { inline-size: 42px; block-size: 42px; } .chip { inline-size: 40px; block-size: 32px; font-size: 16px; } }
+
+/* Refusal advice: one short line, auto-hides. Does not navigate. */
+.advice { position: fixed; left: 50%; bottom: max(78px, calc(env(safe-area-inset-bottom) + 66px));
+  transform: translateX(-50%) translateY(8px); z-index: 8; pointer-events: none;
+  font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--bone); background: color-mix(in srgb, var(--void) 82%, var(--accent));
+  padding: 8px 14px; opacity: 0; transition: opacity .2s, transform .2s;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: inset 0 0 0 1.5px var(--accent); }
+.advice.on { opacity: 1; transform: translateX(-50%) translateY(0); }

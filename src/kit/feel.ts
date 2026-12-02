@@ -40,7 +40,50 @@ export const feelings: Record<string, { face: string; pitch: number; meaning: st
   inactive: { face: "😴", pitch: 0.6, meaning: "the world is asleep" },
   // An EDIT sent to a World that has ended (stopWorld) fails as XState's ActorStoppedError.
   ActorStoppedError: { face: "😴", pitch: 0.5, meaning: "this world has ended" },
+  // PathRejected
+  geometry: { face: "〰", pitch: 0.8, meaning: "that path cannot bend that way" },
+  range: { face: "📏", pitch: 1.1, meaning: "that is off the path" },
+  policy: { face: "🚧", pitch: 0.9, meaning: "the path will not wrap or clamp that" },
+  transform: { face: "📐", pitch: 1, meaning: "that frame cannot measure the path" },
+  // WorldRejected
+  stale: { face: "⌛", pitch: 0.7, meaning: "the world moved on, try again" },
+  proposal: { face: "∅", pitch: 0.8, meaning: "that change was not prepared" },
+  relationship: { face: "⛓", pitch: 0.8, meaning: "that would break a link" },
+  document: { face: "☠", pitch: 0.6, meaning: "that document cannot come back" },
 };
+
+/** Advice shown after a refusal: reason → what to try. Almost wordless, auto-hides. */
+export const adviceOf: Record<string, string> = {
+  conflict: "⛓  keep the line",
+  distribution: "⛓  need more friends",
+  number: "🔢  a kinder number",
+  scope: "🤔  not mine to move",
+  mounted: "😳  already somewhere",
+  parent: "🥺  home is gone",
+  occupied: "⊘  another seat",
+  coordinate: "🧭  not on the map",
+  limit: "🫠  fewer pieces",
+  count: "🔢  fewer, please",
+  apart: "🥺  come back together",
+  face: "🫥  give it size",
+  placement: "🌀  stand elsewhere",
+  instance: "👯  already used",
+  TextureUnavailable: "🖼  the picture later",
+  pointer: "👆  a still tap",
+  target: "🤷  nobody there",
+  busy: "⏳  wait a beat",
+  inactive: "😴  wake the world",
+  ActorStoppedError: "😴  wake the world",
+  geometry: "〰  a kinder bend",
+  range: "📏  stay on the path",
+  policy: "🚧  the path says no",
+  transform: "📐  straighten the frame",
+  stale: "⌛  try again",
+  proposal: "∅  start the drag again",
+  relationship: "⛓  keep the link",
+  document: "☠  that save is refused",
+};
+
 
 
 type Shake = { node: Container; t: number; base: number };
@@ -83,6 +126,7 @@ frames((_, dt) => {
 export const feelReset = () => {
   shakes.length = 0;
   for (const b of bubbles.splice(0)) if (!b.node.destroyed) b.node.destroy();
+  toast?.classList.remove("on");
 };
 
 /** Show a refusal: a face above the thing, a head-shake, and a little "nuh-uh". */
@@ -102,4 +146,31 @@ export function feel(layer: Container, at: PointData, reason: string, who?: Cont
   if (who) glitch(who.children.find((c) => c.eventMode === "none") as Container | undefined);
   tone(520 * f.pitch, { dur: 0.12, type: "triangle", gain: 0.25 });
   tone(390 * f.pitch, { dur: 0.18, type: "triangle", gain: 0.25, delay: 0.13 });
+  advise(reason);
+  for (const l of listeners) l(reason);
 }
+
+const listeners = new Set<(reason: string) => void>();
+/** The coach (or a test) hears every refusal reason. */
+export const listen = (l: (reason: string) => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+
+let toast: HTMLOutputElement | undefined;
+let hide = 0;
+function advise(reason: string) {
+  const text = adviceOf[reason];
+  if (!text) return;
+  if (!toast) {
+    toast = document.createElement("output");
+    toast.className = "advice";
+    toast.setAttribute("aria-live", "polite");
+    document.body.append(toast);
+  }
+  toast.textContent = text;
+  toast.classList.add("on");
+  clearTimeout(hide);
+  hide = window.setTimeout(() => toast?.classList.remove("on"), 1600);
+}
+

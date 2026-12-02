@@ -52,11 +52,11 @@
   }
  ],
  "totals": {
-  "exports": 365,
-  "used": 31,
+  "exports": 284,
+  "used": 35,
   "partly": 10,
-  "unused": 324,
-  "members": 282,
+  "unused": 239,
+  "members": 232,
   "membersUsed": 24,
   "parallels": 38
  },
@@ -169,7 +169,7 @@
    "uses": [
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 222
+     "line": 240
     },
     {
      "file": "src/teams/caravan/parts.ts",
@@ -246,7 +246,7 @@
    "line": 15,
    "kind": "type",
    "doc": "",
-   "exposed": true,
+   "exposed": false,
    "members": [],
    "uses": [],
    "pages": [],
@@ -409,162 +409,6 @@
    "module": "behavior",
    "line": 300,
    "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "BRIDGE_ID",
-   "module": "bridge-span",
-   "line": 9,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bankSockets",
-   "module": "bridge-span",
-   "line": 10,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bridgeSpan",
-   "module": "bridge-span",
-   "line": 19,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "setBridgeEnd",
-   "module": "bridge-span",
-   "line": 44,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "extendBridge",
-   "module": "bridge-span",
-   "line": 49,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bridgeGrant",
-   "module": "bridge-span",
-   "line": 58,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bridgeCommand",
-   "module": "bridge-span",
-   "line": 62,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "BRIDGE_REFERENCE",
-   "module": "bridge-span",
-   "line": 68,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "BRIDGE_CLAMP",
-   "module": "bridge-span",
-   "line": 69,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bridgeLive",
-   "module": "bridge-span",
-   "line": 70,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "linkBridge",
-   "module": "bridge-span",
-   "line": 75,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "adjustBridgeRun",
-   "module": "bridge-span",
-   "line": 128,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "clampBridge",
-   "module": "bridge-span",
-   "line": 155,
-   "kind": "function",
    "doc": "",
    "exposed": false,
    "members": [],
@@ -926,7 +770,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 169
+     "line": 187
     },
     {
      "file": "src/teams/caravan/parts.ts",
@@ -1668,873 +1512,6 @@
    "status": "unused"
   },
   {
-   "name": "makeFocusControl",
-   "module": "focus-control",
-   "line": 4,
-   "kind": "function",
-   "doc": "A foreground command, deliberately separate from the overview's local controls.",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenDocument",
-   "module": "garden-build",
-   "line": 47,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenDocumentRejected",
-   "module": "garden-build",
-   "line": 57,
-   "kind": "error",
-   "doc": "",
-   "exposed": false,
-   "members": [
-    {
-     "name": "json",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "version",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "world",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "identity",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "duplicate",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "parent",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "kind",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "transform",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "edge",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "path",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "area",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "policy",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "decodeGardenDocument",
-   "module": "garden-build",
-   "line": 188,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenRejection",
-   "module": "garden-build",
-   "line": 196,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenRejected",
-   "module": "garden-build",
-   "line": 198,
-   "kind": "error",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenPotId",
-   "module": "garden-build",
-   "line": 204,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "Pot",
-   "module": "garden-build",
-   "line": 205,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "createPotVisual",
-   "module": "garden-build",
-   "line": 236,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "createBadgeVisual",
-   "module": "garden-build",
-   "line": 279,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "createLanternVisual",
-   "module": "garden-build",
-   "line": 286,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "makeOuterHandle",
-   "module": "garden-build",
-   "line": 302,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "makeControlHandle",
-   "module": "garden-build",
-   "line": 316,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "areaOverlay",
-   "module": "garden-build",
-   "line": 322,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "makeChannel",
-   "module": "garden-build",
-   "line": 355,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "paintWalkStroke",
-   "module": "garden-build",
-   "line": 371,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenBuild",
-   "module": "garden-build",
-   "line": 380,
-   "kind": "class",
-   "doc": "",
-   "exposed": false,
-   "members": [
-    {
-     "name": "tap",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "select",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "setPolicy",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "lanternAnchor",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "walkControl",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "document",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "exportGarden",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "alignRow",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "groupOuter",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "extractSelected",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "separateOuter",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "nudge",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "layWalk",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "slideLantern",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "reshapeWalk",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "rejectLanternRange",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "authoredState",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "snapshot",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "controlState",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "sync",
-     "kind": "method",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "mountGardenBuild",
-   "module": "garden-build",
-   "line": 1277,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GARDEN_ID",
-   "module": "garden-construction",
-   "line": 9,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "QUIET_SIGN_ID",
-   "module": "garden-construction",
-   "line": 10,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "PLANTER_IDS",
-   "module": "garden-construction",
-   "line": 11,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "POT_IDS",
-   "module": "garden-construction",
-   "line": 12,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "LANTERN_IDS",
-   "module": "garden-construction",
-   "line": 13,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "ROW",
-   "module": "garden-construction",
-   "line": 14,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "OUTER",
-   "module": "garden-construction",
-   "line": 15,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "WALK",
-   "module": "garden-construction",
-   "line": 16,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GARDEN_AREA_CAP",
-   "module": "garden-construction",
-   "line": 17,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "START",
-   "module": "garden-construction",
-   "line": 18,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "POND_WALK",
-   "module": "garden-construction",
-   "line": 24,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GARDEN_AREAS",
-   "module": "garden-construction",
-   "line": 31,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenDocument",
-   "module": "garden-construction",
-   "line": 48,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenRow",
-   "module": "garden-construction",
-   "line": 65,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenRowGrant",
-   "module": "garden-construction",
-   "line": 76,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenRowCommand",
-   "module": "garden-construction",
-   "line": 77,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "rowGrip",
-   "module": "garden-construction",
-   "line": 89,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "plantingGuides",
-   "module": "garden-construction",
-   "line": 90,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "positionRow",
-   "module": "garden-construction",
-   "line": 95,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "layGardenWalk",
-   "module": "garden-construction",
-   "line": 101,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenWalkMetric",
-   "module": "garden-construction",
-   "line": 125,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenWalkRun",
-   "module": "garden-construction",
-   "line": 132,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "adjustGardenRun",
-   "module": "garden-construction",
-   "line": 135,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenBed",
-   "module": "garden-instrument",
-   "line": 23,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "startGardenInstrument",
-   "module": "garden-instrument",
-   "line": 52,
-   "kind": "const",
-   "doc": "Attach one scoped instrument to the existing World, not to its views.",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenInstrument",
-   "module": "garden-instrument",
-   "line": 158,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "startGardenPond",
-   "module": "garden-pond",
-   "line": 26,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "applyLocal",
-   "module": "garden-projection",
-   "line": 60,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GardenProjection",
-   "module": "garden-projection",
-   "line": 88,
-   "kind": "class",
-   "doc": "Commands and the foreground adapter for the same renderer-free Garden.",
-   "exposed": false,
-   "members": [
-    {
-     "name": "resources",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "dispose",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "apply",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "alignRow",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "groupOuter",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "extractSelected",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "separateOuter",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "layWalk",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "adjustWalk",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "setPolicy",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "rejectLanternRange",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "clearSelection",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "setSelection",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "tap",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "controlState",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "rowPositionFeedback",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "snapshot",
-     "kind": "method",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "sync",
-     "kind": "method",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
    "name": "Mode",
    "module": "gesture",
    "line": 6,
@@ -2708,7 +1685,7 @@
    "line": 7,
    "kind": "function",
    "doc": "This visual can be replaced without restarting the behaviour it observes.",
-   "exposed": true,
+   "exposed": false,
    "members": [],
    "uses": [],
    "pages": [],
@@ -2837,11 +1814,7 @@
    "uses": [
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 71
-    },
-    {
-     "file": "src/teams/caravan/main.ts",
-     "line": 99
+     "line": 72
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -2849,7 +1822,11 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 166
+     "line": 135
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 184
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -2898,76 +1875,37 @@
    "status": "used"
   },
   {
-   "name": "LANGUAGE_ROOM",
-   "module": "language-room",
-   "line": 18,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "chimes",
-   "module": "language-room",
-   "line": 19,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "openLanguageRoom",
-   "module": "language-room",
-   "line": 46,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "LanguageRoom",
-   "module": "language-room",
-   "line": 120,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "bindLanguageObservation",
-   "module": "language-room",
-   "line": 123,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
    "name": "Lens",
    "module": "lens",
    "line": 4,
    "kind": "type",
    "doc": "A camera view over one World: the World point at screen centre, plus scale.",
-   "exposed": false,
+   "exposed": true,
    "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
+   "uses": [
+    {
+     "file": "src/kit/camera.ts",
+     "line": 13
+    },
+    {
+     "file": "src/kit/camera.ts",
+     "line": 14
+    },
+    {
+     "file": "src/kit/camera.ts",
+     "line": 172
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
   },
   {
    "name": "Viewport",
@@ -3419,18 +2357,6 @@
    "line": 187,
    "kind": "type",
    "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "mountObservationPanel",
-   "module": "observation-panel",
-   "line": 10,
-   "kind": "function",
-   "doc": "Draws an independent projection in the same Pixi stage, behind a DOM input surface.",
    "exposed": false,
    "members": [],
    "uses": [],
@@ -4228,7 +3154,7 @@
    "uses": [
     {
      "file": "src/kit/boot.ts",
-     "line": 34
+     "line": 39
     }
    ],
    "pages": [
@@ -4257,7 +3183,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 26
+     "line": 27
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -4302,7 +3228,7 @@
    "uses": [
     {
      "file": "src/kit/boot.ts",
-     "line": 19
+     "line": 23
     }
    ],
    "pages": [
@@ -5234,11 +4160,18 @@
    "line": 30,
    "kind": "function",
    "doc": "",
-   "exposed": false,
+   "exposed": true,
    "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
+   "uses": [
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 98
+    }
+   ],
+   "pages": [
+    "caravan"
+   ],
+   "status": "used"
   },
   {
    "name": "chooseSnap",
@@ -5246,11 +4179,18 @@
    "line": 46,
    "kind": "function",
    "doc": "Identity breaks exact ties; a latched guide wins until its separate leave threshold.",
-   "exposed": false,
+   "exposed": true,
    "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
+   "uses": [
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 102
+    }
+   ],
+   "pages": [
+    "caravan"
+   ],
+   "status": "used"
   },
   {
    "name": "openSpatialTool",
@@ -5530,13 +4470,13 @@
       "src/map/main.ts:136",
       "src/map/main.ts:143",
       "src/map/main.ts:151",
-      "src/teams/caravan/main.ts:44",
-      "src/teams/caravan/main.ts:51",
-      "src/teams/caravan/main.ts:58",
-      "src/teams/caravan/main.ts:76",
-      "src/teams/caravan/main.ts:80",
+      "src/teams/caravan/main.ts:45",
+      "src/teams/caravan/main.ts:52",
+      "src/teams/caravan/main.ts:59",
+      "src/teams/caravan/main.ts:77",
       "src/teams/caravan/main.ts:81",
-      "src/teams/caravan/main.ts:236",
+      "src/teams/caravan/main.ts:82",
+      "src/teams/caravan/main.ts:254",
       "src/teams/divis/main.ts:177",
       "src/teams/divis/main.ts:181",
       "src/teams/divis/main.ts:185",
@@ -5571,7 +4511,7 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:232",
+      "src/teams/caravan/main.ts:250",
       "src/teams/divis/main.ts:452",
       "src/teams/divis/main.ts:513",
       "src/teams/nest/main.ts:164",
@@ -5613,8 +4553,8 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:60",
-      "src/teams/caravan/main.ts:204",
+      "src/teams/caravan/main.ts:61",
+      "src/teams/caravan/main.ts:222",
       "src/teams/divis/main.ts:430",
       "src/worlds/beast/main.ts:112",
       "src/worlds/beast/main.ts:139",
@@ -5694,11 +4634,11 @@
      "used": true,
      "where": [
       "src/kit/motor.ts:129",
-      "src/teams/caravan/main.ts:248",
-      "src/teams/caravan/main.ts:336",
-      "src/teams/caravan/main.ts:343",
-      "src/teams/caravan/main.ts:353",
-      "src/teams/caravan/main.ts:359",
+      "src/teams/caravan/main.ts:266",
+      "src/teams/caravan/main.ts:354",
+      "src/teams/caravan/main.ts:361",
+      "src/teams/caravan/main.ts:371",
+      "src/teams/caravan/main.ts:377",
       "src/teams/divis/main.ts:485",
       "src/worlds/beast/main.ts:401",
       "src/worlds/beast/main.ts:407",
@@ -5715,8 +4655,8 @@
      "used": true,
      "where": [
       "src/kit/fx.ts:80",
-      "src/teams/caravan/main.ts:222",
-      "src/teams/caravan/main.ts:404",
+      "src/teams/caravan/main.ts:240",
+      "src/teams/caravan/main.ts:422",
       "src/worlds/beast/main.ts:162",
       "src/worlds/mix/main.ts:111"
      ]
@@ -5782,9 +4722,9 @@
      "kind": "method",
      "used": true,
      "where": [
-      "src/teams/caravan/main.ts:63",
-      "src/teams/caravan/main.ts:77",
-      "src/teams/caravan/main.ts:238",
+      "src/teams/caravan/main.ts:64",
+      "src/teams/caravan/main.ts:78",
+      "src/teams/caravan/main.ts:256",
       "src/teams/divis/main.ts:182",
       "src/teams/divis/main.ts:265",
       "src/teams/divis/main.ts:515",
@@ -5893,27 +4833,23 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 44
+     "line": 45
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 51
+     "line": 52
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 58
+     "line": 59
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 60
+     "line": 61
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 63
-    },
-    {
-     "file": "src/teams/caravan/main.ts",
-     "line": 76
+     "line": 64
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -5921,7 +4857,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 80
+     "line": 78
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -5929,11 +4865,11 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 87
+     "line": 82
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 204
+     "line": 88
     },
     {
      "file": "src/teams/caravan/main.ts",
@@ -5941,39 +4877,43 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 232
+     "line": 240
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 236
+     "line": 250
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 238
+     "line": 254
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 248
+     "line": 256
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 336
+     "line": 266
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 343
+     "line": 354
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 353
+     "line": 361
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 359
+     "line": 371
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 404
+     "line": 377
+    },
+    {
+     "file": "src/teams/caravan/main.ts",
+     "line": 422
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -6459,7 +5399,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 169
+     "line": 187
     },
     {
      "file": "src/worlds/beast/main.ts",
@@ -6732,7 +5672,7 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 30
+     "line": 31
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -7017,18 +5957,6 @@
    "line": 582,
    "kind": "function",
    "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "worldDocumentControls",
-   "module": "world-document-controls",
-   "line": 8,
-   "kind": "function",
-   "doc": "Browser storage is an adapter, never a second state owner.",
    "exposed": false,
    "members": [],
    "uses": [],
@@ -7621,11 +6549,36 @@
    "line": 43,
    "kind": "interface",
    "doc": "",
-   "exposed": false,
+   "exposed": true,
    "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
+   "uses": [
+    {
+     "file": "src/kit/live.ts",
+     "line": 5
+    },
+    {
+     "file": "src/kit/live.ts",
+     "line": 6
+    },
+    {
+     "file": "src/kit/live.ts",
+     "line": 12
+    },
+    {
+     "file": "src/kit/live.ts",
+     "line": 13
+    }
+   ],
+   "pages": [
+    "beast",
+    "parade",
+    "caravan",
+    "nest",
+    "divis",
+    "mix",
+    "map"
+   ],
+   "status": "used"
   },
   {
    "name": "WorldPort",
@@ -7681,7 +6634,7 @@
    "uses": [
     {
      "file": "src/kit/boot.ts",
-     "line": 8
+     "line": 9
     },
     {
      "file": "src/kit/motor.ts",
@@ -7693,11 +6646,11 @@
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 25
+     "line": 26
     },
     {
      "file": "src/teams/caravan/main.ts",
-     "line": 87
+     "line": 88
     },
     {
      "file": "src/teams/divis/main.ts",
@@ -7774,7 +6727,7 @@
    "uses": [
     {
      "file": "src/kit/boot.ts",
-     "line": 14
+     "line": 15
     }
    ],
    "pages": [
@@ -7864,174 +6817,6 @@
     "beast"
    ],
    "status": "used"
-  },
-  {
-   "name": "SEED_START_LENS",
-   "module": "worlds",
-   "line": 50,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "seedStartLens",
-   "module": "worlds",
-   "line": 52,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "GARDEN_PLOT",
-   "module": "worlds",
-   "line": 56,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "ENTRANCES",
-   "module": "worlds",
-   "line": 70,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "SEED_STONE",
-   "module": "worlds",
-   "line": 89,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "QUIET_SIGN",
-   "module": "worlds",
-   "line": 99,
-   "kind": "const",
-   "doc": "The ordinary Garden sign gains an entrance only through admitted authoring.",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "QUIET_GATE",
-   "module": "worlds",
-   "line": 110,
-   "kind": "const",
-   "doc": "The Quiet Alcove view's own native object points back into the Garden.",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "QUIET_LANDING",
-   "module": "worlds",
-   "line": 120,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "QUIET_PENDULUM_PERIOD",
-   "module": "worlds",
-   "line": 121,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "quietPendulumAngle",
-   "module": "worlds",
-   "line": 128,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "gardenCellCenter",
-   "module": "worlds",
-   "line": 199,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "createWorlds",
-   "module": "worlds",
-   "line": 687,
-   "kind": "function",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "WorldsSnapshot",
-   "module": "worlds",
-   "line": 998,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "mountWorlds",
-   "module": "worlds",
-   "line": 1431,
-   "kind": "const",
-   "doc": "",
-   "exposed": false,
-   "members": [],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
   }
  ],
  "duplicates": [
@@ -8083,8 +6868,8 @@
    "engine": "surface / paintSurface",
    "count": 2,
    "lines": [
-    405,
-    424
+    423,
+    442
    ]
   },
   {
@@ -8094,8 +6879,8 @@
    "engine": "gestureMachine",
    "count": 2,
    "lines": [
-    183,
-    184
+    201,
+    202
    ]
   },
   {
@@ -8210,9 +6995,9 @@
   {
    "kind": "wrapper",
    "file": "src/kit/camera.ts",
-   "what": "wraps SpatialWorld",
-   "engine": "SpatialWorld",
-   "count": 1,
+   "what": "wraps Lens, SpatialWorld",
+   "engine": "Lens, SpatialWorld",
+   "count": 2,
    "lines": []
   },
   {
@@ -8237,6 +7022,14 @@
    "what": "wraps Press, Ending, GestureRejected, gestureMachine",
    "engine": "Press, Ending, GestureRejected, gestureMachine",
    "count": 4,
+   "lines": []
+  },
+  {
+   "kind": "wrapper",
+   "file": "src/kit/live.ts",
+   "what": "wraps LiveWorld",
+   "engine": "LiveWorld",
+   "count": 1,
    "lines": []
   },
   {

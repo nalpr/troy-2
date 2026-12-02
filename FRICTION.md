@@ -198,6 +198,18 @@ D8. **No timeline.** The loop (spark walks 8 seats, waits at an empty or wrong o
     which is good. There is no way to say "sit on top": the seat point is on the hook line, and a
     point above it would swing under the wagon when the wagon heads left (gap 25).
 
+
+## Round 5 (9023e16 + Troy 3 patterns)
+
+50. **`onFrame` / `onZoom` live on `LiveWorld`, not `CameraPort`.** The port only has `read` / `write` /
+    `viewport` / `zoomRange`. Kit camera tweens subscribe on the LiveWorld.
+51. **`RELEASE` requires `tapCandidate`.** A kit gesture that ends a press must say whether the
+    pointer stayed still; we use the same 16px threshold as `onTap`.
+52. **`SpatialWorld.begin` may return `PathRejected`.** Peek used to assume every begin is a preview
+    with `.preview`; a type predicate now narrows, and a rejected begin is a failed peek.
+53. **The catalog door must not leak unused names.** Exporting `Viewport` (or `AlignmentAxis`,
+    `grabFeedback`) through `src/engine.ts` without a use in `src/` fails `verify:catalog`.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)

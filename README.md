@@ -303,5 +303,29 @@ breaks in our kit were fixed so every existing page still runs:
 - `kit/gesture.ts` now sends `RELEASE` with `tapCandidate` (still press, same 16px threshold as `onTap`).
 - `kit/peek.ts` treats `SpatialWorld.begin` as a preview *or* a `PathRejected` / `AttachmentRejected`.
 
-The catalog was regenerated against the new public surface (365 exports). Patterns from Troy 3 and
-new engine APIs land in the next increments; the pages themselves are unchanged in this one.
+The first catalog regen counted demo modules (`worlds.ts`, garden scenes) and reported 365 exports
+(31 used · 10 partly · 324 unused). Those demos are now filtered out, same as proofs and tests.
+
+### Round 5.2 — Troy 3 patterns, still four teams
+
+Applied where they pay off, without turning the pages into a copy of Troy 3:
+
+- **Lenses and exact Return.** `kit/camera.ts` reads and writes `LiveWorld.camera` (`Lens`). Approach,
+  Fit and Focus still ease (settle on arrival). Return writes the remembered Lens exactly and does
+  not settle. Tweens and post-zoom Approach run on `live.onFrame` / `live.onZoom`. Fit uses the
+  CameraPort viewport minus 120px of chrome. `kit/live.ts` is adopted in `boot` once the session is
+  `ready: "free"`, and dropped when the World stops (Beast wake starts a fresh boot).
+- **Refusal → feeling → advice.** `kit/feel.ts` now also feels `PathRejected` and `WorldRejected`
+  reasons, and shows a short auto-hiding advice toast from the reason head (`advise`).
+- **`chooseSnap` guides** on the Caravan yard (enter 90, leave 140, guides at cell centres). Park
+  latches the snapped cell.
+- **Finger-sized hit areas.** `kit/hit.ts` `finger(node, r=46)` sets a Circle hitArea; Caravan's
+  hitch and unhitch use it.
+- **Catalog door.** `tools/catalog.ts` fails if `src/engine.ts` exports an unused name. AlignmentAxis,
+  grabFeedback and Viewport were dropped from the door because nothing in `src/` imported them.
+  Current totals: **284 exports · 35 used · 10 partly · 239 unused**.
+- **A tap still never navigates.** Phone-first fit and exact Return are preserved.
+
+Headless WorldExecution / projection, document-shaped `prepareRestore` saves, and newer APIs
+(group/reparent/extract, construction-operation, story/notes) land where they fit existing team
+logic in the next increment — no new mini-games.

@@ -413,4 +413,19 @@ teams.r4fx = async ({ page, T, w, log, shot }) => {
   log("feelings", (await T(q, "feelings")).slice(-2));
 };
 
+teams.r5smoke = async ({ page, w, shot, log, T }) => {
+  for (const [kind, opts] of [["desk", { viewport: { width: 1280, height: 800 } }], ["phone", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }]]) {
+    for (const name of ["hub","parade","caravan","nest","divis","mix","beast","map"]) {
+      const p = await page(opts);
+      const r = await p.goto(`${base}/${name === "hub" ? "" : name + "/"}?skip`).catch(() => null);
+      if (!r || r.status() >= 400) { log("missing", name); continue; }
+      await w(name === "hub" ? 800 : 3500);
+      const err = await p.evaluate(() => window.__troy ? "ok" : (document.querySelector("canvas") ? "canvas" : "empty"));
+      log(kind, name, err);
+      await shot(p, `r5-smoke-${name}-${kind}`);
+      await p.close();
+    }
+  }
+};
+
 export default teams;

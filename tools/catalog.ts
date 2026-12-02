@@ -36,8 +36,9 @@ type Export = {
   status: "used" | "partly" | "unused";
 };
 
+const demo = /^(garden-|worlds$|language-room|bridge-span|observation-panel|world-document-controls|batch-a\.browser|pointer-chord\.browser|verify-collision|focus-control$)/;
 const engineFiles = readdirSync(engineDir)
-  .filter((f) => f.endsWith(".ts") && !/\.(test|bench)\.ts$|proof|^main\.ts$/.test(f))
+  .filter((f) => f.endsWith(".ts") && !/\.(test|bench)\.ts$|proof|^main\.ts$/.test(f) && !demo.test(f.replace(/\.ts$/, "")))
   .sort();
 
 /** The source text of a top-level declaration starting at line i (up to the next top-level statement). */
@@ -215,6 +216,13 @@ for (const e of exportsList) {
   e.pages = pages.map((p) => p.id).filter((id) => ps.has(id));
   const anyUse = e.uses.length > 0 || e.members.some((m) => m.used);
   e.status = !anyUse ? "unused" : e.members.length && e.members.some((m) => !m.used) ? "partly" : "used";
+}
+
+/** The door must not export a name nothing in src/ uses (Troy 3 pattern). */
+const deadDoor = exportsList.filter((e) => e.exposed && e.status === "unused").map((e) => e.name);
+if (deadDoor.length) {
+  console.error(`src/engine.ts exports unused names: ${deadDoor.join(", ")} — remove them from the door or use them`);
+  process.exit(1);
 }
 
 // ---------- 5. kit duplicates / wrappers ----------

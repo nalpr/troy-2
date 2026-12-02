@@ -3,7 +3,8 @@ import { Container, Graphics, Rectangle } from "pixi.js";
 import { all, areas, backdrop, badgeUrl, car, cellAt, cellCentre, front, gravelUrl, HOOK, nearest, rear, skins, speeds, stripesUrl, track, turnBy, yard, yardPad, type Car } from "./parts";
 import { feel, reasonOf } from "../../kit/feel";
 import { peek } from "../../kit/peek";
-import { gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectContour, type Anchor, type SpatialWorld, type WorldActor } from "../../engine";
+import { finger } from "../../kit/hit";
+import { chooseSnap, defineSnapRules, gridOccupancy, makeTextureAssets, mountPrepared, paintSurface, rectContour, type Anchor, type SpatialWorld, type WorldActor } from "../../engine";
 import { shell } from "../../kit/stage";
 import { boot, expose, zoomRange } from "../../kit/boot";
 import { loadSkin } from "../../kit/neon";
@@ -88,10 +89,27 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   const goals = new Map<Car, { x: number; y: number }>();
   let dropped: Car | undefined;
   let lastFeel = 0;
+  // Yard snap guides (final-beast chooseSnap): a wagon latches onto a cell and stays until it leaves.
+  const yardRules = () => {
+    const guides = [];
+    for (let r = yard.rows[0]; r <= yard.rows[1]; r++)
+      for (let c = yard.cols[0]; c <= yard.cols[1]; c++)
+        guides.push({ id: `${c},${r}`, at: cellCentre({ column: c, row: r }), priority: 1 });
+    return defineSnapRules({ enter: 90, leave: 140, guides });
+  };
+  let latched: string | undefined;
+  const snapCell = (p: { x: number; y: number }) => {
+    const hit = chooseSnap(yardRules(), p, latched);
+    latched = hit?.id;
+    if (!hit) return undefined;
+    const [c, r] = hit.id.split(",").map(Number) as [number, number];
+    return { column: c, row: r };
+  };
   /** Law: touching isn't belonging, and refusal has a reason. A dropped wagon asks the yard's
    * gridOccupancy for a cell; a taken cell is refused (OccupancyRejected "occupied"). */
   const park = (w: Car) => {
-    const target = cellAt(w.node.position);
+    const target = snapCell(w.node.position);
+    latched = undefined;
     if (!target) {
       w.cell = undefined;
       return;
@@ -148,12 +166,12 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   // Hitch: the explicit act that couples. A knob glows where a loose wagon touches the tail.
   const hitch = new Graphics();
   hitch.hitArea = new Rectangle(-60, -60, 120, 120);
-  knobs.addChild(hitch);
+  finger(hitch, 60); knobs.addChild(hitch);
   let hitchFor: Car | undefined;
   // Unhitch: a knob on the last coupling lets the tail go.
   const unhitch = new Graphics();
   unhitch.hitArea = new Rectangle(-40, -40, 80, 80);
-  knobs.addChild(unhitch);
+  finger(unhitch, 50); knobs.addChild(unhitch);
 
   // The cell under a carried wagon lights up: one Graphics repainted in place (paintSurface) with
   // the cell's own contour (rectContour): yellow when free, red when somebody already parks there.
@@ -161,7 +179,7 @@ function play(world: WorldActor, space: SpatialWorld, train: Car[], loose: Car[]
   knobs.addChildAt(cellGlow, 0);
   let carried: Car | undefined;
   const glowCell = (t: number) => {
-    const target = carried && loose.includes(carried) ? cellAt(carried.node.position) : undefined;
+    const target = carried && loose.includes(carried) ? snapCell(carried.node.position) : undefined;
     if (!target) return void cellGlow.clear();
     const taken = Result.isFailure(gridOccupancy([...loose.filter((o) => o !== carried && o.cell).map((o) => ({ owner: o, cells: [o.cell!] })), { owner: carried, cells: [target] }]));
     const c = cellCentre(target);
