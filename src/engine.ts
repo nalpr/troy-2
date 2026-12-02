@@ -1,6 +1,6 @@
 /**
  * The one door into the real final-beast engine (vendored, unmodified, from
- * nalpr/final-beast@72337d7 under ../vendor/final-beast). Every Troy 2 team runs on these.
+ * nalpr/final-beast@9023e16 under ../vendor/final-beast). Every Troy 2 team runs on these.
  */
 export { startWorld, requestEdit, editWorld, stopWorld, WorldUnavailable, type WorldActor } from "../vendor/final-beast/src/world";
 export { pixiHost } from "../vendor/final-beast/src/pixi-world";

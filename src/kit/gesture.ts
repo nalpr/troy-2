@@ -30,13 +30,23 @@ export function lifetime(open: (press: Press) => Effect.Effect<Active, GestureRe
       }),
     ),
   );
+  let origin: { x: number; y: number } | undefined;
   return {
     begin(pointer: number, at: PointData) {
+      origin = { x: at.x, y: at.y };
       const end = Deferred.makeUnsafe<Ending>();
       actor.send({ type: "BEGIN", request: { press: { token: ++tokens, pointer, at: { x: at.x, y: at.y }, anchor: undefined }, end } });
     },
-    release: (at: PointData) => actor.send({ type: "RELEASE", at: { x: at.x, y: at.y } }),
-    cancel: () => actor.send({ type: "CANCEL" }),
+    // The World names a still release a tapCandidate (!dragged). We use the same 16px threshold as onTap.
+    release: (at: PointData) => {
+      const tapCandidate = origin !== undefined && Math.hypot(at.x - origin.x, at.y - origin.y) < 16;
+      origin = undefined;
+      actor.send({ type: "RELEASE", at: { x: at.x, y: at.y }, tapCandidate });
+    },
+    cancel: () => {
+      origin = undefined;
+      actor.send({ type: "CANCEL" });
+    },
     active: () => actor.getSnapshot().matches("active"),
   };
 }

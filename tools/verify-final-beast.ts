@@ -11,7 +11,7 @@ const dir = join(tmpdir(), "troy-2-final-beast-verify");
  * `bun run verify` (typecheck, 42 tests, lint, format, bundle) still passes.
  */
 await $`sha256sum --quiet -c ../final-beast.sha256`.cwd("vendor/final-beast");
-console.log("vendor/final-beast matches nalpr/final-beast@72337d7 (vendor/final-beast.sha256)");
+console.log("vendor/final-beast matches nalpr/final-beast@9023e16 (vendor/final-beast.sha256)");
 rmSync(dir, { recursive: true, force: true });
 cpSync("vendor/final-beast", dir, { recursive: true });
 await $`bun install --frozen-lockfile`.cwd(dir);

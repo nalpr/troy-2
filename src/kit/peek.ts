@@ -4,6 +4,10 @@ import { AttachmentRejected, type DriverEdit } from "../engine";
 import type { Motor } from "./motor";
 import { frames } from "./motor";
 
+type PeekTx = { preview: (edit: DriverEdit) => unknown; restore: () => void };
+const isPeek = (tx: unknown): tx is PeekTx =>
+  typeof tx === "object" && tx !== null && typeof (tx as PeekTx).preview === "function";
+
 /**
  * "Who comes with me?" Asks the solver directly (SpatialWorld.begin → preview → restore) what
  * would move if `scope` were pulled, then shows ghosts of exactly that joint group. Nothing
@@ -14,7 +18,8 @@ export function peek(move: Motor, scope: Container, nodes: readonly Container[],
     (sw) =>
       Effect.suspend(() => {
         const tx = sw.begin(scope);
-        if (tx instanceof AttachmentRejected) return Effect.fail(tx);
+        // 9023e16: begin may return a path reflow preview or PathRejected, not only AttachmentRejected.
+        if (!isPeek(tx)) return Effect.fail(tx ?? new AttachmentRejected({ reason: "scope" }));
         const before = nodes.map((n) => ({ x: n.x, y: n.y, r: n.rotation }));
         const refused = tx.preview(edit);
         const after = nodes.map((n) => ({ x: n.x, y: n.y, r: n.rotation }));

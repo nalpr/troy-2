@@ -2,13 +2,18 @@ import { createEffectActor, waitFor } from "@xstate/effect";
 import { Cause, Effect } from "effect";
 import { runAlignmentProof } from "./alignment-proof";
 import { runAttachmentProof } from "./attachment-proof";
+import { mountBridgeSpan } from "./bridge-span-proof";
 import { runConnectedProof } from "./connected-proof";
 import { runDistributionProof } from "./distribution-proof";
+import { mountLanguageRoom } from "./language-room-proof";
+import { runPathProof } from "./path-proof";
 import { pixiHost } from "./pixi-world";
 import { constructionMachine } from "./prepared-composition";
+import { mountStoryMachine } from "./story-machine-proof";
 import { makeTextureAssets } from "./texture-assets";
 import { runRepetitionProof, runSurfaceProof } from "./vocabulary-proof";
 import { startWorld } from "./world";
+import { mountWorlds } from "./worlds";
 
 const mount = document.getElementById("world");
 if (!mount) throw new Error("Missing World mount");
@@ -46,17 +51,31 @@ const run = Effect.scoped(
       }),
     );
     window.addEventListener("keydown", retry);
-    if (
+    if (proof === "bridge-span") {
+      yield* waitFor(world, (snapshot) => snapshot.matches({ session: { ready: "free" } }));
+      yield* mountBridgeSpan(world);
+    } else if (proof === "story-machine") {
+      yield* waitFor(world, (snapshot) => snapshot.matches({ session: { ready: "free" } }));
+      yield* mountStoryMachine(world);
+    } else if (proof === "language-worlds") {
+      yield* waitFor(world, (snapshot) => snapshot.matches({ session: { ready: "free" } }));
+      yield* mountLanguageRoom(world);
+    } else if (proof === "worlds" || proof === "worlds-native") {
+      yield* waitFor(world, (snapshot) => snapshot.matches({ session: { ready: "free" } }));
+      yield* mountWorlds(world, proof !== "worlds-native");
+    } else if (
       proof === "chain" ||
       proof === "loop" ||
       proof === "surfaces" ||
       proof === "alignment" ||
-      proof === "distribution"
+      proof === "distribution" ||
+      proof === "paths"
     ) {
       yield* waitFor(world, (snapshot) => snapshot.matches({ session: { ready: "free" } }));
       if (proof === "surfaces") yield* runSurfaceProof(world);
       else if (proof === "alignment") yield* runAlignmentProof(world);
       else if (proof === "distribution") yield* runDistributionProof(world);
+      else if (proof === "paths") yield* runPathProof(world);
       else yield* runAttachmentProof(world, proof);
     } else if (assets) {
       const construction = yield* createEffectActor(constructionMachine, {

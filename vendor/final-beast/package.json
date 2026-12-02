@@ -9,7 +9,8 @@
     "lint": "oxlint src dev.ts",
     "format": "oxfmt src dev.ts index.html package.json tsconfig.json",
     "format:check": "oxfmt --check src dev.ts index.html package.json tsconfig.json",
-    "verify": "bun run typecheck && bun test && bun run lint && bun run format:check && bun run build"
+    "verify": "bun run typecheck && bun test && bun run lint && bun run format:check && bun run build",
+    "verify:collision": "bun src/verify-collision.ts"
   },
   "dependencies": {
     "@xstate/effect": "1.0.0-beta.3",

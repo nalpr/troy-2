@@ -10,9 +10,12 @@ export type Press = Readonly<{
   at: Readonly<PointData>;
   anchor: number | undefined;
 }>;
-export type Ending =
-  | { readonly type: "RELEASE"; readonly at: Readonly<PointData> }
-  | { readonly type: "CANCEL" };
+export type Release = Readonly<{
+  type: "RELEASE";
+  at: Readonly<PointData>;
+  tapCandidate: boolean;
+}>;
+export type Ending = Release | { readonly type: "CANCEL" };
 
 export class GestureRejected extends Data.TaggedError("GestureRejected")<{
   readonly reason: "pointer" | "target" | "conflict";
@@ -53,7 +56,7 @@ const setup = setupEffect({
     },
     events: {
       BEGIN: types<{ request: Request }>(),
-      RELEASE: types<{ at: Readonly<PointData> }>(),
+      RELEASE: types<Omit<Release, "type">>(),
       CANCEL: types<Record<never, never>>(),
     },
   },

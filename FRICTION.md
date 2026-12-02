@@ -1,7 +1,7 @@
 # FRICTION — what final-beast could not do, and what Troy 2 did instead
 
 Troy 2 runs on the real engine: `vendor/final-beast` is an unmodified snapshot of
-`nalpr/final-beast@72337d7` (checked by `vendor/final-beast.sha256`). Its own `bun run verify` passes
+`nalpr/final-beast@9023e16` (checked by `vendor/final-beast.sha256`). Its own `bun run verify` passes
 (typecheck, 42 tests, oxlint, oxfmt, bundle), and `bun run verify:final-beast` re-runs it. Every
 experience starts with `startWorld` and `pixiHost`, builds through `mountPrepared` and `SpatialWorld.mount`,
 links things with `attach`, `linkDistribution` and `linkAlignment`, grabs through `bindGrab` and the

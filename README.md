@@ -2,7 +2,7 @@
 
 Three teams, one engine. Troy 2 is a wordless, phone-first playground for children, built **only** on
 [final-beast](https://github.com/nalpr/final-beast) (TypeScript, Bun, PixiJS 8, Effect 4, XState 6).
-The engine is vendored unmodified in `vendor/final-beast` (from `nalpr/final-beast@72337d7`) and
+The engine is vendored unmodified in `vendor/final-beast` (from `nalpr/final-beast@9023e16`) and
 bundled into every page. The World, the solver, the gestures and the camera are final-beast's own.
 
 Each team is one of final-beast's three kinds of together:
@@ -294,3 +294,14 @@ docs/                built site for GitHub Pages
   geometric, no hands or legs, one colour each (LODiVi red, TiDivi blue, DeDiVi purple, oDivi orange,
   ODiVi green, cudivi teal, De beige, DiViS magenta), each with its play feature as the animated part.
   Nima's art stays in `src/teams/divis/art/` as the source. Open source conflicts are unchanged.
+
+## Round 5: the improved engine (`9023e16`)
+
+Vendored unmodified `nalpr/final-beast@9023e16` (112-file checksum; Rapier is not vendored). Two API
+breaks in our kit were fixed so every existing page still runs:
+
+- `kit/gesture.ts` now sends `RELEASE` with `tapCandidate` (still press, same 16px threshold as `onTap`).
+- `kit/peek.ts` treats `SpatialWorld.begin` as a preview *or* a `PathRejected` / `AttachmentRejected`.
+
+The catalog was regenerated against the new public surface (365 exports). Patterns from Troy 3 and
+new engine APIs land in the next increments; the pages themselves are unchanged in this one.

@@ -19,25 +19,91 @@ import {
 const configuration = { zoom: 1, minZoom: 0.1, maxZoom: 8 };
 const timeout = { timeout: "2 seconds" } as const;
 
-const fakeLive = Effect.gen(function* () {
-  const scope = yield* Effect.scope;
-  const root = new Container();
-  yield* Effect.addFinalizer(() => Effect.sync(() => root.destroy({ children: true })));
-  const space = new SpatialWorld(root, yield* Scope.fork(scope));
-  const keyboard = {
-    open: () => Effect.succeed({ finish: () => Effect.void }),
-    released: () => {},
-  };
-  const pan = yield* createEffectActor(gestureMachine, { input: keyboard });
-  const grab = yield* createEffectActor(gestureMachine, { input: keyboard });
-  return {
-    space,
-    pan,
-    grab,
-    activate: () => {},
-    zoom: () => {},
-    replaceFeedback: () => Effect.void,
-  } satisfies LiveWorld;
+const fakeLive = (
+  finish?: (ending: Ending) => void,
+  released: (token: number) => void = () => {},
+) =>
+  Effect.gen(function* () {
+    const scope = yield* Effect.scope;
+    const root = new Container();
+    yield* Effect.addFinalizer(() => Effect.sync(() => root.destroy({ children: true })));
+    const space = new SpatialWorld(root, yield* Scope.fork(scope));
+    const keyboard = {
+      open: () =>
+        Effect.succeed({ finish: (ending: Ending) => Effect.sync(() => finish?.(ending)) }),
+      released,
+    };
+    const pan = yield* createEffectActor(gestureMachine, { input: keyboard });
+    const grab = yield* createEffectActor(gestureMachine, { input: keyboard });
+    return {
+      space,
+      pan,
+      grab,
+      camera: {
+        read: () => ({ x: 0, y: 0, zoom: 1 }),
+        write: () => {},
+        viewport: () => ({ width: 1, height: 1 }),
+        zoomRange: { min: 0.1, max: 8 },
+      },
+      activate: () => {},
+      zoom: () => {},
+      replaceFeedback: () => Effect.void,
+      onZoom: () => () => {},
+      onTap: () => () => {},
+      onFrame: () => () => {},
+      suspendInput: () => () => {},
+      addOverlay: () => () => {},
+    } satisfies LiveWorld;
+  });
+
+test("only the lease's pointer and press token can deliver its tap-candidate release", async () => {
+  const endings: Ending[] = [];
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const world = yield* startWorld(configuration);
+        const ready = (state: ReturnType<typeof world.getSnapshot>) =>
+          state.matches({ session: { ready: "free" } });
+        yield* waitFor(world, ready, timeout);
+        const at = { x: 20, y: 30 };
+        const press = (pointer: number, token: number) =>
+          sendAndAwait(world, {
+            type: "PRESS",
+            press: { pointer, token, at, anchor: undefined },
+            end: Deferred.makeUnsafe<Ending>(),
+          });
+        const release = (pointer: number, token: number) =>
+          sendAndAwait(world, { type: "RELEASE", pointer, token, at, tapCandidate: true });
+        yield* press(8, 1);
+        yield* press(9, 2);
+        expect((yield* release(9, 2)).context.lease?.press.token).toBe(1);
+        expect((yield* release(8, 0)).context.lease?.press.token).toBe(1);
+        expect(endings).toEqual([]);
+        yield* release(8, 1);
+        yield* waitFor(world, ready, timeout);
+        expect(endings).toEqual([{ type: "RELEASE", at, tapCandidate: true }]);
+
+        yield* press(8, 3);
+        yield* sendAndAwait(world, { type: "CANCEL", pointer: 8 });
+        yield* release(8, 3);
+        yield* waitFor(world, ready, timeout);
+        expect(endings).toEqual([{ type: "RELEASE", at, tapCandidate: true }, { type: "CANCEL" }]);
+      }),
+    ).pipe(
+      Effect.provideService(WorldHost, {
+        session: (_view, world) =>
+          Stream.unwrap(
+            Effect.map(
+              fakeLive(
+                (ending) => endings.push(ending),
+                (token) => world.send({ type: "LEASE_END", token }),
+              ),
+              (live) => Stream.concat(Stream.make(live), Stream.never),
+            ),
+          ),
+      }),
+    ),
+  );
 });
 
 test("the World gates edits while starting; failure, retry, removal and shutdown release their scopes", async () => {
@@ -60,7 +126,7 @@ test("the World gates edits while starting; failure, retry, removal and shutdown
                 yield* Deferred.await(settle);
                 return yield* new WorldUnavailable({ reason: "start" });
               }
-              const live = yield* fakeLive;
+              const live = yield* fakeLive();
               return Stream.concat(Stream.make(live), Stream.never);
             }),
           ),
@@ -118,7 +184,7 @@ test("stopping a pending load prevents a late READY event, and eventual release 
                 opened++;
                 yield* Deferred.succeed(started, undefined);
                 yield* Effect.uninterruptible(Deferred.await(finish));
-                const live = yield* fakeLive;
+                const live = yield* fakeLive();
                 return Stream.concat(Stream.make(live), Stream.never);
               }),
             ),
@@ -199,7 +265,7 @@ test("a replacement feedback visual immediately reflects the active actor and re
 
 const testWorld = WorldHost.of({
   session: () =>
-    Stream.unwrap(Effect.map(fakeLive, (live) => Stream.concat(Stream.make(live), Stream.never))),
+    Stream.unwrap(Effect.map(fakeLive(), (live) => Stream.concat(Stream.make(live), Stream.never))),
 });
 
 test("prepared nodes retain sampler-specific textures until the last consumer is removed", async () => {

@@ -11,7 +11,9 @@ import {
 import { Cause, Context as Service, Data, Deferred, Effect, Option, Schema, Stream } from "effect";
 import { types, type ActorRef, type EventFromLogic, type Snapshot } from "xstate";
 import type { PointData } from "pixi.js";
-import { gestureMachine, type Mode, type Press } from "./gesture";
+import type { Container } from "pixi.js";
+import { gestureMachine, type Ending, type Mode, type Press, type Release } from "./gesture";
+import type { Lens, Viewport } from "./lens";
 import type { SpatialWorld } from "./spatial-world";
 
 const View = Schema.Struct({
@@ -30,13 +32,27 @@ type GestureMessage = {
   readonly actor: GestureActor;
   readonly event: EventFromLogic<typeof gestureMachine>;
 };
+export interface CameraPort {
+  readonly read: () => Lens;
+  readonly write: (lens: Lens) => void;
+  readonly viewport: () => Viewport;
+  readonly zoomRange: Readonly<{ min: number; max: number }>;
+}
+type PointerRelease = Release & { readonly pointer: number; readonly token: number };
+type WheelListener = (at: Readonly<PointData>, delta: number, before: Lens) => void;
 export interface LiveWorld {
   readonly space: SpatialWorld;
   readonly pan: GestureActor;
   readonly grab: GestureActor;
+  readonly camera: CameraPort;
   readonly activate: () => void;
   readonly zoom: (at: Readonly<PointData>, delta: number) => void;
   readonly replaceFeedback: () => Effect.Effect<void>;
+  readonly onZoom: (listener: WheelListener) => () => void;
+  readonly onTap: (listener: (at: Readonly<PointData>) => void) => () => void;
+  readonly onFrame: (listener: (deltaMS: number) => void) => () => void;
+  readonly addOverlay: (view: Container) => () => void;
+  readonly suspendInput: () => () => void;
 }
 interface Job {
   readonly run: (space: SpatialWorld) => Effect.Effect<void>;
@@ -47,9 +63,9 @@ type WorldEvents =
   | {
       readonly type: "PRESS";
       readonly press: Press;
-      readonly end: Deferred.Deferred<import("./gesture").Ending>;
+      readonly end: Deferred.Deferred<Ending>;
     }
-  | { readonly type: "RELEASE"; readonly pointer: number; readonly at: Readonly<PointData> }
+  | PointerRelease
   | { readonly type: "CANCEL"; readonly pointer?: number }
   | { readonly type: "LEASE_END"; readonly token: number }
   | { readonly type: "REPLACE_FEEDBACK" }
@@ -120,8 +136,8 @@ const setup = setupEffect({
     },
     events: {
       READY: types<{ live: LiveWorld }>(),
-      PRESS: types<{ press: Press; end: Deferred.Deferred<import("./gesture").Ending> }>(),
-      RELEASE: types<{ pointer: number; at: Readonly<PointData> }>(),
+      PRESS: types<{ press: Press; end: Deferred.Deferred<Ending> }>(),
+      RELEASE: types<Omit<PointerRelease, "type">>(),
       CANCEL: types<{ pointer?: number }>(),
       LEASE_END: types<{ token: number }>(),
       REPLACE_FEEDBACK: types<Record<never, never>>(),
@@ -225,11 +241,11 @@ export const worldMachine = setup.createMachine({
                 },
                 RELEASE: ({ context, event, actions, self }, enq) => {
                   const lease = context.lease!;
-                  if (lease.press.pointer === event.pointer) {
+                  if (lease.press.pointer === event.pointer && lease.press.token === event.token) {
                     enq(actions.gesture, {
                       self,
                       actor: context.live![lease.mode],
-                      event: { type: "RELEASE", at: event.at },
+                      event: { type: "RELEASE", at: event.at, tapCandidate: event.tapCandidate },
                     });
                   }
                 },

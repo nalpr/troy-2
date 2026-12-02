@@ -52,20 +52,117 @@
   }
  ],
  "totals": {
-  "exports": 59,
-  "used": 33,
-  "partly": 8,
-  "unused": 18,
-  "members": 52,
-  "membersUsed": 25,
+  "exports": 365,
+  "used": 31,
+  "partly": 10,
+  "unused": 324,
+  "members": 282,
+  "membersUsed": 24,
   "parallels": 38
  },
  "exports": [
   {
+   "name": "AreaShape",
+   "module": "areas",
+   "line": 4,
+   "kind": "type",
+   "doc": "An explicit authored region. `edge` makes the boundary rule visible.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "ellipse",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "rect",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Area",
+   "module": "areas",
+   "line": 8,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AreaPolicy",
+   "module": "areas",
+   "line": 16,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AreaReading",
+   "module": "areas",
+   "line": 18,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "areaContains",
+   "module": "areas",
+   "line": 28,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "evaluateArea",
+   "module": "areas",
+   "line": 47,
+   "kind": "function",
+   "doc": "Evaluate the declared Areas at one structural anchor. Pure; it moves nothing.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "evaluateMembers",
+   "module": "areas",
+   "line": 72,
+   "kind": "function",
+   "doc": "One visible channel derives its value from the same Areas for every member.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "Anchor",
    "module": "attachment",
-   "line": 9,
-   "kind": "interface",
+   "line": 13,
+   "kind": "type",
    "doc": "",
    "exposed": true,
    "members": [],
@@ -132,120 +229,9 @@
    "status": "used"
   },
   {
-   "name": "DriverEdit",
+   "name": "Arrangement",
    "module": "attachment",
-   "line": 15,
-   "kind": "interface",
-   "doc": "",
-   "exposed": true,
-   "members": [
-    {
-     "name": "translate",
-     "kind": "key",
-     "used": true,
-     "where": [
-      "src/kit/peek.ts:12",
-      "src/teams/caravan/main.ts:176",
-      "src/teams/caravan/main.ts:248"
-     ]
-    },
-    {
-     "name": "turn",
-     "kind": "key",
-     "used": true,
-     "where": [
-      "src/teams/caravan/main.ts:248",
-      "src/teams/caravan/main.ts:336",
-      "src/teams/caravan/main.ts:343"
-     ]
-    },
-    {
-     "name": "scale",
-     "kind": "key",
-     "used": true,
-     "where": [
-      "src/teams/nest/parts.ts:16"
-     ]
-    }
-   ],
-   "uses": [
-    {
-     "file": "src/kit/motor.ts",
-     "line": 71
-    },
-    {
-     "file": "src/kit/peek.ts",
-     "line": 12
-    }
-   ],
-   "pages": [
-    "beast",
-    "parade",
-    "caravan",
-    "nest",
-    "divis",
-    "mix",
-    "map"
-   ],
-   "status": "used"
-  },
-  {
-   "name": "AlignmentAxis",
-   "module": "attachment",
-   "line": 22,
-   "kind": "type",
-   "doc": "The named coordinate is equal; the other coordinate is free.",
-   "exposed": true,
-   "members": [
-    {
-     "name": "world",
-     "kind": "variant",
-     "used": true,
-     "where": [
-      "src/site.ts:24",
-      "src/site.ts:29"
-     ]
-    },
-    {
-     "name": "local",
-     "kind": "variant",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [],
-   "pages": [],
-   "status": "partly"
-  },
-  {
-   "name": "DistributionSpacing",
-   "module": "attachment",
-   "line": 25,
-   "kind": "type",
-   "doc": "",
-   "exposed": false,
-   "members": [
-    {
-     "name": "equal",
-     "kind": "variant",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "fixed",
-     "kind": "variant",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [],
-   "pages": [],
-   "status": "unused"
-  },
-  {
-   "name": "Distribution",
-   "module": "attachment",
-   "line": 28,
+   "line": 14,
    "kind": "type",
    "doc": "",
    "exposed": false,
@@ -255,60 +241,34 @@
    "status": "unused"
   },
   {
-   "name": "AttachmentRejected",
+   "name": "AlignmentAxis",
    "module": "attachment",
-   "line": 50,
-   "kind": "error",
+   "line": 15,
+   "kind": "type",
    "doc": "",
    "exposed": true,
-   "members": [
-    {
-     "name": "scope",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "number",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    },
-    {
-     "name": "conflict",
-     "kind": "reason",
-     "used": true,
-     "where": [
-      "play:beast",
-      "play:parade"
-     ]
-    },
-    {
-     "name": "distribution",
-     "kind": "reason",
-     "used": false,
-     "where": []
-    }
-   ],
-   "uses": [
-    {
-     "file": "src/kit/peek.ts",
-     "line": 17
-    }
-   ],
-   "pages": [
-    "beast",
-    "parade",
-    "caravan",
-    "mix"
-   ],
-   "status": "partly"
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
   },
   {
-   "name": "within",
+   "name": "Distribution",
    "module": "attachment",
-   "line": 67,
-   "kind": "function",
+   "line": 16,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "EdgeDescription",
+   "module": "attachment",
+   "line": 17,
+   "kind": "type",
    "doc": "",
    "exposed": false,
    "members": [],
@@ -319,66 +279,606 @@
   {
    "name": "Attachments",
    "module": "attachment",
-   "line": 197,
+   "line": 20,
    "kind": "class",
-   "doc": "World-scoped positional relationships. Pixi remains the only live pose store.",
+   "doc": "Compatibility adapter for native-authored proof scenes.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BehaviorDefinitionSchema",
+   "module": "behavior",
+   "line": 25,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BehaviorDefinition",
+   "module": "behavior",
+   "line": 34,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BehaviorRejected",
+   "module": "behavior",
+   "line": 38,
+   "kind": "error",
+   "doc": "",
    "exposed": false,
    "members": [
     {
-     "name": "point",
-     "kind": "method",
+     "name": "definition",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "attach",
-     "kind": "method",
+     "name": "reference",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "alignOnce",
-     "kind": "method",
+     "name": "service",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "linkAlignment",
-     "kind": "method",
+     "name": "binding",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Cue",
+   "module": "behavior",
+   "line": 43,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CueOutcome",
+   "module": "behavior",
+   "line": 45,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "error",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeBehaviorTimeline",
+   "module": "behavior",
+   "line": 89,
+   "kind": "const",
+   "doc": "One dispatcher owns admission order within this World. The queue wakes it when membership changes; wake-ups, unlike cues, may safely coalesce.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compileBehavior",
+   "module": "behavior",
+   "line": 240,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startPlayback",
+   "module": "behavior",
+   "line": 300,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BRIDGE_ID",
+   "module": "bridge-span",
+   "line": 9,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bankSockets",
+   "module": "bridge-span",
+   "line": 10,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bridgeSpan",
+   "module": "bridge-span",
+   "line": 19,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "setBridgeEnd",
+   "module": "bridge-span",
+   "line": 44,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "extendBridge",
+   "module": "bridge-span",
+   "line": 49,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bridgeGrant",
+   "module": "bridge-span",
+   "line": 58,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bridgeCommand",
+   "module": "bridge-span",
+   "line": 62,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BRIDGE_REFERENCE",
+   "module": "bridge-span",
+   "line": 68,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BRIDGE_CLAMP",
+   "module": "bridge-span",
+   "line": 69,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bridgeLive",
+   "module": "bridge-span",
+   "line": 70,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "linkBridge",
+   "module": "bridge-span",
+   "line": 75,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "adjustBridgeRun",
+   "module": "bridge-span",
+   "line": 128,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "clampBridge",
+   "module": "bridge-span",
+   "line": 155,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionLimits",
+   "module": "collision-geometry",
+   "line": 7,
+   "kind": "const",
+   "doc": "The query backend uses f32. These bounds keep the contact tolerance above its coordinate ULP.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionFilterSchema",
+   "module": "collision-geometry",
+   "line": 17,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionFilter",
+   "module": "collision-geometry",
+   "line": 18,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ColliderDefinitionSchema",
+   "module": "collision-geometry",
+   "line": 36,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ColliderDefinition",
+   "module": "collision-geometry",
+   "line": 41,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CompiledColliders",
+   "module": "collision-geometry",
+   "line": 43,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionRejected",
+   "module": "collision-geometry",
+   "line": 45,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "definition",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "distributeOnce",
-     "kind": "method",
+     "name": "identity",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "linkDistribution",
-     "kind": "method",
+     "name": "world",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
      "name": "transform",
-     "kind": "method",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "begin",
-     "kind": "method",
+     "name": "range",
+     "kind": "reason",
      "used": false,
      "where": []
     },
     {
-     "name": "forget",
-     "kind": "method",
+     "name": "query",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "backend",
+     "kind": "reason",
      "used": false,
      "where": []
     }
    ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PlacedCollider",
+   "module": "collision-geometry",
+   "line": 58,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compileColliders",
+   "module": "collision-geometry",
+   "line": 71,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "collisionPointInRange",
+   "module": "collision-geometry",
+   "line": 107,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "colliderInRange",
+   "module": "collision-geometry",
+   "line": 112,
+   "kind": "function",
+   "doc": "The same range applies to resolved shapes and translated sweep endpoints.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "resolveColliders",
+   "module": "collision-geometry",
+   "line": 131,
+   "kind": "function",
+   "doc": "Bind authored geometry to one construction view; a new view never mutates an older placement.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "allowsCollision",
+   "module": "collision-geometry",
+   "line": 184,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionContact",
+   "module": "collision-query",
+   "line": 17,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "touch",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionSweep",
+   "module": "collision-query",
+   "line": 27,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "hit",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionRayHit",
+   "module": "collision-query",
+   "line": 36,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "hit",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionScene",
+   "module": "collision-query",
+   "line": 45,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "deltaB",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CollisionQueries",
+   "module": "collision-query",
+   "line": 61,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "RapierQueryModule",
+   "module": "collision-query",
+   "line": 105,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "openRapierCollisionQueries",
+   "module": "collision-query",
+   "line": 213,
+   "kind": "function",
+   "doc": "No physics World, native body, solver step, or project-owned WASM loader is created.",
+   "exposed": false,
+   "members": [],
    "uses": [],
    "pages": [],
    "status": "unused"
@@ -582,6 +1082,1459 @@
    "status": "used"
   },
   {
+   "name": "SpatialNode",
+   "module": "constraints",
+   "line": 17,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AnchorOf",
+   "module": "constraints",
+   "line": 19,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "DriverEdit",
+   "module": "constraints",
+   "line": 21,
+   "kind": "interface",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "translate",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "turn",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "scale",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AxisOf",
+   "module": "constraints",
+   "line": 28,
+   "kind": "type",
+   "doc": "The named coordinate is equal; the other coordinate is free.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "world",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "local",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "DistributionSpacing",
+   "module": "constraints",
+   "line": 31,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "equal",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "fixed",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "DistributionOf",
+   "module": "constraints",
+   "line": 34,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ArrangementOf",
+   "module": "constraints",
+   "line": 41,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "persist",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignments",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "distribution",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "EdgeOf",
+   "module": "constraints",
+   "line": 48,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "attachment",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignment",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "distribution",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SolvePose",
+   "module": "constraints",
+   "line": 58,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "DerivedPose",
+   "module": "constraints",
+   "line": 59,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "angle",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SpatialPreview",
+   "module": "constraints",
+   "line": 60,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AttachmentRejected",
+   "module": "constraints",
+   "line": 72,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "scope",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "number",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "conflict",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast",
+      "play:parade"
+     ]
+    },
+    {
+     "name": "distribution",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "beast",
+    "parade"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "within",
+   "module": "constraints",
+   "line": 90,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "anchorsOf",
+   "module": "constraints",
+   "line": 158,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "localFrame",
+   "module": "constraints",
+   "line": 160,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Constraints",
+   "module": "constraints",
+   "line": 221,
+   "kind": "class",
+   "doc": "Positional solver over a supplied hierarchy and pose-write target.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "snapshotEdges",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "restoreEdges",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "describe",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "edgeMembership",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "checkRecorded",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "point",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "matrix",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "attach",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignOnce",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "linkAlignment",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "distributeOnce",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "linkDistribution",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "arrange",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "begin",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "beginReflow",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "checkHierarchy",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "forget",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationDefinitionSchema",
+   "module": "construction-operation",
+   "line": 19,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationCommandSchema",
+   "module": "construction-operation",
+   "line": 24,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationDefinition",
+   "module": "construction-operation",
+   "line": 33,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationCommand",
+   "module": "construction-operation",
+   "line": 34,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationGrant",
+   "module": "construction-operation",
+   "line": 35,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationInvocation",
+   "module": "construction-operation",
+   "line": 38,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationStep",
+   "module": "construction-operation",
+   "line": 44,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OperationCandidate",
+   "module": "construction-operation",
+   "line": 50,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CompiledOperation",
+   "module": "construction-operation",
+   "line": 55,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "expected",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ConstructionOperations",
+   "module": "construction-operation",
+   "line": 147,
+   "kind": "class",
+   "doc": "A scoped mutation interface. Callers choose grants; definitions and commands cannot grant themselves access.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "compile",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "begin",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "stage",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "commit",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "discard",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "execute",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeFocusControl",
+   "module": "focus-control",
+   "line": 4,
+   "kind": "function",
+   "doc": "A foreground command, deliberately separate from the overview's local controls.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenDocument",
+   "module": "garden-build",
+   "line": 47,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenDocumentRejected",
+   "module": "garden-build",
+   "line": 57,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "json",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "version",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "world",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "identity",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "duplicate",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "parent",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "kind",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "edge",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "path",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "area",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "policy",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "decodeGardenDocument",
+   "module": "garden-build",
+   "line": 188,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenRejection",
+   "module": "garden-build",
+   "line": 196,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenRejected",
+   "module": "garden-build",
+   "line": 198,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenPotId",
+   "module": "garden-build",
+   "line": 204,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Pot",
+   "module": "garden-build",
+   "line": 205,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createPotVisual",
+   "module": "garden-build",
+   "line": 236,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createBadgeVisual",
+   "module": "garden-build",
+   "line": 279,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createLanternVisual",
+   "module": "garden-build",
+   "line": 286,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeOuterHandle",
+   "module": "garden-build",
+   "line": 302,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeControlHandle",
+   "module": "garden-build",
+   "line": 316,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "areaOverlay",
+   "module": "garden-build",
+   "line": 322,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeChannel",
+   "module": "garden-build",
+   "line": 355,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "paintWalkStroke",
+   "module": "garden-build",
+   "line": 371,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenBuild",
+   "module": "garden-build",
+   "line": 380,
+   "kind": "class",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "tap",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "select",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "setPolicy",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "lanternAnchor",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "walkControl",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "document",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "exportGarden",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignRow",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "groupOuter",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "extractSelected",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "separateOuter",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "nudge",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "layWalk",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "slideLantern",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "reshapeWalk",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "rejectLanternRange",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "authoredState",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "snapshot",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "controlState",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "sync",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "mountGardenBuild",
+   "module": "garden-build",
+   "line": 1277,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GARDEN_ID",
+   "module": "garden-construction",
+   "line": 9,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "QUIET_SIGN_ID",
+   "module": "garden-construction",
+   "line": 10,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PLANTER_IDS",
+   "module": "garden-construction",
+   "line": 11,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "POT_IDS",
+   "module": "garden-construction",
+   "line": 12,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "LANTERN_IDS",
+   "module": "garden-construction",
+   "line": 13,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ROW",
+   "module": "garden-construction",
+   "line": 14,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "OUTER",
+   "module": "garden-construction",
+   "line": 15,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WALK",
+   "module": "garden-construction",
+   "line": 16,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GARDEN_AREA_CAP",
+   "module": "garden-construction",
+   "line": 17,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "START",
+   "module": "garden-construction",
+   "line": 18,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "POND_WALK",
+   "module": "garden-construction",
+   "line": 24,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GARDEN_AREAS",
+   "module": "garden-construction",
+   "line": 31,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenDocument",
+   "module": "garden-construction",
+   "line": 48,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenRow",
+   "module": "garden-construction",
+   "line": 65,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenRowGrant",
+   "module": "garden-construction",
+   "line": 76,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenRowCommand",
+   "module": "garden-construction",
+   "line": 77,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "rowGrip",
+   "module": "garden-construction",
+   "line": 89,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "plantingGuides",
+   "module": "garden-construction",
+   "line": 90,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "positionRow",
+   "module": "garden-construction",
+   "line": 95,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "layGardenWalk",
+   "module": "garden-construction",
+   "line": 101,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenWalkMetric",
+   "module": "garden-construction",
+   "line": 125,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenWalkRun",
+   "module": "garden-construction",
+   "line": 132,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "adjustGardenRun",
+   "module": "garden-construction",
+   "line": 135,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenBed",
+   "module": "garden-instrument",
+   "line": 23,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startGardenInstrument",
+   "module": "garden-instrument",
+   "line": 52,
+   "kind": "const",
+   "doc": "Attach one scoped instrument to the existing World, not to its views.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenInstrument",
+   "module": "garden-instrument",
+   "line": 158,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startGardenPond",
+   "module": "garden-pond",
+   "line": 26,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "applyLocal",
+   "module": "garden-projection",
+   "line": 60,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GardenProjection",
+   "module": "garden-projection",
+   "line": 88,
+   "kind": "class",
+   "doc": "Commands and the foreground adapter for the same renderer-free Garden.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "resources",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "dispose",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "apply",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignRow",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "groupOuter",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "extractSelected",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "separateOuter",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "layWalk",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "adjustWalk",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "setPolicy",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "rejectLanternRange",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "clearSelection",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "setSelection",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "tap",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "controlState",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "rowPositionFeedback",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "snapshot",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "sync",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "Mode",
    "module": "gesture",
    "line": 6,
@@ -623,9 +2576,21 @@
    "status": "used"
   },
   {
-   "name": "Ending",
+   "name": "Release",
    "module": "gesture",
    "line": 13,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Ending",
+   "module": "gesture",
+   "line": 18,
    "kind": "type",
    "doc": "",
    "exposed": true,
@@ -637,7 +2602,7 @@
     },
     {
      "file": "src/kit/gesture.ts",
-     "line": 35
+     "line": 37
     }
    ],
    "pages": [
@@ -654,7 +2619,7 @@
   {
    "name": "GestureRejected",
    "module": "gesture",
-   "line": 17,
+   "line": 20,
    "kind": "error",
    "doc": "",
    "exposed": true,
@@ -698,7 +2663,7 @@
     },
     {
      "file": "src/kit/gesture.ts",
-     "line": 43
+     "line": 53
     }
    ],
    "pages": [
@@ -715,7 +2680,7 @@
   {
    "name": "gestureMachine",
    "module": "gesture",
-   "line": 63,
+   "line": 66,
    "kind": "const",
    "doc": "Independent navigation and grab actors use this same pointer lifetime.",
    "exposed": true,
@@ -933,9 +2898,1329 @@
    "status": "used"
   },
   {
+   "name": "LANGUAGE_ROOM",
+   "module": "language-room",
+   "line": 18,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "chimes",
+   "module": "language-room",
+   "line": 19,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "openLanguageRoom",
+   "module": "language-room",
+   "line": 46,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "LanguageRoom",
+   "module": "language-room",
+   "line": 120,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "bindLanguageObservation",
+   "module": "language-room",
+   "line": 123,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Lens",
+   "module": "lens",
+   "line": 4,
+   "kind": "type",
+   "doc": "A camera view over one World: the World point at screen centre, plus scale.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Viewport",
+   "module": "lens",
+   "line": 5,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "projectLens",
+   "module": "lens",
+   "line": 7,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "unprojectLens",
+   "module": "lens",
+   "line": 14,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "lensAt",
+   "module": "lens",
+   "line": 29,
+   "kind": "function",
+   "doc": "Place a World focus at a chosen screen point. The Lens remains the entrance's authored focus and zoom; only its camera pivot carries the handoff anchor.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "BlockingMotion",
+   "module": "motion-blocking",
+   "line": 20,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionCollisionRejected",
+   "module": "motion-blocking",
+   "line": 34,
+   "kind": "class",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "validateBlockingMotion",
+   "module": "motion-blocking",
+   "line": 101,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "stageBlockingMove",
+   "module": "motion-blocking",
+   "line": 112,
+   "kind": "function",
+   "doc": "Both candidates use ordinary structural edits. Nothing is installed until the step accepts.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionDefinitionSchema",
+   "module": "motion",
+   "line": 29,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionDefinition",
+   "module": "motion",
+   "line": 34,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionIntentSchema",
+   "module": "motion",
+   "line": 35,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionIntent",
+   "module": "motion",
+   "line": 40,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CompiledMotion",
+   "module": "motion",
+   "line": 51,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionBodies",
+   "module": "motion",
+   "line": 56,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionOutcome",
+   "module": "motion",
+   "line": 62,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "obstruction",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionState",
+   "module": "motion",
+   "line": 70,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compileMotion",
+   "module": "motion",
+   "line": 104,
+   "kind": "function",
+   "doc": "Compile explicit motion participants against one committed World shape.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "MotionProgram",
+   "module": "motion",
+   "line": 132,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createMotionProgram",
+   "module": "motion",
+   "line": 135,
+   "kind": "function",
+   "doc": "A fixed-step motion program. All intents resolve against the step-start construction.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "motionBinding",
+   "module": "motion",
+   "line": 245,
+   "kind": "function",
+   "doc": "A motion consumer publishes its detached candidate only through this transaction port.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compileMotionSimulation",
+   "module": "motion",
+   "line": 259,
+   "kind": "function",
+   "doc": "Compile the simulation and motion definitions together so the step size cannot drift.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteIntent",
+   "module": "note-audio",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteDevice",
+   "module": "note-audio",
+   "line": 6,
+   "kind": "interface",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makeNoteOutput",
+   "module": "note-audio",
+   "line": 15,
+   "kind": "const",
+   "doc": "The listener and source are both in World units. Mute owns no playback state.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteOutput",
+   "module": "note-audio",
+   "line": 42,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "webAudioDevice",
+   "module": "note-audio",
+   "line": 45,
+   "kind": "function",
+   "doc": "The browser owns device time and envelopes; the World supplies note intent.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteRouteDefinition",
+   "module": "note-route",
+   "line": 23,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "RoutePolicy",
+   "module": "note-route",
+   "line": 24,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SignalRejected",
+   "module": "note-route",
+   "line": 25,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "definition",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "ports",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "cycle",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "source",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "unavailable",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "range",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "path",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "busy",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "beast"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "compileNoteRoute",
+   "module": "note-route",
+   "line": 40,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteProducer",
+   "module": "note-route",
+   "line": 51,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startNoteRoute",
+   "module": "note-route",
+   "line": 92,
+   "kind": "const",
+   "doc": "One in-flight note. The route owns transit; the glyph only reads its position.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "NoteRoute",
+   "module": "note-route",
+   "line": 187,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "mountObservationPanel",
+   "module": "observation-panel",
+   "line": 10,
+   "kind": "function",
+   "doc": "Draws an independent projection in the same Pixi stage, behind a DOM input surface.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ObservedWorld",
+   "module": "observation-session",
+   "line": 8,
+   "kind": "type",
+   "doc": "The renderer-independent shape a Lens may read. Committed and runtime Worlds both satisfy it.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ObservationAccess",
+   "module": "observation-session",
+   "line": 10,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SecondaryObservation",
+   "module": "observation-session",
+   "line": 15,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldInteraction",
+   "module": "observation-session",
+   "line": 16,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ObservationRejected",
+   "module": "observation-session",
+   "line": 18,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "foreign",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "inactive",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createObservationSessions",
+   "module": "observation-session",
+   "line": 37,
+   "kind": "function",
+   "doc": "The existing visit stack owns Frames. This controller does not keep another stack.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "InspectionTarget",
+   "module": "observation",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "inspectAt",
+   "module": "observation",
+   "line": 7,
+   "kind": "function",
+   "doc": "Candidates are in front-to-back presentation order.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createObservation",
+   "module": "observation",
+   "line": 14,
+   "kind": "function",
+   "doc": "This Lens can change its framing and inspection, never the observed World.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Observation",
+   "module": "observation",
+   "line": 45,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PointSchema",
+   "module": "path-geometry",
+   "line": 3,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSegmentSchema",
+   "module": "path-geometry",
+   "line": 4,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSpecSchema",
+   "module": "path-geometry",
+   "line": 14,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathAtSchema",
+   "module": "path-geometry",
+   "line": 19,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathPolicySchema",
+   "module": "path-geometry",
+   "line": 23,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathPoint",
+   "module": "path-geometry",
+   "line": 24,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSegment",
+   "module": "path-geometry",
+   "line": 25,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSpec",
+   "module": "path-geometry",
+   "line": 26,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathAt",
+   "module": "path-geometry",
+   "line": 27,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathPolicy",
+   "module": "path-geometry",
+   "line": 28,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSpace",
+   "module": "path-geometry",
+   "line": 29,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "local",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "world",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathSample",
+   "module": "path-geometry",
+   "line": 35,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRejected",
+   "module": "path-geometry",
+   "line": 43,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "geometry",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "number",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "range",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "policy",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "scope",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathMetric",
+   "module": "path-geometry",
+   "line": 47,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathGeometry",
+   "module": "path-geometry",
+   "line": 52,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathControl",
+   "module": "path-geometry",
+   "line": 67,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "start",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "control",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "endAt",
+   "module": "path-geometry",
+   "line": 71,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "pathControlPoint",
+   "module": "path-geometry",
+   "line": 80,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "movePathControl",
+   "module": "path-geometry",
+   "line": 87,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "makePath",
+   "module": "path-geometry",
+   "line": 359,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "polyline",
+   "module": "path-geometry",
+   "line": 385,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "orthogonalPath",
+   "module": "path-geometry",
+   "line": 389,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRunDefinitionSchema",
+   "module": "path-run",
+   "line": 7,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRunInstanceSchema",
+   "module": "path-run",
+   "line": 13,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRunsSchema",
+   "module": "path-run",
+   "line": 21,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRunDefinition",
+   "module": "path-run",
+   "line": 25,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRunInstance",
+   "module": "path-run",
+   "line": 26,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathRuns",
+   "module": "path-run",
+   "line": 27,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "runKey",
+   "module": "path-run",
+   "line": 29,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "sameShape",
+   "module": "path-run",
+   "line": 31,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "sameDefinition",
+   "module": "path-run",
+   "line": 47,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "sameTopology",
+   "module": "path-run",
+   "line": 54,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "authoredPathRun",
+   "module": "path-run",
+   "line": 60,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compilePathRun",
+   "module": "path-run",
+   "line": 76,
+   "kind": "function",
+   "doc": "Fit a real authored open path to arc length, in frame-local units, without changing its shape.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "LivePath",
+   "module": "paths",
+   "line": 26,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Junction",
+   "module": "paths",
+   "line": 27,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "LivePathAnchor",
+   "module": "paths",
+   "line": 28,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathPlacement",
+   "module": "paths",
+   "line": 29,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathEdit",
+   "module": "paths",
+   "line": 30,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "geometry",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "junction",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "placement",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PathDescription",
+   "module": "paths",
+   "line": 43,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Paths",
+   "module": "paths",
+   "line": 59,
+   "kind": "class",
+   "doc": "Bridges immutable geometry to World-owned native poses and the existing solve.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "isDerived",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "junction",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "create",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "geometry",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "describe",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "measure",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "anchor",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "control",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "edit",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "begin",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "allowsRemoval",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "forget",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "pixiHost",
    "module": "pixi-world",
-   "line": 313,
+   "line": 452,
    "kind": "const",
    "doc": "",
    "exposed": true,
@@ -1454,9 +4739,714 @@
    "status": "used"
   },
   {
+   "name": "SimulationDefinitionSchema",
+   "module": "simulation",
+   "line": 10,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationDefinition",
+   "module": "simulation",
+   "line": 16,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationConfigSchema",
+   "module": "simulation",
+   "line": 18,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationConfig",
+   "module": "simulation",
+   "line": 21,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationPhase",
+   "module": "simulation",
+   "line": 23,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationRejected",
+   "module": "simulation",
+   "line": 25,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "definition",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "config",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "state",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "lifecycle",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "overrun",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "stale",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "commit",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "number",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "node",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "space",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "world",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "constraint",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "collision",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationProgram",
+   "module": "simulation",
+   "line": 43,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "observe",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationInit",
+   "module": "simulation",
+   "line": 51,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "CompiledSimulation",
+   "module": "simulation",
+   "line": 58,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationSnapshot",
+   "module": "simulation",
+   "line": 64,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationBinding",
+   "module": "simulation",
+   "line": 73,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "compileSimulation",
+   "module": "simulation",
+   "line": 130,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startSimulationSession",
+   "module": "simulation",
+   "line": 143,
+   "kind": "function",
+   "doc": "Open one deterministic fixed-step session. Runtime state is separate from the committed World; only `commit` publishes through the supplied WorldExecution.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SimulationSession",
+   "module": "simulation",
+   "line": 291,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Point",
+   "module": "spatial-affine",
+   "line": 1,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Affine",
+   "module": "spatial-affine",
+   "line": 2,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "LocalTransform",
+   "module": "spatial-affine",
+   "line": 10,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "zero",
+   "module": "spatial-affine",
+   "line": 19,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "identityAffine",
+   "module": "spatial-affine",
+   "line": 20,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "localAffine",
+   "module": "spatial-affine",
+   "line": 22,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "appendAffine",
+   "module": "spatial-affine",
+   "line": 46,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "applyAffine",
+   "module": "spatial-affine",
+   "line": 57,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "invertAffine",
+   "module": "spatial-affine",
+   "line": 64,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "transformAt",
+   "module": "spatial-affine",
+   "line": 81,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "decomposeAffine",
+   "module": "spatial-affine",
+   "line": 86,
+   "kind": "function",
+   "doc": "Represent an affine transform without losing shear or reflection.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SpatialTarget",
+   "module": "spatial-focus",
+   "line": 10,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "FocusBounds",
+   "module": "spatial-focus",
+   "line": 11,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "TargetBounds",
+   "module": "spatial-focus",
+   "line": 12,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "FocusRejected",
+   "module": "spatial-focus",
+   "line": 14,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "target",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:nest"
+     ]
+    },
+    {
+     "name": "scope",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "missing",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "busy",
+     "kind": "reason",
+     "used": true,
+     "where": [
+      "play:beast"
+     ]
+    }
+   ],
+   "uses": [],
+   "pages": [
+    "beast",
+    "nest"
+   ],
+   "status": "partly"
+  },
+  {
+   "name": "focusSpatialTarget",
+   "module": "spatial-focus",
+   "line": 20,
+   "kind": "function",
+   "doc": "Frame a committed target without producing a zoom gesture or a World visit.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SnapRules",
+   "module": "spatial-tool",
+   "line": 27,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "defineSnapRules",
+   "module": "spatial-tool",
+   "line": 30,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "chooseSnap",
+   "module": "spatial-tool",
+   "line": 46,
+   "kind": "function",
+   "doc": "Identity breaks exact ties; a latched guide wins until its separate leave threshold.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "openSpatialTool",
+   "module": "spatial-tool",
+   "line": 80,
+   "kind": "function",
+   "doc": "One candidate per pointer lease. The host owns the gesture and disposes it on scope exit.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredCaptureRejected",
+   "module": "spatial-world",
+   "line": 32,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "identity",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "duplicate",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredPose",
+   "module": "spatial-world",
+   "line": 36,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredNode",
+   "module": "spatial-world",
+   "line": 44,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredAnchor",
+   "module": "spatial-world",
+   "line": 51,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredAxis",
+   "module": "spatial-world",
+   "line": 52,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "world",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "local",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredSpacing",
+   "module": "spatial-world",
+   "line": 55,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "equal",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "fixed",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredEdge",
+   "module": "spatial-world",
+   "line": 58,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "attachment",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "alignment",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "distribution",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredPath",
+   "module": "spatial-world",
+   "line": 67,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "start",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "end",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "AuthoredCapture",
+   "module": "spatial-world",
+   "line": 74,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "CompositionRejected",
    "module": "spatial-world",
-   "line": 13,
+   "line": 81,
    "kind": "error",
    "doc": "",
    "exposed": true,
@@ -1474,6 +5464,48 @@
      "where": [
       "play:nest"
      ]
+    },
+    {
+     "name": "member",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "foreign",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "derived",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "cycle",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "domain",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "relationship",
+     "kind": "reason",
+     "used": false,
+     "where": []
     }
    ],
    "uses": [],
@@ -1485,7 +5517,7 @@
   {
    "name": "SpatialWorld",
    "module": "spatial-world",
-   "line": 18,
+   "line": 110,
    "kind": "class",
    "doc": "Only the World session owns these nodes; the public geometry is still native Pixi.",
    "exposed": true,
@@ -1547,6 +5579,36 @@
      ]
     },
     {
+     "name": "registerBoundary",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "group",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "reparent",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "extract",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "separate",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
      "name": "attach",
      "kind": "method",
      "used": true,
@@ -1579,6 +5641,30 @@
       "src/teams/parade/main.ts:231",
       "src/worlds/beast/main.ts:124"
      ]
+    },
+    {
+     "name": "snapshotEdges",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "restoreEdges",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "checkGroup",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "arrange",
+     "kind": "method",
+     "used": false,
+     "where": []
     },
     {
      "name": "distributeOnce",
@@ -1636,11 +5722,59 @@
      ]
     },
     {
+     "name": "junction",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "path",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "pathAnchor",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "pathControl",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "pathGeometry",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "captureAuthored",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "measurePath",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "editPaths",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
      "name": "begin",
      "kind": "method",
      "used": true,
      "where": [
-      "src/kit/peek.ts:16"
+      "src/kit/peek.ts:20"
      ]
     },
     {
@@ -1684,6 +5818,24 @@
       "src/kit/fx.ts:78",
       "src/worlds/mix/main.ts:155"
      ]
+    },
+    {
+     "name": "bindProjectedGrab",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "beginGrab",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "editGrab",
+     "kind": "method",
+     "used": false,
+     "where": []
     }
    ],
    "uses": [
@@ -1717,7 +5869,7 @@
     },
     {
      "file": "src/kit/peek.ts",
-     "line": 16
+     "line": 20
     },
     {
      "file": "src/kit/stage.ts",
@@ -2161,7 +6313,91 @@
     "mix",
     "map"
    ],
-   "status": "used"
+   "status": "partly"
+  },
+  {
+   "name": "ProjectedGrab",
+   "module": "spatial-world",
+   "line": 875,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "STORY_ID",
+   "module": "story-machine",
+   "line": 14,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "HEROES",
+   "module": "story-machine",
+   "line": 16,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "FEELINGS",
+   "module": "story-machine",
+   "line": 17,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "storyDocument",
+   "module": "story-machine",
+   "line": 61,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "startStory",
+   "module": "story-machine",
+   "line": 69,
+   "kind": "const",
+   "doc": "The story owns one milestone; the shared behavior runtime owns playback.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "StoryMachine",
+   "module": "story-machine",
+   "line": 170,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
   },
   {
    "name": "Treatment",
@@ -2618,6 +6854,18 @@
    "status": "used"
   },
   {
+   "name": "timedTranslation",
+   "module": "timed-construction",
+   "line": 11,
+   "kind": "function",
+   "doc": "The bounded Batch C admission rule, not a new World mutation boundary.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "TranslationRow",
    "module": "translation-equations",
    "line": 1,
@@ -2673,9 +6921,645 @@
    "status": "used"
   },
   {
+   "name": "ConstructionEdit",
+   "module": "world-construction",
+   "line": 44,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "place",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "move",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "group",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "reparent",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "separate",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "attach",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "arrange",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "path",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "entrance",
+     "kind": "variant",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Construction",
+   "module": "world-construction",
+   "line": 58,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "constructionPoint",
+   "module": "world-construction",
+   "line": 577,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "stageConstruction",
+   "module": "world-construction",
+   "line": 582,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "worldDocumentControls",
+   "module": "world-document-controls",
+   "line": 8,
+   "kind": "function",
+   "doc": "Browser storage is an adapter, never a second state owner.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldDocumentSchema",
+   "module": "world-document",
+   "line": 64,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldDocument",
+   "module": "world-document",
+   "line": 96,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldNode",
+   "module": "world-document",
+   "line": 97,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldPath",
+   "module": "world-document",
+   "line": 98,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldEntrance",
+   "module": "world-document",
+   "line": 99,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldRejected",
+   "module": "world-document",
+   "line": 101,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "document",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "identity",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "hierarchy",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "transform",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "relationship",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "path",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "area",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "entrance",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "stale",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "operation",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "gesture",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "authority",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "proposal",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "schedule",
+     "kind": "reason",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "decodeWorld",
+   "module": "world-document",
+   "line": 125,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "readWorld",
+   "module": "world-document",
+   "line": 132,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "emptyWorld",
+   "module": "world-document",
+   "line": 140,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldSnapshot",
+   "module": "world-execution",
+   "line": 4,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldChange",
+   "module": "world-execution",
+   "line": 5,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "PreparedWorlds",
+   "module": "world-execution",
+   "line": 9,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldExecution",
+   "module": "world-execution",
+   "line": 31,
+   "kind": "class",
+   "doc": "Owns committed Worlds. Preparation never writes here; publication never yields or calls adapters.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "read",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "observe",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "export",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "prepare",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "prepareRestore",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "commit",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "discard",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ScheduledEdit",
+   "module": "world-execution",
+   "line": 165,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "runScheduled",
+   "module": "world-execution",
+   "line": 172,
+   "kind": "function",
+   "doc": "A bounded batch of due events, supplied by an explicit logical clock, not a renderer.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ENTRY_COVERAGE",
+   "module": "world-navigation",
+   "line": 13,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldTickPolicy",
+   "module": "world-navigation",
+   "line": 25,
+   "kind": "type",
+   "doc": "`live` advances every frame. `entered` advances only while this scene is the semantic active visit target; previews and other observations never tick it.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldScene",
+   "module": "world-navigation",
+   "line": 28,
+   "kind": "type",
+   "doc": "One construction owns its state. Views only draw that state.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "kind",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "tickPolicy",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "Entrance",
+   "module": "world-navigation",
+   "line": 36,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [
+    {
+     "name": "object",
+     "kind": "key",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "point",
+     "kind": "key",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "EntranceInput",
+   "module": "world-navigation",
+   "line": 50,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "EntranceRejection",
+   "module": "world-navigation",
+   "line": 52,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "EntranceRejected",
+   "module": "world-navigation",
+   "line": 64,
+   "kind": "error",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "nativeAnchor",
+   "module": "world-navigation",
+   "line": 102,
+   "kind": "function",
+   "doc": "Convert the authored object-local point to the source World's coordinates.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldNavigation",
+   "module": "world-navigation",
+   "line": 159,
+   "kind": "class",
+   "doc": "A single camera follows the visit path; entrance references do not own Worlds.",
+   "exposed": false,
+   "members": [
+    {
+     "name": "authorize",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "focus",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "worldRoots",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "hasEntrance",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "rootOf",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "checkEntrance",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "admitEntrance",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "canRemoveEntrance",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "removeEntrance",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "snapshot",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "zoom",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "tap",
+     "kind": "method",
+     "used": false,
+     "where": []
+    },
+    {
+     "name": "tick",
+     "kind": "method",
+     "used": false,
+     "where": []
+    }
+   ],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "ViewInput",
    "module": "world",
-   "line": 22,
+   "line": 24,
    "kind": "type",
    "doc": "",
    "exposed": false,
@@ -2687,7 +7571,7 @@
   {
    "name": "WorldUnavailable",
    "module": "world",
-   "line": 23,
+   "line": 25,
    "kind": "error",
    "doc": "",
    "exposed": true,
@@ -2720,9 +7604,21 @@
    "status": "partly"
   },
   {
+   "name": "CameraPort",
+   "module": "world",
+   "line": 35,
+   "kind": "interface",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
    "name": "LiveWorld",
    "module": "world",
-   "line": 33,
+   "line": 43,
    "kind": "interface",
    "doc": "",
    "exposed": false,
@@ -2734,7 +7630,7 @@
   {
    "name": "WorldPort",
    "module": "world",
-   "line": 61,
+   "line": 77,
    "kind": "type",
    "doc": "",
    "exposed": false,
@@ -2753,7 +7649,7 @@
   {
    "name": "WorldHost",
    "module": "world",
-   "line": 68,
+   "line": 84,
    "kind": "class",
    "doc": "",
    "exposed": false,
@@ -2765,7 +7661,7 @@
   {
    "name": "worldMachine",
    "module": "world",
-   "line": 143,
+   "line": 159,
    "kind": "const",
    "doc": "",
    "exposed": false,
@@ -2777,7 +7673,7 @@
   {
    "name": "WorldActor",
    "module": "world",
-   "line": 262,
+   "line": 278,
    "kind": "type",
    "doc": "",
    "exposed": true,
@@ -2870,7 +7766,7 @@
   {
    "name": "startWorld",
    "module": "world",
-   "line": 263,
+   "line": 279,
    "kind": "const",
    "doc": "",
    "exposed": true,
@@ -2895,7 +7791,7 @@
   {
    "name": "editWorld",
    "module": "world",
-   "line": 276,
+   "line": 292,
    "kind": "const",
    "doc": "Dispatch and wait for the invoked operation, not just the EDIT transition.",
    "exposed": true,
@@ -2920,7 +7816,7 @@
   {
    "name": "requestEdit",
    "module": "world",
-   "line": 299,
+   "line": 315,
    "kind": "const",
    "doc": "",
    "exposed": true,
@@ -2953,7 +7849,7 @@
   {
    "name": "stopWorld",
    "module": "world",
-   "line": 312,
+   "line": 328,
    "kind": "const",
    "doc": "",
    "exposed": true,
@@ -2968,6 +7864,174 @@
     "beast"
    ],
    "status": "used"
+  },
+  {
+   "name": "SEED_START_LENS",
+   "module": "worlds",
+   "line": 50,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "seedStartLens",
+   "module": "worlds",
+   "line": 52,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "GARDEN_PLOT",
+   "module": "worlds",
+   "line": 56,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "ENTRANCES",
+   "module": "worlds",
+   "line": 70,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "SEED_STONE",
+   "module": "worlds",
+   "line": 89,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "QUIET_SIGN",
+   "module": "worlds",
+   "line": 99,
+   "kind": "const",
+   "doc": "The ordinary Garden sign gains an entrance only through admitted authoring.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "QUIET_GATE",
+   "module": "worlds",
+   "line": 110,
+   "kind": "const",
+   "doc": "The Quiet Alcove view's own native object points back into the Garden.",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "QUIET_LANDING",
+   "module": "worlds",
+   "line": 120,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "QUIET_PENDULUM_PERIOD",
+   "module": "worlds",
+   "line": 121,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "quietPendulumAngle",
+   "module": "worlds",
+   "line": 128,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "gardenCellCenter",
+   "module": "worlds",
+   "line": 199,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "createWorlds",
+   "module": "worlds",
+   "line": 687,
+   "kind": "function",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "WorldsSnapshot",
+   "module": "worlds",
+   "line": 998,
+   "kind": "type",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
+  },
+  {
+   "name": "mountWorlds",
+   "module": "worlds",
+   "line": 1431,
+   "kind": "const",
+   "doc": "",
+   "exposed": false,
+   "members": [],
+   "uses": [],
+   "pages": [],
+   "status": "unused"
   }
  ],
  "duplicates": [
@@ -3178,9 +8242,9 @@
   {
    "kind": "wrapper",
    "file": "src/kit/motor.ts",
-   "what": "wraps DriverEdit, SpatialWorld, WorldActor, editWorld, requestEdit",
-   "engine": "DriverEdit, SpatialWorld, WorldActor, editWorld, requestEdit",
-   "count": 5,
+   "what": "wraps SpatialWorld, WorldActor, editWorld, requestEdit",
+   "engine": "SpatialWorld, WorldActor, editWorld, requestEdit",
+   "count": 4,
    "lines": []
   },
   {
@@ -3194,9 +8258,9 @@
   {
    "kind": "wrapper",
    "file": "src/kit/peek.ts",
-   "what": "wraps DriverEdit, AttachmentRejected, SpatialWorld",
-   "engine": "DriverEdit, AttachmentRejected, SpatialWorld",
-   "count": 3,
+   "what": "wraps SpatialWorld",
+   "engine": "SpatialWorld",
+   "count": 1,
    "lines": []
   },
   {
