@@ -27,3 +27,7 @@ export const origin = { x: 0, y: 0 } as const;
 
 export type { Lens } from "../vendor/final-beast/src/lens";
 export { chooseSnap, defineSnapRules } from "../vendor/final-beast/src/spatial-tool";
+
+export { emptyWorld, WorldRejected, type WorldDocument } from "../vendor/final-beast/src/world-document";
+export { WorldExecution } from "../vendor/final-beast/src/world-execution";
+export { transformAt } from "../vendor/final-beast/src/spatial-affine";

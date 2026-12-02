@@ -1,7 +1,9 @@
 /** Tiny Web Audio voice (browser built-in, no library). Quiet by default, kid-safe levels. */
+import { mutedFromVault, storeMuted } from "./vault";
+
 let ctx: AudioContext | undefined;
 let master: GainNode | undefined;
-let muted = localStorage.getItem("troy2-muted") === "1";
+let muted = mutedFromVault();
 
 export function unlock() {
   if (!ctx) {
@@ -18,7 +20,7 @@ window.addEventListener("pointerdown", unlock, { capture: true, passive: true })
 export const isMuted = () => muted;
 export function setMuted(on: boolean) {
   muted = on;
-  localStorage.setItem("troy2-muted", on ? "1" : "0");
+  storeMuted(on);
   if (master && ctx) master.gain.setTargetAtTime(on ? 0 : 0.22, ctx.currentTime, 0.05);
 }
 

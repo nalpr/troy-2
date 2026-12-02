@@ -326,6 +326,23 @@ Applied where they pay off, without turning the pages into a copy of Troy 3:
   Current totals: **284 exports · 35 used · 10 partly · 239 unused**.
 - **A tap still never navigates.** Phone-first fit and exact Return are preserved.
 
-Headless WorldExecution / projection, document-shaped `prepareRestore` saves, and newer APIs
-(group/reparent/extract, construction-operation, story/notes) land where they fit existing team
-logic in the next increment — no new mini-games.
+### Round 5.3 — saves, facts, more snap and finger hits
+
+- **Document-shaped mute.** The only ad-hoc save (`troy2-muted` in localStorage) now lives in a
+  `prefs` World document. `kit/vault.ts` loads it with `prepareRestore` (corrupt or foreign text is
+  refused whole; the default unmuted document stays) and migrates the legacy key.
+- **Wins from occupancy facts.** Divis's ring cheer reads `gridOccupancy.ownerAt` (each instinct
+  column owned by that instinct), not a UI flag.
+- **`chooseSnap` on the Divis ring and shelf**, with the same latch as the Caravan yard.
+- **Finger-sized hits** on Divis cards and prints, Nest puffs, Parade musicians and friends, and Mix
+  riders. `finger()` keeps a tall rectangle and only grows it if the shorter span is under 2×r.
+- Feelings and advice for the rest of `CompositionRejected` (`member`, `foreign`, `derived`, `cycle`,
+  `domain`) and for Divis's `role` refusal.
+
+Catalog after this increment: **284 exports · 38 used · 12 partly · 234 unused**.
+
+Not applied, on purpose: a full headless `WorldExecution` rewrite of the four teams (they stay
+Pixi-native; that would copy Troy 3). `SpatialWorld.group` / `extract` / `separate` do not replace
+the remove-and-twin unhitch (there is still no detach, and reparenting a rider would inherit the
+wagon's roll). `construction-operation` and `story-machine` need document-authored worlds or would
+add a mini-game.

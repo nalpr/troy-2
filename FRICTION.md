@@ -210,6 +210,15 @@ D8. **No timeline.** The loop (spark walks 8 seats, waits at an empty or wrong o
 53. **The catalog door must not leak unused names.** Exporting `Viewport` (or `AlignmentAxis`,
     `grabFeedback`) through `src/engine.ts` without a use in `src/` fails `verify:catalog`.
 
+
+54. **Still no detach.** `SpatialWorld.group` / `reparent` / `extract` / `separate` preserve World
+    pose when changing parentage, but a pin joint can only be dropped by `remove`. Caravan unhitch,
+    Mix hop-off and the Divis handover still remount a twin. Reparenting a rider onto a wagon would
+    also inherit the wagon's rotation; the pin is what keeps them upright.
+55. **`construction-operation` and `story-machine` stay unused.** Operations compile into document
+    edits; the story machine is a Moth/Fox demo. Using either would mean a new authored world or a
+    new mini-game, which this increment does not add.
+
 ## Not verified
 
 - Not tried on a real phone. The headless Chrome runs (desktop 1440×900, phone 412×860 with touch)

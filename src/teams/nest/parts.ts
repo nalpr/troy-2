@@ -3,6 +3,7 @@ import { pentatonic } from "../../kit/sound";
 import { linear, radial, repeat, surface } from "../../engine";
 import { cream, emoji, face, ink } from "../../kit/draw";
 import { value } from "../../kit/motor";
+import { finger } from "../../kit/hit";
 
 import { base, neon } from "../../style/tokens";
 
@@ -13,6 +14,7 @@ export const hats = [neon.red, neon.acid, neon.amber, neon.violet, neon.cyan, ne
 export function puff(i: number, at: PointData) {
   const node = new Container({ position: at });
   node.hitArea = new Circle(0, 0, 76);
+  finger(node, 50);
   const art = new Container({ eventMode: "none", scale: 1.35 });
   const color = fur[i % fur.length]!;
   // Fluff: a radial repeat of tufts around the body.

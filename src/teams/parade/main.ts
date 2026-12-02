@@ -31,6 +31,7 @@ import { hud, intro } from "../../kit/hud";
 import { frames, motor, value, isPressed, type Motion } from "../../kit/motor";
 import { boop, cheer, clunk, midi, noise, pentatonic, tone } from "../../kit/sound";
 import { onTap } from "../../kit/tap";
+import { finger } from "../../kit/hit";
 import { feel } from "../../kit/feel";
 import { coats, musician, type Musician } from "./parts";
 
@@ -61,6 +62,7 @@ function friend(kind: number) {
   const x = [-1250, 150, 1500][kind]!;
   const node = new Container({ position: { x, y: 170 } });
   node.hitArea = new Rectangle(-60, -130, 120, 140);
+  finger(node, 50);
   const puppet = new Container({ eventMode: "none" });
   const colors = [0xffb020, 0xb6ff2e, 0xff2bd6];
   const body = surface(new GraphicsPath().ellipse(0, -50, 48, 46), { fill: { color: colors[kind]! }, outline: { color: ink, width: 4 } });

@@ -1,7 +1,9 @@
 import { Effect, Result } from "effect";
 import { Circle, Container, Graphics, GraphicsPath, Rectangle, Text, type PointData, type Texture } from "pixi.js";
 import {
+  chooseSnap,
   coverageSurface,
+  defineSnapRules,
   grid,
   gridOccupancy,
   image,
@@ -36,6 +38,7 @@ import { hud, intro } from "../../kit/hud";
 import { frames, isPressed, motor, value, type Motion } from "../../kit/motor";
 import { cheer, midi, pop, tone } from "../../kit/sound";
 import { onTap } from "../../kit/tap";
+import { finger } from "../../kit/hit";
 
 /**
  * DIVIS — the Loop team. Nima's Divis: "the collective; each individual is a div (دیو)".
@@ -81,6 +84,7 @@ function card(i: number, _tex: Texture | undefined, at: PointData) {
   const c = crew[i]!;
   const node = new Container({ position: at });
   node.hitArea = new Rectangle(-95, -120, 190, 240);
+  finger(node, 60);
   const art = new Container({ eventMode: "none" });
   const m = monster(c.id);
   // seamedSurface: the plate and its sigil slot each keep their seam and one hard shadow
@@ -208,21 +212,45 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
     if (k !== c.i) return "role";
     return undefined;
   };
+  const seatRules = defineSnapRules({
+    enter: 170,
+    leave: 230,
+    guides: Array.from({ length: 8 }, (_, k) => ({ id: `seat-${k}`, at: seatAt(k), priority: 1 })),
+  });
+  let seatLatch: string | undefined;
   const nearestSeat = (p: PointData) => {
-    let best = -1;
-    let bd = 170;
-    for (let k = 0; k < 8; k++) {
-      const s = seatAt(k);
-      const d = Math.hypot(s.x - p.x, s.y - p.y);
-      if (d < bd) [best, bd] = [k, d];
-    }
-    return best;
+    const hit = chooseSnap(seatRules, p, seatLatch);
+    seatLatch = hit?.id;
+    return hit ? Number(hit.id.slice(5)) : -1;
+  };
+  /** Ring win is an occupancy fact: each instinct column is owned by that instinct. */
+  const ringSeated = () => {
+    const map = gridOccupancy(seated());
+    if (Result.isFailure(map)) return false;
+    return cards.every((c) => map.success.ownerAt({ column: c.i, row: 0 }) === c.i);
   };
 
   // ---- shelf: gridOccupancy of prints; neighbours become one connected set ----
   const shelfMap = () => gridOccupancy(prints.map((p, owner) => ({ owner, cells: [p.cell] })));
   const cellCentre = (c: Cell) => ({ x: shelf.x + (c.column + 0.5) * shelf.cell, y: shelf.y + (c.row + 0.5) * shelf.cell });
   const cellAt = (p: PointData): Cell => ({ column: Math.floor((p.x - shelf.x) / shelf.cell), row: Math.floor((p.y - shelf.y) / shelf.cell) });
+  const shelfRules = defineSnapRules({
+    enter: shelf.cell * 0.55,
+    leave: shelf.cell * 0.9,
+    guides: Array.from({ length: shelf.cols * shelf.rows }, (_, i) => {
+      const column = i % shelf.cols;
+      const row = Math.floor(i / shelf.cols);
+      return { id: `${column},${row}`, at: cellCentre({ column, row }), priority: 1 };
+    }),
+  });
+  let shelfLatch: string | undefined;
+  const snapShelf = (p: PointData) => {
+    const hit = chooseSnap(shelfRules, p, shelfLatch);
+    shelfLatch = hit?.id;
+    if (!hit) return undefined;
+    const [column, row] = hit.id.split(",").map(Number) as [number, number];
+    return { column, row };
+  };
   const onShelf = (c: Cell) => c.column >= 0 && c.row >= 0 && c.column < shelf.cols && c.row < shelf.rows;
   let setCount = 0;
   const redrawSets = () => {
@@ -248,6 +276,7 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
   const printNode = (kind: Kind, color: number, at: PointData) => {
     const node = new Container({ position: at });
     node.hitArea = new Circle(0, 0, 70);
+    finger(node, 50);
     const art = new Container({ eventMode: "none" });
     art.addChild(printShape(kind, color));
     node.addChild(art);
@@ -293,6 +322,7 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
       if (lined || (carry && c === cards[2])) return;
       if (Math.hypot(c.node.x - c.from.x, c.node.y - c.from.y) < 16) return;
       const k = nearestSeat(c.node.position);
+      seatLatch = undefined;
       if (k < 0) {
         if (c.seat >= 0) { c.seat = -1; pop(); }
         c.target = { x: Math.max(-1720, Math.min(1720, c.node.x)), y: Math.max(-440, Math.min(440, c.node.y)) };
@@ -309,19 +339,19 @@ function play(world: WorldActor, space: SpatialWorld, cards: Card[], sets: Conta
       c.target = seatAt(k);
       voice(c, 12);
       bits.push(...burst(fx, seatAt(k), [c.c.color, 0xe8e6ff], 18));
-      if (cards.every((d) => d.seat === d.i)) cheer();
+      if (ringSeated()) cheer();
     }
     const p = heldPrint;
     heldPrint = undefined;
     if (p) {
-      const cell = cellAt(p.node.position);
+      const cell = snapShelf(p.node.position);
+      shelfLatch = undefined;
+      if (!cell) { feel(fx, { x: p.node.x, y: p.node.y - 100 }, "coordinate", p.art); p.target = cellCentre(p.cell); return; }
       if (cell.column === p.cell.column && cell.row === p.cell.row) { p.target = cellCentre(p.cell); return; }
-      const reason = !onShelf(cell)
-        ? "coordinate"
-        : (() => {
-            const r = gridOccupancy(prints.map((q, owner) => ({ owner, cells: [q === p ? cell : q.cell] })));
-            return Result.isFailure(r) ? r.failure.reason : undefined;
-          })();
+      const reason = (() => {
+        const r = gridOccupancy(prints.map((q, owner) => ({ owner, cells: [q === p ? cell : q.cell] })));
+        return Result.isFailure(r) ? r.failure.reason : undefined;
+      })();
       if (reason) {
         feel(fx, { x: p.node.x, y: p.node.y - 100 }, reason, p.art);
         p.target = cellCentre(p.cell);

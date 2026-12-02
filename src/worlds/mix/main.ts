@@ -17,6 +17,7 @@ import { hud, intro } from "../../kit/hud";
 import { frames, isPressed, motor } from "../../kit/motor";
 import { boop, cheer, clunk, midi, pentatonic, tone } from "../../kit/sound";
 import { onTap } from "../../kit/tap";
+import { finger } from "../../kit/hit";
 import { peek } from "../../kit/peek";
 
 /**
@@ -37,12 +38,14 @@ function rider(kind: "band" | "puff", i: number, home: PointData): Rider {
     const m = musician(i);
     m.node.position.copyFrom(home);
     m.node.hitArea = new Rectangle(-42, -190, 84, 200);
+    finger(m.node, 50);
     m.puppet.scale.set(0.8);
     m.puppet.eventMode = "none";
     return { kind, node: m.node, art: m.puppet, head: m.face.node, i, home, hop: 0 };
   }
   const p = puff(i, home);
   p.node.hitArea = new Rectangle(-50, -70, 100, 100);
+  finger(p.node, 50);
   p.art.scale.set(1);
   p.art.y = -30;
   return { kind, node: p.node, art: p.art, head: p.face.node, i, home, hop: 0 };

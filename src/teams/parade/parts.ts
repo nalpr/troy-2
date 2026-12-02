@@ -3,6 +3,7 @@ import { pentatonic } from "../../kit/sound";
 import { linear, radial, repeat, surface } from "../../engine";
 import { cream, emoji, face, ink } from "../../kit/draw";
 import { value } from "../../kit/motor";
+import { finger } from "../../kit/hit";
 
 /** Neon coats (design tokens): the band keeps six colours, now from the cyber set. */
 export const coats = [0xff2448, 0x1ee8ff, 0xffb020, 0x9a6bff, 0xb6ff2e, 0xff2bd6];
@@ -10,6 +11,7 @@ export const coats = [0xff2448, 0x1ee8ff, 0xffb020, 0x9a6bff, 0xb6ff2e, 0xff2bd6
 export function musician(i: number) {
   const node = new Container({ position: { x: -1750 + i * 120, y: 0 } });
   node.hitArea = new Rectangle(-50, -220, 100, 230);
+  finger(node, 50);
   const puppet = new Container({ eventMode: "passive" });
   node.addChild(puppet);
   const legs = new Graphics();
